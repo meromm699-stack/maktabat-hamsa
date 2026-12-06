@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1">
+<meta name="app-version" content="2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
 <meta name="theme-color" content="#0F3D3E">
@@ -2857,7 +2857,7 @@ function reelCard(r){
     '<div class="t">' + esc(name + ' — ' + (r.topic || 'ريل')) + '</div>' +
     '<div class="d">الحساب: @' + bdi(r.handle) + ' · المشاهدات: ' + esc(vl(r)) + ' · آخر تحديث: ' + AR_DATE(r.lastChecked) + ' · البروفايل: instagram.com/' + esc(r.handle) + '</div>' +
     (r.stale ? '<div class="stale">المشاهدات دي مش محدثة</div>' : '') +
-    '<a class="lnk" href="' + esc(r.url) + '" target="_blank" rel="noopener">افتح الريل</a>' + '<button type="button" class="mention" data-m="@' + esc(r.handle) + '" style="margin-inline-start:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer">نسخ المنشن <bdi dir="ltr">@' + esc(r.handle) + '</bdi></button>' + '</div></div>';
+    '<a class="lnk" href="' + esc(r.url) + '" target="_blank" rel="noopener">افتح الريل</a>' + '<button type="button" class="mention" data-m="@' + esc(r.handle) + '" style="margin-inline-start:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer">نسخ المنشن <bdi dir="ltr">@' + esc(r.handle) + '</bdi></button>' + '<button type="button" class="playhere" data-u="' + esc(r.url) + '" style="margin-inline-start:12px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّليه هنا</button><div class="emb"></div>' + '</div></div>';
   if (!r.file) return head;
   return head + audioCard({ file: r.file, title: (r.topic || 'ريل'), duration: r.duration, views: r.views, viewsLabel: r.viewsLabel, sourceUrl: r.url }, { name: name, handle: r.handle });
 }
@@ -3153,7 +3153,7 @@ window.addEventListener('appinstalled',hide);
 })();</script>
 <script>window.goatcounter={path:"/quran"}</script><script data-goatcounter="https://hamsat-tamanina.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>(function(){try{fetch("https://hamsat-tamanina.goatcounter.com/counter/quran.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d&&d.count!==undefined&&d.count!==null&&String(d.count)!==""){document.getElementById("vc").textContent="\u0639\u062f\u062f \u0627\u0644\u0632\u064a\u0627\u0631\u0627\u062a: "+d.count}}).catch(function(){})}catch(e){}})()</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=1').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=2').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
@@ -3207,6 +3207,15 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function ok(){b.textContent='✓ اتنسخ '+t;setTimeout(function(){b.textContent=old},1800)}
 try{navigator.clipboard.writeText(t).then(ok,function(){fb()})}catch(x){fb()}
 function fb(){var i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(x){}i.remove();ok()}});
+</script>
+<script>
+function mzEmbed(u){var m=String(u).match(/instagram\.com\/(?:reel|p)\/([\w-]+)/);return m?'https://www.instagram.com/reel/'+m[1]+'/embed/':null}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.playhere');if(!b)return;var h=b.parentNode.querySelector('.emb')||b.nextElementSibling;if(!h)return;
+if(h.firstChild){h.innerHTML='';b.textContent='▶ شغّليه هنا';return}
+var u=mzEmbed(b.dataset.u);if(!u){window.open(b.dataset.u,'_blank','noopener');return}
+h.innerHTML='<iframe src="'+u+'" loading="lazy" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="width:100%;max-width:400px;height:560px;border:0;border-radius:14px;margin-top:10px;background:#fff"></iframe>';b.textContent='✕ اقفلي';});
+document.addEventListener('error',function(e){var a=e.target;if(!a||a.tagName!=='AUDIO')return;var c=a.closest('.audio-card');if(!c||c.dataset.noembed)return;c.dataset.noembed='1';var l=c.querySelector('a[href*="instagram.com/"]');if(!l)return;
+var w=document.createElement('div');w.innerHTML='<button type="button" class="playhere" data-u="'+l.href+'" style="margin-top:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّليه هنا</button><div class="emb"></div>';c.appendChild(w);},true);
 </script>
 <!-- /addons -->
 </body></html>
