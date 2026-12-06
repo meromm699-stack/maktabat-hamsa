@@ -1,5 +1,5 @@
 // نسخة التطبيق: غيّري الرقم مع كل تحديث (وغيّريه كمان في version.json وفي meta app-version)
-const VER = '2';
+const VER = '3';
 const CACHE = 'quran-v' + VER;
 const MEDIA = 'quran-media-v1'; // تلاوات: بتتحفظ ومش بتتمسح مع التحديث
 const CORE = ['./', './index.html', './manifest.json', './assets/icons/favicon.svg', './assets/icons/icon-192.png', './assets/icons/icon-512.png', './assets/icons/icon-maskable-512.png'];
