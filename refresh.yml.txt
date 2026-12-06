@@ -1,0 +1,48 @@
+name: تحديث أرقام تطبيق القرآن
+
+# السبت والثلاثاء والخميس الصبح.
+# 4:00 UTC = 6:00 بتوقيت القاهرة في الشتا (UTC+2)، و7:00 في الصيف (UTC+3).
+# لو عايز تظبّطها على 6 صباحًا طول السنة، اعمل cron تاني للساعات الصيفية.
+on:
+  schedule:
+    - cron: '0 4 * * 2,4,6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quran-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: تنزيل الكود
+        uses: actions/checkout@v4
+
+      - name: تجهيز Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: تحديث الأرقام من إنستجرام
+        run: node scripts/refresh.mjs
+
+      - name: تحديث النسخة الاحتياطية جوه index.html
+        run: node scripts/build.mjs
+
+      - name: حفظ التغييرات
+        if: always()
+        run: |
+          git config user.name "quran-refresh-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if git diff --quiet -- data.json index.html; then
+            echo "مفيش تغييرات"
+          else
+            git add data.json index.html
+            git commit -m "تحديث أرقام تطبيق القرآن $(date -u +%Y-%m-%d)"
+            git push
+          fi
