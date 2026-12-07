@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="5">
+<meta name="app-version" content="7">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
 <meta name="theme-color" content="#0F3D3E">
@@ -323,20 +323,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:22px 0 6px;lin
    "section": "ديني",
    "profileUrl": "https://www.instagram.com/mohamed_voice/",
    "photo": "assets/img/mohamed_voice.jpg",
-   "lastChecked": "2026-12-05",
-   "stale": false,
-   "discovery": "skipped",
-   "kind": "عادية"
-  },
-  {
-   "handle": "mdibirov_official",
-   "name": "Muhammad Dibirov محمد ديبيروف",
-   "type": "تلاوات قرآن",
-   "followers": "3.1M",
-   "followersCount": null,
-   "section": "ديني",
-   "profileUrl": "https://www.instagram.com/mdibirov_official/",
-   "photo": "assets/img/mdibirov_official.jpg",
    "lastChecked": "2026-12-05",
    "stale": false,
    "discovery": "skipped",
@@ -1363,48 +1349,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:22px 0 6px;lin
    "kind": "عادية",
    "file": "mohamed_voice-DIKNCT2OrQb.mp3",
    "duration": 52.3,
-   "lastChecked": "2026-12-05",
-   "stale": false
-  },
-  {
-   "handle": "mdibirov_official",
-   "code": "DeFWLiLxkHX",
-   "url": "https://www.instagram.com/reel/DeFWLiLxkHX/",
-   "topic": "⭐ ﴿وإذ قال إبراهيم رب أرني كيف تحيي الموتى﴾ — تلاوة",
-   "views": 231096,
-   "viewsLabel": "231K",
-   "section": "ديني",
-   "kind": "عادية",
-   "file": "mdibirov_official-DeFWLiLxkHX.mp3",
-   "duration": 44.9,
-   "lastChecked": "2026-12-05",
-   "stale": false
-  },
-  {
-   "handle": "mdibirov_official",
-   "code": "DfnMCwAx1F8",
-   "url": "https://www.instagram.com/reel/DfnMCwAx1F8/",
-   "topic": "ريل",
-   "views": 183970,
-   "viewsLabel": "184K",
-   "section": "ديني",
-   "kind": "عادية",
-   "file": "mdibirov_official-DfnMCwAx1F8.mp3",
-   "duration": 42.9,
-   "lastChecked": "2026-12-05",
-   "stale": false
-  },
-  {
-   "handle": "mdibirov_official",
-   "code": "DgdLm6KiywW",
-   "url": "https://www.instagram.com/reel/DgdLm6KiywW/",
-   "topic": "ريل",
-   "views": 166093,
-   "viewsLabel": "166K",
-   "section": "ديني",
-   "kind": "عادية",
-   "file": "mdibirov_official-DgdLm6KiywW.mp3",
-   "duration": 21.9,
    "lastChecked": "2026-12-05",
    "stale": false
   },
@@ -2820,7 +2764,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:22px 0 6px;lin
    ]
   }
  ]
-}</script>
+}
+</script>
 <script src="assets/vendor/lame.min.js"></script>
 <script>
 const FALLBACK = JSON.parse(document.getElementById('fallback').textContent);
@@ -3060,6 +3005,8 @@ function render(){
     let body = '', count = '';
     if (cur.view === 'reels'){
       const items = D.reels.filter(r => (!term || (r.topic + ' ' + r.handle + ' ' + accountName(r.handle)).toLowerCase().includes(term)) && (filter === 'all' || r.kind === filter));
+      const fol = {}; (D.accounts || []).forEach(x => { fol[x.handle] = fcount(x.followers); });
+      items.sort((x, y) => (fol[y.handle] || 0) - (fol[x.handle] || 0));   // الأشهر الأول، وترتيب ريلز كل حساب زي ما هو
       count = items.length + ' ريل من ' + D.reels.length;
       body = items.map(reelCard).join('') || '<p class="empty">مفيش نتايج.</p>';
     } else {
@@ -3154,7 +3101,7 @@ window.addEventListener('appinstalled',hide);
 })();</script>
 <script>window.goatcounter={path:"/quran"}</script><script data-goatcounter="https://hamsat-tamanina.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>(function(){try{fetch("https://hamsat-tamanina.goatcounter.com/counter/quran.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d&&d.count!==undefined&&d.count!==null&&String(d.count)!==""){document.getElementById("vc").textContent="\u0639\u062f\u062f \u0627\u0644\u0632\u064a\u0627\u0631\u0627\u062a: "+d.count}}).catch(function(){})}catch(e){}})()</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=5').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=7').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
