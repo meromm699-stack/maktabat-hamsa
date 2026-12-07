@@ -1,11 +1,10 @@
 name: تحديث أرقام تطبيق القرآن
 
-# السبت والثلاثاء والخميس الصبح.
+# أربع مرات في الأسبوع: الاثنين والثلاثاء والخميس والسبت.
 # 4:00 UTC = 6:00 بتوقيت القاهرة في الشتا (UTC+2)، و7:00 في الصيف (UTC+3).
-# لو عايز تظبّطها على 6 صباحًا طول السنة، اعمل cron تاني للساعات الصيفية.
 on:
   schedule:
-    - cron: '0 4 * * 2,4,6'
+    - cron: '0 4 * * 1,2,4,6'
   workflow_dispatch:
 
 permissions:
@@ -18,7 +17,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - name: تنزيل الكود
         uses: actions/checkout@v4
@@ -28,7 +27,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: تحديث الأرقام من إنستجرام
+      - name: تحديث الأرقام والريلز من إنستجرام
         run: node scripts/refresh.mjs
 
       - name: تحديث النسخة الاحتياطية جوه index.html

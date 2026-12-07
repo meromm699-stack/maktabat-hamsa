@@ -1,6 +1,6 @@
 {
-  "name": "مكتبة همسة — مقاطع دينية وقرآن",
-  "short_name": "مكتبة همسة",
+  "name": "تطبيق القرآن — مقاطع دينية وقرآن",
+  "short_name": "القرآن",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
@@ -9,24 +9,7 @@
   "background_color": "#F7F4EC",
   "theme_color": "#0F3D3E",
   "icons": [
-    {
-      "src": "assets/icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "assets/icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "assets/icons/icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ],
-  "id": "./index.html"
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
 }
