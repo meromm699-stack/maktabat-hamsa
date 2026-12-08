@@ -1,4 +1,4 @@
-const VER='9';
+const VER='10';
 const CACHE='quran-v'+VER;
 const MEDIA='quran-media-v1';
 const FRESH=/(\/|index\.html|data\.json|version\.json|manifest\.json)(\?.*)?$/;

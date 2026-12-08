@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="9">
+<meta name="app-version" content="10">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7464,14 +7464,14 @@ var parts = [];
 if (todayN !== null) parts.push('زيارات النهاردة: ' + Number(todayN).toLocaleString('ar-EG'));
 if (total !== null) parts.push('الإجمالي: ' + Number(total).toLocaleString('ar-EG'));
 VISITS = total;
-el.textContent = '\u{1F441} ' + parts.join(' \u00B7 ');
+el.textContent = parts.join(' \u00B7 ');
 el.hidden = false;
 }
 function paintFooter(){
 const upd = D.updated ? AR_DATE(D.updated) : '';
 const stale = (D.accounts || []).filter(a => a.stale).length + (D.reels || []).filter(r => r.stale).length;
 foot.innerHTML = (upd ? 'آخر تحديث للبيانات: ' + upd + ' · ' : '') + 'الأصوات من حسابات أصحابها على إنستجرام · الاستخدام بمنشن صاحب الصوت' + (stale ? ' · فيه ' + stale + ' صف مش محدث' : '');
-foot.innerHTML += '<div class="visits" id="visits"' + (VISITS === null ? ' hidden' : '') + '>' + (VISITS === null ? '' : '👁 ' + Number(VISITS).toLocaleString('ar-EG') + ' زيارة') + '</div>';
+foot.innerHTML += '<div class="visits" id="visits"' + (VISITS === null ? ' hidden' : '') + '>' + (VISITS === null ? '' : Number(VISITS).toLocaleString('ar-EG') + ' زيارة') + '</div>';
 }
 window.addEventListener('hashchange', () => { q = ''; filter = 'all'; render(); });
 render();
@@ -7529,7 +7529,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=9').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=10').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
