@@ -77,14 +77,19 @@ async function reelInfo(code) {
 
 const fmt = v => v == null ? 'غير متاح' : v >= 1e6 ? (v / 1e6).toFixed(1).replace('.0', '') + 'M' : v >= 1e4 ? Math.floor(v / 1000) + 'K' : v >= 1e3 ? (v / 1000).toFixed(1).replace('.0', '') + 'K' : String(v);
 
+/** بيضيف أعلى الريلز مشاهدة لحد MAX_PER_ACCOUNT، ولو الحساب مليان بيبدّل أقل ريل من غير صوت بريل أعلى منه (الريلز اللي ليها ملف صوت عمرها ما بتتشال). */
 function promote(acc, top, data, today) {
-  const existing = data.reels.filter(r => r.handle === acc.handle);
-  const have = new Set(existing.map(r => r.code));
-  let room = Math.max(0, MAX_PER_ACCOUNT - existing.length);
+  const have = new Set(data.reels.filter(r => r.handle === acc.handle).map(r => r.code));
   let added = 0;
   for (const t of top) {
-    if (room <= 0) break;
     if (have.has(t.code)) continue;
+    const mine = data.reels.filter(r => r.handle === acc.handle);
+    if (mine.length >= MAX_PER_ACCOUNT) {
+      const weak = mine.filter(r => !r.file).sort((x, y) => (x.views || 0) - (y.views || 0))[0];
+      if (!weak || (weak.views || 0) >= t.views) continue;
+      data.reels.splice(data.reels.indexOf(weak), 1);
+      have.delete(weak.code);
+    }
     data.reels.push({
       handle: acc.handle, code: t.code,
       url: 'https://www.instagram.com/reel/' + t.code + '/',
@@ -92,9 +97,39 @@ function promote(acc, top, data, today) {
       section: acc.section || '', kind: acc.kind || 'عادية',
       lastChecked: today, stale: false, noAudio: true,
     });
-    have.add(t.code); room--; added++;
+    have.add(t.code); added++;
   }
   return added;
+}
+
+/** نفس الفكرة للقرّاء: بيحدّث مشاهدات التلاوات، وبيكمّل لـ MAX_PER_ACCOUNT بأعلى الريلز مشاهدة (من غير ملف صوت). */
+async function refreshReader(rd, today) {
+  let touched = 0, added = 0;
+  for (const a of rd.audios) {
+    try { const info = await reelInfo(a.code); if (info.views !== a.views) touched++; a.views = info.views; a.viewsLabel = fmt(info.views); } catch {}
+    await sleep(delayMs);
+  }
+  try {
+    const p = await profileEmbed(rd.handle);
+    if (p.followers) { rd.followers = fmt(p.followers); }
+    const top = [];
+    for (const c of p.codes.slice(0, 8)) { try { top.push({ code: c, ...(await reelInfo(c)) }); } catch {} await sleep(delayMs); }
+    top.sort((x, y) => y.views - x.views);
+    const have = new Set(rd.audios.map(a => a.code));
+    for (const t of top) {
+      if (have.has(t.code)) continue;
+      if (rd.audios.length >= MAX_PER_ACCOUNT) {
+        const weak = rd.audios.filter(a => !a.file).sort((x, y) => (x.views || 0) - (y.views || 0))[0];
+        if (!weak || (weak.views || 0) >= t.views) continue;
+        rd.audios.splice(rd.audios.indexOf(weak), 1); have.delete(weak.code);
+      }
+      rd.audios.push({ id: 'au-' + rd.handle + '-' + t.code, title: t.topic ? t.topic.slice(0, 60) : 'تلاوة', file: '', duration: null, views: t.views, viewsLabel: fmt(t.views), code: t.code, sourceUrl: 'https://www.instagram.com/reel/' + t.code + '/', noAudio: true });
+      have.add(t.code); added++;
+    }
+    rd.audios.sort((x, y) => (y.views || 0) - (x.views || 0));
+    rd.lastChecked = today; rd.stale = false;
+  } catch { rd.stale = true; }
+  return { touched, added };
 }
 
 async function main() {
@@ -150,6 +185,13 @@ async function main() {
     log(`${accOk ? '✓' : '✗'} ${acc.handle}: ${mine.length} ريل، اتغير ${accChanged}` + (accOk ? '' : ` — ${lastErr}`));
   }
 
+  if (!only.length && !limit) {
+    for (const rd of data.readers || []) {
+      const r = await refreshReader(rd, today);
+      addedTotal += r.added; changed += r.touched;
+      log(`✓ قارئ ${rd.handle}: اتغير ${r.touched}` + (r.added ? `، اتضاف ${r.added}` : ''));
+    }
+  }
   data.accounts.sort((a, b) => (b.followersCount || 0) - (a.followersCount || 0));
   data.reels.sort((a, b) => (b.views || 0) - (a.views || 0));
   if (ok > 0) data.updated = today;
