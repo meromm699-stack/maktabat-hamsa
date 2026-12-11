@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="17">
+<meta name="app-version" content="18">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7778,11 +7778,11 @@ return h;
 function reelCard(r){
 const name = accountName(r.handle);
 const head = '<div class="card">' + av(r.handle, name) + '<div>' +
-'<div class="t">' + esc(name + ' — ' + (r.topic || 'ريل')) + '</div>' +
+'<div class="t">' + esc(name + ' — ' + (r.topic || 'ريلز')) + '</div>' +
 '<div class="d">الحساب: @' + bdi(r.handle) + ' · المشاهدات: ' + esc(vl(r)) + ' · آخر تحديث: ' + AR_DATE(r.lastChecked) + ' · البروفايل: instagram.com/' + esc(r.handle) + '</div>' +
 (r.stale ? '<div class="stale">المشاهدات دي مش محدثة</div>' : '') +
-'<a class="lnk" href="' + esc(r.url) + '" target="_blank" rel="noopener">افتح الريل</a><button type="button" class="mention" data-m="@' + esc(r.handle) + '" style="margin-inline-start:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer">نسخ المنشن <bdi dir="ltr">@' + esc(r.handle) + '</bdi></button><button type="button" class="playhere" data-u="' + esc(r.url) + '" style="margin-inline-start:12px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّليه هنا</button><div class="emb"></div></div></div>';
-return head + audioCard({ file: r.file || '', title: (r.topic || 'ريل'), duration: r.duration, views: r.views, viewsLabel: r.viewsLabel, sourceUrl: r.url }, { name: name, handle: r.handle });
+'<a class="lnk" href="' + esc(r.url) + '" target="_blank" rel="noopener">افتح الريلز</a><button type="button" class="mention" data-m="@' + esc(r.handle) + '" style="margin-inline-start:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer">نسخ المنشن <bdi dir="ltr">@' + esc(r.handle) + '</bdi></button><button type="button" class="playhere" data-u="' + esc(r.url) + '" style="margin-inline-start:12px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّليه هنا</button><div class="emb"></div></div></div>';
+return head + audioCard({ file: r.file || '', title: (r.topic || 'ريلز'), duration: r.duration, views: r.views, viewsLabel: r.viewsLabel, sourceUrl: r.url }, { name: name, handle: r.handle });
 }
 function accountGridCard(a){
 const n = (D.reels||[]).filter(r => r.handle === a.handle).length;
@@ -7807,7 +7807,7 @@ return '<a class="rcard" href="#/reader/' + esc(r.handle) + '">' + av(r.handle, 
 function audioCard(a, r){
 return '<div class="audio-card' + (a.file ? '' : ' nofile') + '" data-file="' + esc(a.file || '') + '" data-owner="' + esc(r.name) + '" data-title="' + esc(a.title || 'تلاوة') + '">' +
 '<div class="t">' + esc(a.title || 'تلاوة') + '</div>' +
-'<div class="d">المدة: ' + dur(a.duration) + ' · المصدر: ريل @' + bdi(r.handle) + ' · المشاهدات: ' + esc(vl(a)) + ' · <a class="lnk" href="' + esc(a.sourceUrl) + '" target="_blank" rel="noopener">الريل الأصلي</a></div>' +
+'<div class="d">المدة: ' + dur(a.duration) + ' · المصدر: ريلز @' + bdi(r.handle) + ' · المشاهدات: ' + esc(vl(a)) + ' · <a class="lnk" href="' + esc(a.sourceUrl) + '" target="_blank" rel="noopener">الريلز الأصلي</a></div>' +
 (a.file ? '<audio controls preload="metadata" src="assets/audio/' + esc(a.file) + '"></audio>' : '<audio controls preload="metadata"></audio><div class="pick"><div class="hint">الصوت ده مش متاح جوه التطبيق. نزّليه من إنستجرام بالتطبيق اللي بتستخدميه، واختاريه من هنا، وبعدين اقصّيه ونزّليه زي باقي المقاطع.</div><label class="pri pickbtn">📂 اختاري الملف من موبايلك<input class="pickfile" type="file" accept="audio/*,video/*" hidden></label></div>') +
 '<div class="trim">' +
 '<div class="hint">قص المقطع: حرّك «من» و«إلى»، اسمع الأول، وبعدين نزّل.</div>' +
@@ -8256,7 +8256,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=17').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=18').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
@@ -8313,7 +8313,7 @@ document.addEventListener('error',function(e){var a=e.target;if(!a||a.tagName!==
 if(location.hash.indexOf('#/reader')!==0){c.style.display='none';return;}
 var t=c.querySelector('.trim');if(t)t.style.display='none';a.style.display='none';
 var l=c.querySelector('a[href*="instagram.com/"]');var w=document.createElement('div');w.style.marginTop='8px';
-w.innerHTML='<div class="d">الصوت بيتشغّل من الريل نفسه على إنستجرام.</div>'+(l?'<button type="button" class="playhere" data-u="'+l.href+'" style="margin-top:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّليه هنا</button><div class="emb"></div>':'');c.appendChild(w);},true);
+w.innerHTML='<div class="d">الصوت بيتشغّل من الريلز نفسه على إنستجرام.</div>'+(l?'<button type="button" class="playhere" data-u="'+l.href+'" style="margin-top:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّليه هنا</button><div class="emb"></div>':'');c.appendChild(w);},true);
 </script>
 <style>.audio-card .lnk{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--gold)}.dlstate{margin:8px 0 0;font-size:13px;color:#6b6b6b;line-height:1.5}
 .dlstate.on{color:#0F6B3E;font-weight:600}
