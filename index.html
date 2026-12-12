@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="30">
+<meta name="app-version" content="31">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8554,8 +8554,6 @@ return '<div class="audio-card' + (a.file ? '' : ' nofile') + '" data-file="' + 
 '<button class="dlwav" type="button">⬇ WAV</button></div>' +
 '<div class="wavewrap"><canvas class="wave" height="46"></canvas><div class="wavehint">شكل الموجة بيظهر لما تلمس القص</div></div>' +
 '<div><button class="dl full dlfull" type="button">⬇ نزّل الصوت كامل</button></div>' +
-'<div><button class="dlcache" type="button">📥 نزّل للاستخدام بدون نت</button></div>' +
-'<div class="dlstate"></div>' +
 '<div class="msg"></div>' +
 '</div></div>';
 }
@@ -8684,7 +8682,7 @@ function bindTrims(){
 document.querySelectorAll('.audio-card').forEach(card => {
 const au = card.querySelector('audio');
 const pickIn = card.querySelector('.pickfile');
-if (card.classList.contains('nofile')) { const cb0 = card.querySelector('.dlcache'); if (cb0) cb0.style.display = 'none'; const st0 = card.querySelector('.dlstate'); if (st0) st0.style.display = 'none'; const fb0 = card.querySelector('.dlfull'); if (fb0) fb0.disabled = true; }
+if (card.classList.contains('nofile')) { const fb0 = card.querySelector('.dlfull'); if (fb0) fb0.disabled = true; }
 if (pickIn) pickIn.addEventListener('change', () => {
 const f = pickIn.files && pickIn.files[0]; if (!f) return;
 if (card._local) { try { URL.revokeObjectURL(card._local); } catch (e) {} }
@@ -8725,42 +8723,6 @@ catch (e) { waveDrawn = false; }
 }
 const trimBox = card.querySelector('.trim');
 if (trimBox) trimBox.addEventListener('pointerdown', ensureWave, {once:true});
-const fileUrl = 'assets/audio/' + card.dataset.file;
-const dlState = card.querySelector('.dlstate');
-const cacheBtn = card.querySelector('.dlcache');
-async function isCached(){
-try { const c = await caches.open('quran-media-v1'); return !!(await c.match(fileUrl)); } catch (e) { return false; }
-}
-async function paintState(){
-const on = await isCached();
-if (!dlState) return;
-dlState.className = 'dlstate' + (on ? ' on' : '');
-dlState.textContent = on ? '✓ متحمّل على الجهاز — بيشتغل بدون نت' : 'مش متحمّل على الجهاز — نزّله عشان يشتغل بدون نت';
-if (cacheBtn) cacheBtn.classList.toggle('done', on);
-}
-paintState();
-async function cacheFile(){
-const r = await fetch(fileUrl, {cache:'reload'});
-if (!r.ok) throw new Error('الملف مش موجود على السيرفر (HTTP ' + r.status + ')');
-const blob = await r.blob();
-const c = await caches.open('quran-media-v1');
-await c.put(fileUrl, new Response(blob, {headers:{'content-type':'audio/mpeg','content-length':String(blob.size)}}));
-return blob;
-}
-if (cacheBtn) cacheBtn.addEventListener('click', async ev4 => {
-const btn = ev4.currentTarget;
-btn.disabled = true; msg.className = 'msg'; msg.textContent = 'بنزّل الملف ونخزّنه على الجهاز…';
-try {
-const blob = await cacheFile();
-await paintState();
-const name = cleanName(card.dataset.owner) + ' - ' + cleanName(card.dataset.title) + '.mp3';
-offerSave(blob, name, msg);
-msg.className = 'msg ok';
-msg.textContent = 'اتحمّل واتخزّن · ' + Math.round(blob.size/1024) + ' كيلوبايت · شغّله من غير نت';
-} catch (err) {
-msg.className = 'msg'; msg.textContent = 'مش قادر أنزّل الملف: ' + err.message;
-} finally { btn.disabled = false; }
-});
 const fullBtn = card.querySelector('.dlfull');
 if (fullBtn) fullBtn.addEventListener('click', async () => {
 const url = srcOf();
@@ -8769,7 +8731,7 @@ try {
 const r = await fetch(url, {cache:'force-cache'});
 if (!r.ok) throw new Error('الملف مش موجود (HTTP ' + r.status + ')');
 const blob = await r.blob();
-try { const c = await caches.open('quran-media-v1'); await c.put(url, new Response(blob, {headers:{'content-type':'audio/mpeg','content-length':String(blob.size)}})); await paintState(); } catch (e) {}
+try { const c = await caches.open('quran-media-v1'); await c.put(url, new Response(blob, {headers:{'content-type':'audio/mpeg','content-length':String(blob.size)}})); } catch (e) {}
 const name = cleanName(card.dataset.owner) + ' - ' + cleanName(card.dataset.title) + '.mp3';
 msg.className = 'msg ok';
 msg.textContent = 'جاهز · ' + Math.round(blob.size/1024) + ' كيلوبايت';
@@ -9011,7 +8973,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=30').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=31').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
