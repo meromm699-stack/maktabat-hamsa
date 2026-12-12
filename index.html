@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="45">
+<meta name="app-version" content="46">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8512,7 +8512,7 @@ const head = '<div class="card">' + av(r.handle, name) + '<div>' +
 '<div class="d" style="font-weight:700">من: ' + esc(name) + '</div>' +
 '<div class="d">الحساب: @' + bdi(r.handle) + ' · المشاهدات: ' + esc(vl(r)) + ' · آخر تحديث: ' + AR_DATE(r.lastChecked) + ' · البروفايل: instagram.com/' + esc(r.handle) + '</div>' +
 (r.stale ? '<div class="stale">المشاهدات دي مش محدثة</div>' : '') +
-'<a class="lnk" href="' + esc(r.url) + '" target="_blank" rel="noopener">افتح الريلز</a><button type="button" class="mention" data-m="@' + esc(r.handle) + '" style="margin-inline-start:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer">نسخ المنشن <bdi dir="ltr">@' + esc(r.handle) + '</bdi></button><button type="button" class="playhere" data-u="' + esc(r.url) + '" style="margin-inline-start:12px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّليه هنا</button>' +
+'<a class="lnk" href="' + esc(r.url) + '" target="_blank" rel="noopener">افتح الريلز</a><button type="button" class="mention" data-m="@' + esc(r.handle) + '" style="margin-inline-start:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer">نسخ المنشن <bdi dir="ltr">@' + esc(r.handle) + '</bdi></button>' + (r.file ? '' : '<button type="button" class="playhere" data-u="' + esc(r.url) + '" style="margin-inline-start:12px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّليه هنا</button>') +
   '<div class="emb"></div>';
 return head + audioCard({ file: r.file || '', title: (r.topic || 'ريلز'), duration: r.duration, views: r.views, viewsLabel: r.viewsLabel, sourceUrl: r.url }, { name: name, handle: r.handle }) + '</div></div>';
 }
@@ -8547,8 +8547,6 @@ return '<div class="audio-card' + (a.file ? '' : ' nofile') + '" data-file="' + 
 '<div class="hint">قص المقطع: اكتبي الوقت أو حرّكي الشريط، اسمع الأول، وبعدين نزّل.</div>' +
 '<div class="row"><span>من</span><input class="s" type="range" min="0" max="1" step="0.1" value="0"><input class="sv tval" type="text" inputmode="decimal" autocomplete="off" value="0:00" aria-label="بداية المقطع"></div>' +
 '<div class="row"><span>إلى</span><input class="e" type="range" min="0" max="1" step="0.1" value="1"><input class="ev tval" type="text" inputmode="decimal" autocomplete="off" value="0:00" aria-label="نهاية المقطع"></div>' +
-'<div class="btns"><button class="pri play" type="button">▶ اسمع المقطع</button></div>' +
-'<div class="wavewrap"><canvas class="wave" height="46"></canvas><div class="wavehint">شكل الموجة بيظهر لما تلمس القص</div></div>' +
 '<div class="dlsec"><div class="dlhint">الصوت بعد القص</div>' +
 '<div class="cutline">—</div>' +
 '<div class="dltypes"><button class="tbtn on" type="button" data-t="mp3">MP3</button><button class="tbtn" type="button" data-t="wav">WAV</button></div>' +
@@ -8571,29 +8569,6 @@ BUFCACHE.set(url, buf);
 return buf;
 }
 const OUT_SR = 44100;
-function drawWave(canvas, buf){
-if (!canvas) return;
-const dpr = Math.min(2, window.devicePixelRatio || 1);
-const w = Math.max(80, Math.round(canvas.clientWidth || 300)), h = 46;
-canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-const ctx = canvas.getContext('2d');
-ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-ctx.clearRect(0, 0, w, h);
-const data = buf.getChannelData(0);
-const step = Math.max(1, Math.floor(data.length / w));
-ctx.fillStyle = '#0F3D3E';
-for (let x = 0; x < w; x++){
-let mn = 1, mx = -1;
-const start = x * step;
-for (let i = 0; i < step; i += Math.max(1, Math.floor(step / 120))){
-const v = data[start + i] || 0;
-if (v < mn) mn = v;
-if (v > mx) mx = v;
-}
-const y1 = (1 - mx) * h / 2, y2 = (1 - mn) * h / 2;
-ctx.fillRect(x, y1, 1, Math.max(1, y2 - y1));
-}
-}
 async function trimBuf(buf, start, end){
 const len = Math.max(1, Math.round((end-start)*OUT_SR));
 const off = new OfflineAudioContext(buf.numberOfChannels, len, OUT_SR);
@@ -8694,7 +8669,7 @@ const hint = card.querySelector('.pick .hint'); if (hint) hint.textContent = 'ت
 const s = card.querySelector('input.s'), e = card.querySelector('input.e');
 const sv = card.querySelector('.sv'), ev = card.querySelector('.ev'), sum = card.querySelector('.tsum'), cutline = card.querySelector('.cutline');
 const msg = card.querySelector('.msg');
-let dur = 0, stopAt = 0;
+let dur = 0;
 const fmtT = t => { const n = Math.max(0, Math.round(Number(t) || 0)); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); };
 const parseT = raw => {
 const t = String(raw == null ? '' : raw).trim().replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
@@ -8725,25 +8700,7 @@ e.addEventListener('input', refresh);
 const setDur = () => { if (!(au.duration > 0)) return; dur = au.duration; s.max = dur; e.max = dur; s.value = 0; e.value = dur; refresh(); };
 au.addEventListener('loadedmetadata', setDur);
 if (au.readyState >= 1) setDur();
-card.querySelector('.play').addEventListener('click', async () => {
-if (!dur) { msg.textContent = 'استنى الصوت يحمّل الأول'; return; }
-const a = +s.value, b = +e.value;
-au.pause(); au.currentTime = a; stopAt = b;
-try { await au.play(); msg.textContent = 'بشغّل من '+clockT(a)+' لـ '+clockT(b); }
-catch (err) { msg.textContent = 'المتصفح منع التشغيل، دوس تاني'; }
-});
-au.addEventListener('timeupdate', () => { if (stopAt && au.currentTime >= stopAt) { au.pause(); stopAt = 0; msg.textContent = 'خلص المقطع'; } });
 const srcOf = () => card._local || ('assets/audio/' + card.dataset.file);
-const wave = card.querySelector('canvas.wave');
-let waveDrawn = false;
-async function ensureWave(){
-if (waveDrawn || !wave) return;
-waveDrawn = true;
-try { const buf = await loadBuf(srcOf()); drawWave(wave, buf); }
-catch (e) { waveDrawn = false; }
-}
-const trimBox = card.querySelector('.trim');
-if (trimBox) trimBox.addEventListener('pointerdown', ensureWave, {once:true});
 let dlType = 'mp3';
 const typeBtns = Array.prototype.slice.call(card.querySelectorAll('.dltypes .tbtn'));
 typeBtns.forEach(bt => bt.addEventListener('click', () => {
@@ -8811,7 +8768,6 @@ if (!dur) throw new Error('الصوت لسه بيحمّل');
 const a = +s.value, b = +e.value;
 if (!(b > a)) throw new Error('حدد بداية ونهاية');
 const buf = await loadBuf(srcOf());
-ensureWave();
 return await trimBuf(buf, a, Math.min(b, buf.duration));
 }
 });
@@ -9003,7 +8959,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=45').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=46').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
