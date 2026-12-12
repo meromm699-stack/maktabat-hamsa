@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="23">
+<meta name="app-version" content="24">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8163,18 +8163,17 @@ const head = '<div class="card">' + av(r.handle, name) + '<div>' +
 return head + audioCard({ file: r.file || '', title: (r.topic || 'ريلز'), duration: r.duration, views: r.views, viewsLabel: r.viewsLabel, sourceUrl: r.url }, { name: name, handle: r.handle });
 }
 function accountGridCard(a){
-const n = (D.reels||[]).filter(r => r.handle === a.handle).length;
-return '<a class="rcard" href="#/account/' + esc(a.handle) + '">' + av(a.handle, a.name, 'big') +
+return '<a class="rcard" href="' + esc(a.profileUrl) + '" target="_blank" rel="noopener">' + av(a.handle, a.name, 'big') +
 '<div class="rname">' + esc(a.name) + '</div>' +
 '<div class="rmeta">' + esc(a.type || '') + ' · ' + esc(a.followers || '') + '</div>' +
-'<div class="rplay">▶ ' + n + ' ريلز</div></a>';
+'<div class="rplay">افتح على إنستجرام ↗</div></a>';
 }
 function accountCard(a){
 return '<div class="card">' + av(a.handle, a.name) + '<div>' +
 '<div class="t">' + esc(a.name + ' · ' + a.type) + '</div>' +
 '<div class="d">الحساب: @' + bdi(a.handle) + ' · المتابعين: ' + esc(a.followers || 'غير متاح') + ' · آخر تحديث: ' + AR_DATE(a.lastChecked) + ' · البروفايل: instagram.com/' + esc(a.handle) + '</div>' +
 (a.stale ? '<div class="stale">الأرقام دي مش محدثة</div>' : '') +
-'<a class="lnk" href="' + esc(a.profileUrl) + '" target="_blank" rel="noopener">تاب الريلز على إنستجرام</a><a class="lnk" style="margin-inline-start:12px" href="#/account/' + esc(a.handle) + '">ريلزه جوه التطبيق</a></div></div>';
+'<a class="lnk" href="' + esc(a.profileUrl) + '" target="_blank" rel="noopener">تاب الريلز على إنستجرام</a></div></div>';
 }
 function readerCard(r){
 return '<a class="rcard" href="#/reader/' + esc(r.handle) + '">' + av(r.handle, r.name, 'big') +
@@ -8487,22 +8486,12 @@ const chips = ['all','شيوخ','عادية'].map(f => '<button class="chip" dat
 const term = q.trim().toLowerCase();
 let body = '', count = '';
 if (cur.view === 'reels'){
-const nm = a => (a.name + ' ' + a.handle).toLowerCase();
+const nm = a => (a.name + ' ' + a.handle + ' ' + (a.type || '')).toLowerCase();
 const items = D.accounts.filter(a => (!term || nm(a).includes(term)) && (filter === 'all' || a.kind === filter)).sort((x, y) => fcount(y.followers) - fcount(x.followers));
-if (!term){
-count = D.accounts.length + ' حساب · ' + D.reels.length + ' ريلز · اضغطي على الحساب تشوفي ريلزه';
-body = '<div class="grid">' + items.map(accountGridCard).join('') + '</div>';
+count = items.length + ' حساب' + (term ? '' : ' · اضغطي على الحساب يفتح على إنستجرام');
+body = items.length ? '<div class="grid">' + items.map(accountGridCard).join('') + '</div>' : '<p class="empty">مفيش نتايج.</p>';
 } else {
-const fol = {}; (D.accounts || []).forEach(x => { fol[x.handle] = fcount(x.followers); });
-const kindOf = {}; (D.accounts || []).forEach(x => { kindOf[x.handle] = x.kind; });
-const rs = D.reels.filter(r => (filter === 'all' || r.kind === filter) && (String(r.topic || '') + ' ' + r.handle + ' ' + accountName(r.handle)).toLowerCase().includes(term)).sort((x, y) => (fol[y.handle] || 0) - (fol[x.handle] || 0));
-count = items.length + ' حساب · ' + rs.length + ' ريلز';
-body = (rs.length ? '<div class="count">ريلز عن «' + esc(q.trim()) + '»</div>' + rs.map(reelCard).join('') : '') + (items.length ? '<div class="count">حسابات بالاسم</div><div class="grid">' + items.map(accountGridCard).join('') + '</div>' : '');
-if (!items.length && !rs.length) body = '<p class="empty">مفيش نتايج.</p>';
-}
-} else {
-const topicH = new Set(term ? D.reels.filter(r => String(r.topic || '').toLowerCase().includes(term)).map(r => r.handle) : []);
-const items = D.accounts.filter(a => (!term || topicH.has(a.handle) || (a.name + ' ' + a.type + ' ' + a.handle).toLowerCase().includes(term)) && (filter === 'all' || a.kind === filter)).sort((x, y) => fcount(y.followers) - fcount(x.followers));
+const items = D.accounts.filter(a => (!term || (a.name + ' ' + a.type + ' ' + a.handle).toLowerCase().includes(term)) && (filter === 'all' || a.kind === filter)).sort((x, y) => fcount(y.followers) - fcount(x.followers));
 count = items.length + ' حساب من ' + D.accounts.length;
 body = items.map(accountCard).join('') || '<p class="empty">مفيش نتايج.</p>';
 }
@@ -8654,7 +8643,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=23').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=24').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
