@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="51">
+<meta name="app-version" content="52">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8506,6 +8506,58 @@ return h;
 }
 function dlName(r){ const h = String((r && r.handle) || '').replace(/^@+/, '').replace(/[\\/:*?"<>|#\s]+/g, ''); const c = String((r && r.code) || '').replace(/[^A-Za-z0-9_-]+/g, '') || String((r && r.file) || '').replace(/\.mp3$/i, ''); return (h || 'reel') + '-' + (c || 'reel') + '.mp3'; }
 function hasAudio(r){ return !!(r && r.file); }
+function normAr(x){
+return String(x == null ? '' : x)
+.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+.replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+.replace(/[\u0649]/g, '\u064A')
+.replace(/[\u0626]/g, '\u064A')
+.replace(/[\u0624]/g, '\u0648')
+.replace(/[\u0629]/g, '\u0647')
+.replace(/[\u200C-\u200F]/g, '')
+.replace(/\s+/g, ' ')
+.trim()
+.toLowerCase();
+}
+function arWords(x){ const n = normAr(x); return n ? n.split(' ').filter(Boolean) : []; }
+function lev(a, b){
+const m = a.length, n = b.length;
+if (!m) return n; if (!n) return m;
+let prev = new Array(n + 1), cur = new Array(n + 1);
+for (let j = 0; j <= n; j++) prev[j] = j;
+for (let i = 1; i <= m; i++){
+cur[0] = i;
+for (let j = 1; j <= n; j++){
+const cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+}
+const t = prev; prev = cur; cur = t;
+}
+return prev[n];
+}
+function wordLevel(qw, hw){
+if (!qw || !hw) return 0;
+if (qw === hw) return 2;
+if (qw.length >= 2 && (hw.indexOf(qw) === 0 || qw.indexOf(hw) === 0)) return 2;
+if (qw.length >= 3 && (hw.indexOf(qw) >= 0 || qw.indexOf(hw) >= 0)) return 2;
+const d = lev(qw, hw), L = Math.min(qw.length, hw.length);
+if (L >= 4 && d <= 2) return 2;
+if (L >= 3 && d <= 1) return 2;
+if (L >= 5 && d <= 3) return 1;
+return 0;
+}
+function hayLevel(hay, qws){
+if (!qws.length) return 2;
+const hw = arWords(hay);
+let total = 0;
+for (const qw of qws){
+let best = 0;
+for (const w of hw){ const v = wordLevel(qw, w); if (v > best) best = v; }
+if (!best) return 0;
+total += best;
+}
+return total >= qws.length * 2 ? 2 : 1;
+}
 function reelCard(r){
 const name = accountName(r.handle);
 const head = '<div class="card">' + av(r.handle, name) + '<div>' +
@@ -8790,21 +8842,28 @@ navActive(cur.view);
 if (cur.view === 'reels' || cur.view === 'accounts'){
 const seg = '<a href="#/reels" aria-pressed="' + (cur.view === 'reels') + '">الريلز</a><a href="#/accounts" aria-pressed="' + (cur.view === 'accounts') + '">الحسابات</a>';
 const chips = ['all','شيوخ','عادية'].map(f => '<button class="chip" data-f="' + f + '" aria-pressed="' + (filter === f) + '">' + (f === 'all' ? 'الكل' : f) + '</button>').join('');
-const term = q.trim().toLowerCase();
+const qws = arWords(q), term = normAr(q);
 let body = '', count = '';
 if (cur.view === 'reels'){
-const nm = a => (a.name + ' ' + a.handle).toLowerCase();
-const items = D.accounts.filter(a => (!term || nm(a).includes(term)) && (filter === 'all' || a.kind === filter)).sort((x, y) => fcount(y.followers) - fcount(x.followers));
+const nm = a => (a.name + ' ' + a.handle + ' ' + (a.type || '') + ' ' + (a.kind || ''));
+const reelHay = r => ((r.topic || '') + ' ' + r.handle + ' ' + accountName(r.handle));
+const bySort = (x, y) => fcount(y.followers) - fcount(x.followers);
+const items = D.accounts.filter(a => hayLevel(nm(a), qws) >= 2 && (filter === 'all' || a.kind === filter)).sort(bySort);
 if (!term){
 count = D.accounts.length + ' حساب · ' + D.reels.filter(hasAudio).length + ' ريلز · اضغطي على الحساب تشوفي ريلزه';
 body = '<div class="grid">' + items.map(accountGridCard).join('') + '</div>';
 } else {
 const fol = {}; (D.accounts || []).forEach(x => { fol[x.handle] = fcount(x.followers); });
 const shown = new Set(items.map(a => a.handle));
-const rs = D.reels.filter(r => hasAudio(r) && (filter === 'all' || r.kind === filter) && !shown.has(r.handle) && String(r.topic || '').toLowerCase().includes(term)).sort((x, y) => (fol[y.handle] || 0) - (fol[x.handle] || 0));
+const rs = D.reels.filter(r => hasAudio(r) && (filter === 'all' || r.kind === filter) && !shown.has(r.handle) && hayLevel(reelHay(r), qws) >= 2).sort((x, y) => (fol[y.handle] || 0) - (fol[x.handle] || 0));
 count = items.length + ' حساب' + (rs.length ? ' · ' + rs.length + ' ريلز' : '');
 body = (items.length ? '<div class="grid">' + items.map(accountGridCard).join('') + '</div>' : '') + (rs.length ? '<div class="count">ريلز عن «' + esc(q.trim()) + '»</div>' + rs.map(reelCard).join('') : '');
-if (!items.length && !rs.length) body = '<p class="empty">مفيش نتايج.</p>';
+if (!items.length && !rs.length) {
+const ni = D.accounts.filter(a => hayLevel(nm(a), qws) >= 1 && (filter === 'all' || a.kind === filter)).sort(bySort);
+const nh = new Set(ni.map(a => a.handle));
+const nr = D.reels.filter(r => hasAudio(r) && (filter === 'all' || r.kind === filter) && !nh.has(r.handle) && hayLevel(reelHay(r), qws) >= 1).sort((x, y) => (fol[y.handle] || 0) - (fol[x.handle] || 0));
+body = (ni.length || nr.length) ? '<div class="count">نتايج قريبة</div>' + (ni.length ? '<div class="grid">' + ni.map(accountGridCard).join('') + '</div>' : '') + nr.map(reelCard).join('') : '<p class="empty">مفيش نتايج.</p>';
+}
 }
 } else {
 const topicH = new Set(term ? D.reels.filter(r => hasAudio(r) && String(r.topic || '').toLowerCase().includes(term)).map(r => r.handle) : []);
@@ -8828,12 +8887,13 @@ main.innerHTML = '<a class="back" href="#/reels">→ كل الحسابات</a>' 
 (rs.length ? '<div class="count">' + rs.length + ' ريلز</div>' + rs.map(reelCard).join('') : '<p class="empty">مفيش ريلز متاحة للحساب ده.</p>');
 bindTrims();
 } else if (cur.view === 'quran'){
-const qt = q.trim().toLowerCase();
+const qt = normAr(q), qwq = arWords(q);
 const rds = (D.readers || []).slice().sort((x, y) => fcount(y.followers) - fcount(x.followers));
-const byName = rds.filter(r => !qt || (r.name + ' ' + r.handle + ' ' + (r.role || '')).toLowerCase().includes(qt));
-const hits = []; if (qt) rds.forEach(r => (r.audios || []).forEach(a => { if (((String(a.title || '') + ' ' + r.name + ' ' + r.handle).toLowerCase().includes(qt) && !byName.includes(r))) hits.push([a, r]); }));
+const rdHay = r => (r.name + ' ' + r.handle + ' ' + (r.role || '') + ' ' + (r.type || ''));
+const byName = rds.filter(r => hayLevel(rdHay(r), qwq) >= 2);
+const hits = []; if (qt) rds.forEach(r => (r.audios || []).forEach(a => { if (hayLevel(String(a.title || '') + ' ' + r.name + ' ' + r.handle, qwq) >= 2 && !byName.includes(r)) hits.push([a, r]); }));
 main.innerHTML = listShell(qt ? (byName.length + ' قارئ · ' + hits.length + ' ريلز') : (rds.length + ' قرّاء · كل قارئ صفحته وصوته'),
-(byName.length ? '<div class="grid">' + byName.map(readerCard).join('') + '</div>' : '') + hits.map(h => audioCard(h[0], h[1])).join('') + ((!byName.length && !hits.length) ? '<p class="empty">مفيش نتايج.</p>' : ''), {placeholder: 'دوّر باسم القارئ أو الموضوع'});
+(byName.length ? '<div class="grid">' + byName.map(readerCard).join('') + '</div>' : '') + hits.map(h => audioCard(h[0], h[1])).join('') + ((!byName.length && !hits.length) ? (() => { const nb = rds.filter(r => hayLevel(rdHay(r), qwq) >= 1); const hb = []; rds.forEach(r => (r.audios || []).forEach(a => { if (hayLevel(String(a.title || '') + ' ' + r.name + ' ' + r.handle, qwq) >= 1 && !nb.includes(r)) hb.push([a, r]); })); return (nb.length || hb.length) ? '<div class="count">نتايج قريبة</div>' + (nb.length ? '<div class="grid">' + nb.map(readerCard).join('') + '</div>' : '') + hb.map(h => audioCard(h[0], h[1])).join('') : '<p class="empty">مفيش نتايج.</p>'; })() : ''), {placeholder: 'دوّر باسم القارئ أو الموضوع'});
 const qi2 = document.getElementById('q');
 qi2.addEventListener('input', () => { q = qi2.value; render(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); });
 bindTrims();
@@ -8960,7 +9020,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=51').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=52').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
