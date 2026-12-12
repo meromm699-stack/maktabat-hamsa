@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="25">
+<meta name="app-version" content="26">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8512,10 +8512,10 @@ main.innerHTML = '<a class="back" href="#/reels">→ كل الحسابات</a>' 
 bindTrims();
 } else if (cur.view === 'quran'){
 const qt = q.trim().toLowerCase();
-const rds = D.readers.slice().sort((x, y) => fcount(y.followers) - fcount(x.followers));
+const rds = D.readers.filter(r => (r.audios || []).some(a => a.file)).slice().sort((x, y) => fcount(y.followers) - fcount(x.followers));
 const byName = rds.filter(r => !qt || (r.name + ' ' + r.handle + ' ' + (r.role || '')).toLowerCase().includes(qt));
 const hits = []; if (qt) rds.forEach(r => r.audios.forEach(a => { if (a.file && ((String(a.title || '') + ' ' + r.name + ' ' + r.handle).toLowerCase().includes(qt) && !byName.includes(r))) hits.push([a, r]); }));
-main.innerHTML = listShell(qt ? (byName.length + ' قارئ · ' + hits.length + ' ريلز') : (D.readers.length + ' قرّاء · كل قارئ صفحته وصوته'),
+main.innerHTML = listShell(qt ? (byName.length + ' قارئ · ' + hits.length + ' ريلز') : (rds.length + ' قرّاء · كل قارئ صفحته وصوته'),
 (byName.length ? '<div class="grid">' + byName.map(readerCard).join('') + '</div>' : '') + hits.map(h => audioCard(h[0], h[1])).join('') + ((!byName.length && !hits.length) ? '<p class="empty">مفيش نتايج.</p>' : ''), {placeholder: 'دوّر باسم القارئ أو الموضوع'});
 const qi2 = document.getElementById('q');
 qi2.addEventListener('input', () => { q = qi2.value; render(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); });
@@ -8643,7 +8643,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=25').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=26').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
