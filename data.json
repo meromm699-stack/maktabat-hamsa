@@ -8383,6 +8383,33 @@
      "source": "mp3quran"
     }
    ]
+  },
+  {
+   "id": "rd-12",
+   "handle": "belalderbala",
+   "name": "بلال الديربلي",
+   "role": "قارئ",
+   "followers": "107.5K",
+   "photo": "assets/img/belalderbala.jpg",
+   "profileUrl": "https://www.instagram.com/belalderbala/",
+   "lastChecked": "2026-12-13",
+   "stale": false,
+   "audios": [
+    {
+     "id": "au-belalderbala-075",
+     "title": "سورة القيامة",
+     "file": "belalderbala-075.mp3",
+     "duration": 191.97,
+     "source": "zekr"
+    },
+    {
+     "id": "au-belalderbala-032",
+     "title": "سورة السجدة",
+     "file": "belalderbala-032.mp3",
+     "duration": 372.9,
+     "source": "zekr"
+    }
+   ]
   }
  ],
  "lastRun": {
