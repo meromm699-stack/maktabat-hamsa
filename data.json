@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "accounts": [
   {
    "handle": "alaa_jaber_",
@@ -8333,6 +8333,54 @@
      "sourceUrl": "https://www.instagram.com/reel/Dg2EAbThP7s/",
      "noAudio": true,
      "takenAt": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "id": "rd-11",
+   "handle": "mahiralmuaiqly",
+   "name": "ماهر المعيقلي",
+   "role": "قارئ",
+   "followers": "1.1M",
+   "photo": "assets/img/mahiralmuaiqly.jpg",
+   "profileUrl": "https://www.instagram.com/mahiralmuaiqly/",
+   "lastChecked": "2026-12-13",
+   "stale": false,
+   "audios": [
+    {
+     "id": "au-mahiralmuaiqly-001",
+     "title": "سورة الفاتحة",
+     "file": "mahiralmuaiqly-001.mp3",
+     "duration": 38.08,
+     "source": "mp3quran"
+    },
+    {
+     "id": "au-mahiralmuaiqly-093",
+     "title": "سورة الضحى",
+     "file": "mahiralmuaiqly-093.mp3",
+     "duration": 49.07,
+     "source": "mp3quran"
+    },
+    {
+     "id": "au-mahiralmuaiqly-108",
+     "title": "سورة الكوثر",
+     "file": "mahiralmuaiqly-108.mp3",
+     "duration": 19.06,
+     "source": "mp3quran"
+    },
+    {
+     "id": "au-mahiralmuaiqly-112",
+     "title": "سورة الإخلاص",
+     "file": "mahiralmuaiqly-112.mp3",
+     "duration": 17.07,
+     "source": "mp3quran"
+    },
+    {
+     "id": "au-mahiralmuaiqly-114",
+     "title": "سورة الناس",
+     "file": "mahiralmuaiqly-114.mp3",
+     "duration": 30.06,
+     "source": "mp3quran"
     }
    ]
   }

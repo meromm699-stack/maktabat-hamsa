@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="52">
+<meta name="app-version" content="53">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8589,10 +8589,12 @@ return '<a class="rcard" href="#/reader/' + esc(r.handle) + '">' + av(r.handle, 
 '<div class="rplay">▶ اسمع</div></a>';
 }
 function audioCard(a, r){
-const arch = a.source === 'archive';
+const arch = a.source === 'archive', mq = a.source === 'mp3quran';
 return '<div class="audio-card' + (a.file ? '' : ' nofile') + '" data-file="' + esc(a.file || '') + '" data-owner="' + esc(r.name) + '" data-title="' + esc(a.title || 'تلاوة') + '">' +
 '<div class="t">' + esc(a.title || 'تلاوة') + '</div>' +
-(arch
+(mq
+? '<div class="d">المدة: ' + dur(a.duration) + ' · المصدر: mp3quran</div>'
+: arch
 ? '<div class="d">المدة: ' + dur(a.duration) + ' · المصدر: أرشيف</div>'
 : '<div class="d">المدة: ' + dur(a.duration) + ' · المصدر: ريلز @' + bdi(r.handle) + ' · المشاهدات: ' + esc(vl(a)) + ' · <a class="lnk" href="' + esc(a.sourceUrl) + '" target="_blank" rel="noopener">الريلز الأصلي</a></div>') +
 (a.file ? '<audio controls preload="metadata" src="assets/audio/' + esc(a.file) + '"></audio>' : '<audio controls preload="metadata"></audio><div class="pick"><div class="hint">الصوت ده مش متاح جوه التطبيق. نزّليه من إنستجرام بالتطبيق اللي بتستخدميه، واختاريه من هنا، وبعدين اقصّيه ونزّليه زي باقي المقاطع.</div><label class="pri pickbtn">📂 اختاري الملف من موبايلك<input class="pickfile" type="file" accept="audio/*,video/*" hidden></label>' + (arch ? '' : '<button type="button" class="playhere" data-u="' + esc(a.sourceUrl) + '" style="margin-inline-start:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّليه هنا</button><div class="emb"></div>') + '</div>') +
@@ -9020,7 +9022,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=52').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=53').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
