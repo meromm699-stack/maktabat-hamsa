@@ -1,23 +1,31 @@
-name: تحديث أرقام مكتبة همسة
+name: تحديث مكتبة همسة اليومي
 
-# أربع مرات في الأسبوع: الاثنين والثلاثاء والخميس والسبت.
-# 4:00 UTC = 6:00 بتوقيت القاهرة في الشتا (UTC+2)، و7:00 في الصيف (UTC+3).
+# كل يوم الساعة ٣:٠٠ صباحًا UTC = ٥:٠٠ ص القاهرة في الشتا (UTC+2) و٦:٠٠ في الصيف (UTC+3).
+# جيت هاب بيتأخر أحيانًا في الجدولة (من دقايق لنص ساعة)، فالميعاد تقريبي.
+# فيه كمان تشغيل يدوي من تبويب Actions.
 on:
   schedule:
-    - cron: '0 4 * * 1,2,4,6'
+    - cron: '0 3 * * *'
   workflow_dispatch:
+    inputs:
+      audio_limit:
+        description: 'أقصى عدد ملفات صوت في المرة'
+        default: '40'
+      only:
+        description: 'حسابات محددة بينهم فاصلة (سيبه فاضي = كل الحسابات)'
+        default: ''
 
 permissions:
   contents: write
 
 concurrency:
-  group: quran-refresh
+  group: hamsa-refresh
   cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     steps:
       - name: تنزيل الكود
         uses: actions/checkout@v4
@@ -27,21 +35,111 @@ jobs:
         with:
           node-version: '20'
 
+      - name: تجهيز ffmpeg
+        run: |
+          if command -v ffmpeg >/dev/null 2>&1; then
+            echo "ffmpeg موجود: $(ffmpeg -version | head -1)"
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+
+      # الأرقام والريلز. القاعدة بقت جوه السكربت نفسه: سقف ٥ لكل حساب،
+      # أحدث ريل داخل دايمًا، والباقي أعلى مشاهدات، واللي يخرج أقلهم مشاهدة.
+      # مفيش --newest خلاص، عشان مايقدرش يعدّي السقف.
       - name: تحديث الأرقام والريلز من إنستجرام
-        run: node scripts/refresh.mjs
+        continue-on-error: true
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.only }}" ]; then ARGS="--only ${{ inputs.only }}"; fi
+          node scripts/refresh.mjs $ARGS
+
+      # حراسة السقف: لو أي حساب عدّى ٥ ريل (أو اتكرر نفس الريل مرتين) الـrun بيبقى أحمر
+      - name: التأكد إن كل حساب ٥ ريل بالظبط
+        if: always()
+        run: |
+          node -e '
+          const fs=require("fs");
+          const d=JSON.parse(fs.readFileSync("data.json","utf8"));
+          const CAP=5;
+          const count={}, dup=[];
+          const seen=new Set();
+          for(const r of d.reels){
+            count[r.handle]=(count[r.handle]||0)+1;
+            const k=r.handle+"|"+r.code;
+            if(seen.has(k)) dup.push(k);
+            seen.add(k);
+          }
+          const accs=new Map(d.accounts.map(a=>[a.handle,a]));
+          const over=Object.entries(count).filter(([h,c])=>c>CAP && (!accs.has(h) || accs.get(h).discovery==="ok"));
+          const rows=Object.entries(count).sort((a,b)=>b[1]-a[1]);
+          console.log("أكبر عدد ريلز لحساب: "+JSON.stringify(rows.slice(0,5)));
+          const sum=process.env.GITHUB_STEP_SUMMARY;
+          const line="- سقف ٥: "+rows.filter(([,c])=>c===CAP).length+" حساب على السقف، أعلى عدد "+Math.max(0,...rows.map(r=>r[1]));
+          if(sum){ try{ fs.appendFileSync(sum, line+"\n"); }catch(e){} }
+          if(over.length || dup.length){
+            console.error("::error::السقف اتعدى: "+JSON.stringify(over)+" | ريلز مكررة: "+JSON.stringify(dup));
+            process.exit(1);
+          }
+          console.log("كل حساب جوه السقف (٥ أو أقل) ومفيش ريلز مكررة.");
+          '
+
+      # صوت كل ريل ناقصه ملف، mp3 في assets/audio بنمط <handle>-<code>.mp3
+      - name: تنزيل صوت الريلز الجديدة mp3
+        continue-on-error: true
+        run: node scripts/audio.mjs --limit "${{ inputs.audio_limit || '40' }}"
 
       - name: تحديث النسخة الاحتياطية جوه index.html
+        continue-on-error: true
         run: node scripts/build.mjs
 
-      - name: حفظ التغييرات
+      - name: حفظ التغييرات ورفعها
         if: always()
         run: |
           git config user.name "quran-refresh-bot"
           git config user.email "actions@users.noreply.github.com"
-          if git diff --quiet -- data.json index.html; then
-            echo "مفيش تغييرات"
+          git add -A data.json index.html version.json sw.js assets/audio
+          if git diff --cached --quiet; then
+            echo "مفيش تغييرات النهاردة"
           else
-            git add data.json index.html
-            git commit -m "تحديث أرقام مكتبة همسة $(date -u +%Y-%m-%d)"
+            # رقم النسخة بيزيد عشان التطبيق يقول للمستخدم «وصل تحديث جديد»،
+            # ورقم sw.js بيمسح الكاش القديم
+            node -e '
+              const fs=require("fs");
+              const v=String((Number(JSON.parse(fs.readFileSync("version.json","utf8")).v)||0)+1);
+              fs.writeFileSync("version.json", JSON.stringify({v:v})+"\n");
+              const sw=fs.readFileSync("sw.js","utf8");
+              const re=/const VER=\x27[^\x27]*\x27/;
+              if(!re.test(sw)){ console.error("مش لاقي const VER في sw.js"); process.exit(1); }
+              fs.writeFileSync("sw.js", sw.replace(re, "const VER=\x27"+v+"\x27"));
+              console.log("النسخة بقت "+v);
+            '
+            git add data.json index.html version.json sw.js assets/audio
+            git commit -m "تحديث مكتبة همسة $(date -u +%Y-%m-%d)"
             git push
+            echo "اترفع: $(git log -1 --stat --oneline | head -1)"
           fi
+
+      # لو إنستجرام حجب أغلب الطلبات، الـrun بيبقى أحمر وبتوصلك رسالة
+      - name: فحص نسبة نجاح إنستجرام
+        if: always()
+        run: |
+          node -e '
+          const fs=require("fs");
+          const d=JSON.parse(fs.readFileSync("data.json","utf8"));
+          const r=d.lastRun||{}, a=d.lastAudio||{};
+          const t=r.accounts||0, ok=r.ok||0, pct=t?Math.round(ok*100/t):0;
+          const lines=[
+            "نسبة نجاح إنستجرام: "+ok+"/"+t+" = "+pct+"%",
+            "ريلز: دخلت "+(r.addedReels||0)+" | خرجت "+(r.removedReels||0)+" | أرقام اتغيرت: "+(r.changedReels||0),
+            "السقف: "+(r.cap||5)+" ريل لكل حساب",
+            "ملفات صوت: نجح "+(a.ok||0)+" من "+(a.tried||0)+" (موجود خلاص "+(a.existing||0)+"، فشل "+(a.failed||0)+")"
+          ];
+          lines.forEach(l=>console.log(l));
+          const sum=process.env.GITHUB_STEP_SUMMARY;
+          if(sum){ try{ fs.appendFileSync(sum, "### تحديث مكتبة همسة\n"+lines.map(l=>"- "+l).join("\n")+"\n"); }catch(e){} }
+          if(t && pct<50){
+            console.log("::error::إنستجرام رفض أغلب الطلبات من سيرفرات جيت هاب النهاردة ("+pct+"%). البيانات القديمة فضلت زي ما هي، جرّبي تشغيل الـworkflow تاني بعد شوية.");
+            process.exit(1);
+          }
+          '
