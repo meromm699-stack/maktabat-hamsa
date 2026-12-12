@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="39">
+<meta name="app-version" content="40">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8711,7 +8711,7 @@ if (b <= a + 0.3) { b = Math.min(dur, a + 0.3); e.value = b; }
 if (sv && document.activeElement !== sv) sv.value = fmtT(a);
 if (ev && document.activeElement !== ev) ev.value = fmtT(b);
 if (sum) sum.textContent = 'من ' + fmtT(a) + ' إلى ' + fmtT(b) + ' · الطول ' + Math.round(b - a) + ' ثانية';
-if (cutline) cutline.textContent = 'من ' + fmtT(a) + ' لـ' + fmtT(b) + ' · ' + Math.round(b - a) + ' ثانية';
+if (cutline) { const cs = Math.round(a), ce = Math.round(b); const say = (v, isEnd) => { const m = Math.floor(v/60), s2 = v % 60; if (v < 60) return (isEnd ? 'للتانية ' : 'من التانية ') + v; return (isEnd ? 'للدقيقة ' : 'من الدقيقة ') + m + (s2 ? ' والتانية ' + s2 : ''); }; cutline.textContent = say(cs, false) + ' ' + say(ce, true) + ' · طوله ' + (ce - cs) + ' ثانية'; }
 };
 const applyTyped = (inp, rng) => () => {
 if (!dur || !inp) return;
@@ -9005,7 +9005,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=39').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=40').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
