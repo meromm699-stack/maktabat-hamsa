@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="58">
+<meta name="app-version" content="59">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8602,6 +8602,7 @@ return '<div class="audio-card' + (a.file ? '' : ' nofile') + '" data-file="' + 
 '<div class="hint">قص المقطع: اكتبي الوقت أو حرّكي الشريط، اسمع الأول، وبعدين نزّل.</div>' +
 '<div class="row"><span>من</span><input class="s" type="range" min="0" max="1" step="0.1" value="0"><input class="sv tval" type="text" inputmode="decimal" autocomplete="off" value="0:00" aria-label="بداية المقطع"></div>' +
 '<div class="row"><span>إلى</span><input class="e" type="range" min="0" max="1" step="0.1" value="1"><input class="ev tval" type="text" inputmode="decimal" autocomplete="off" value="0:00" aria-label="نهاية المقطع"></div>' +
+'<div class="btns playsel"><button class="pri play" type="button">▶ اسمع اللي اخترتيه</button></div>' +
 '<div class="dlsec">' +
 '<div class="cutline">—</div>' +
 '<div class="dltypes"><button class="tbtn on" type="button" data-t="mp3">MP3</button><button class="tbtn" type="button" data-t="wav">WAV</button></div>' +
@@ -8724,7 +8725,7 @@ const hint = card.querySelector('.pick .hint'); if (hint) hint.textContent = '�
 const s = card.querySelector('input.s'), e = card.querySelector('input.e');
 const sv = card.querySelector('.sv'), ev = card.querySelector('.ev'), sum = card.querySelector('.tsum'), cutline = card.querySelector('.cutline');
 const msg = card.querySelector('.msg');
-let dur = 0;
+let dur = 0, stopAt = 0;
 const fmtT = t => { const n = Math.max(0, Math.round(Number(t) || 0)); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); };
 const parseT = raw => {
 const t = String(raw == null ? '' : raw).trim().replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
@@ -8755,6 +8756,23 @@ e.addEventListener('input', refresh);
 const setDur = () => { if (!(au.duration > 0)) return; dur = au.duration; s.max = dur; e.max = dur; s.value = 0; e.value = dur; refresh(); };
 au.addEventListener('loadedmetadata', setDur);
 if (au.readyState >= 1) setDur();
+const playBtn = card.querySelector('.play');
+const resetPlayBtn = () => { if (playBtn) playBtn.textContent = '▶ اسمع اللي اخترتيه'; };
+const stopSel = () => { stopAt = 0; try { au.pause(); } catch (e0) {} resetPlayBtn(); };
+if (playBtn) playBtn.addEventListener('click', async () => {
+if (!dur) { msg.className = 'msg'; msg.textContent = 'استنى الصوت يحمّل الأول'; return; }
+if (!au.paused && stopAt) { stopSel(); msg.className = 'msg'; msg.textContent = ''; return; }
+const a = +s.value, b = +e.value;
+if (!(b > a)) { msg.className = 'msg'; msg.textContent = 'حددي بداية ونهاية الأول'; return; }
+au.pause(); au.currentTime = a; stopAt = b;
+try {
+await au.play();
+playBtn.textContent = '⏸ وقّف';
+msg.className = 'msg'; msg.textContent = 'بشغّل من ' + fmtT(a) + ' لـ ' + fmtT(b);
+} catch (err) { stopAt = 0; resetPlayBtn(); msg.className = 'msg'; msg.textContent = 'المتصفح منع التشغيل، دوس تاني'; }
+});
+au.addEventListener('timeupdate', () => { if (stopAt && au.currentTime >= stopAt - 0.05) { stopSel(); msg.className = 'msg'; msg.textContent = 'خلص المقطع'; } });
+au.addEventListener('pause', () => { if (!stopAt) resetPlayBtn(); });
 const srcOf = () => card._local || ('assets/audio/' + card.dataset.file);
 let dlType = 'mp3';
 const typeBtns = Array.prototype.slice.call(card.querySelectorAll('.dltypes .tbtn'));
@@ -9022,7 +9040,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=58').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=59').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
