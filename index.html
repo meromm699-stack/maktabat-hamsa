@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="37">
+<meta name="app-version" content="38">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8550,11 +8550,11 @@ return '<div class="audio-card' + (a.file ? '' : ' nofile') + '" data-file="' + 
 '<div class="len tsum">—</div>' +
 '<div class="btns"><button class="pri play" type="button">▶ اسمع المقطع</button></div>' +
 '<div class="wavewrap"><canvas class="wave" height="46"></canvas><div class="wavehint">شكل الموجة بيظهر لما تلمس القص</div></div>' +
-'<div class="dlsec"><div class="dlhint">تنزيل</div>' +
+'<div class="dlsec"><div class="dlhint">نزّلي المقطع</div>' +
 '<div class="cutline">—</div>' +
 '<div class="dltypes"><button class="tbtn on" type="button" data-t="mp3">MP3</button><button class="tbtn" type="button" data-t="wav">WAV</button></div>' +
-'<button class="dlcut pri" type="button">⬇ تحميل المقصوص</button>' +
-'<button class="dlfull" type="button">⬇ تحميل الصوت كامل</button>' +
+'<button class="dlcut pri" type="button">⬇ نزّل المقطع</button>' +
+'<button class="dlfull" type="button">⬇ نزّل الصوت كامل</button>' +
 '</div>' +
 '<div class="msg"></div>' +
 '</div></div>';
@@ -8711,7 +8711,7 @@ if (b <= a + 0.3) { b = Math.min(dur, a + 0.3); e.value = b; }
 if (sv && document.activeElement !== sv) sv.value = fmtT(a);
 if (ev && document.activeElement !== ev) ev.value = fmtT(b);
 if (sum) sum.textContent = 'من ' + fmtT(a) + ' إلى ' + fmtT(b) + ' · الطول ' + Math.round(b - a) + ' ثانية';
-if (cutline) cutline.textContent = 'المقطع المقصوص: من ' + fmtT(a) + ' إلى ' + fmtT(b) + ' · ' + Math.round(b - a) + ' ثانية';
+if (cutline) cutline.textContent = 'من ' + fmtT(a) + ' لـ' + fmtT(b) + ' · ' + Math.round(b - a) + ' ثانية';
 };
 const applyTyped = (inp, rng) => () => {
 if (!dur || !inp) return;
@@ -9005,7 +9005,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=37').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=38').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
