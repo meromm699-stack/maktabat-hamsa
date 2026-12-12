@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="35">
+<meta name="app-version" content="36">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8516,8 +8516,8 @@ const head = '<div class="card">' + av(r.handle, name) + '<div>' +
   (r.file
     ? '<a class="reeldl" href="assets/audio/' + esc(r.file) + '" download="' + esc(dlName(r)) + '" target="_blank" rel="noopener" title="ينزّل ملف الصوت على جهازك — لو التحميل مش بدأ، الملف هيفتح في تاب جديد وتحفظيه من هناك">⬇ تحميل الصوت</a>'
     : '<a class="reeldl reeldl-off" href="' + esc(r.url) + '" target="_blank" rel="noopener" title="الريل ده مفيش له ملف صوت جوه التطبيق — الزرار بيفتح الريل على إنستجرام">مفيش ملف — افتح على إنستجرام</a>') +
-  '<div class="emb"></div></div></div>';
-return head + audioCard({ file: r.file || '', title: (r.topic || 'ريلز'), duration: r.duration, views: r.views, viewsLabel: r.viewsLabel, sourceUrl: r.url }, { name: name, handle: r.handle });
+  '<div class="emb"></div>';
+return head + audioCard({ file: r.file || '', title: (r.topic || 'ريلز'), duration: r.duration, views: r.views, viewsLabel: r.viewsLabel, sourceUrl: r.url }, { name: name, handle: r.handle }) + '</div></div>';
 }
 function accountGridCard(a){
 return '<a class="rcard" href="#/account/' + esc(a.handle) + '">' + av(a.handle, a.name, 'big') +
@@ -8551,11 +8551,13 @@ return '<div class="audio-card' + (a.file ? '' : ' nofile') + '" data-file="' + 
 '<div class="row"><span>من</span><input class="s" type="range" min="0" max="1" step="0.1" value="0"><input class="sv tval" type="text" inputmode="decimal" autocomplete="off" value="0:00" aria-label="بداية المقطع"></div>' +
 '<div class="row"><span>إلى</span><input class="e" type="range" min="0" max="1" step="0.1" value="1"><input class="ev tval" type="text" inputmode="decimal" autocomplete="off" value="0:00" aria-label="نهاية المقطع"></div>' +
 '<div class="len tsum">—</div>' +
-'<div class="btns"><button class="pri play" type="button">▶ اسمع المقطع</button>' +
-'<button class="dlmp3" type="button">⬇ نزّل MP3</button>' +
-'<button class="dlwav" type="button">⬇ WAV</button></div>' +
+'<div class="btns"><button class="pri play" type="button">▶ اسمع المقطع</button></div>' +
 '<div class="wavewrap"><canvas class="wave" height="46"></canvas><div class="wavehint">شكل الموجة بيظهر لما تلمس القص</div></div>' +
-'<div><button class="dl full dlfull" type="button">⬇ نزّل الصوت كامل</button></div>' +
+'<div class="dlsec"><div class="dlhint">تنزيل</div><div class="btns dlrow">' +
+'<button class="dlmp3" type="button">⬇ نزّل MP3</button>' +
+'<button class="dlwav" type="button">⬇ WAV</button>' +
+'<button class="dl full dlfull" type="button">⬇ نزّل الصوت كامل</button>' +
+'</div></div>' +
 '<div class="msg"></div>' +
 '</div></div>';
 }
@@ -8995,7 +8997,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=35').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=36').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
@@ -9056,7 +9058,12 @@ w.innerHTML='<div class="d">الصوت بيتشغّل من الريلز نفسه
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.reeldl:not(.reeldl-off)');if(!a)return;var ok=false;try{ok=('download' in document.createElement('a'))}catch(x){}
 if(!ok){e.preventDefault();window.open(a.getAttribute('href'),'_blank','noopener')}});
 </script>
-<style>.trim .tval{width:64px;flex:0 0 64px;text-align:center;direction:ltr;font:inherit;font-size:15px;font-weight:700;color:var(--ink);background:var(--card);border:1.5px solid var(--gold);border-radius:10px;padding:7px 4px;font-variant-numeric:tabular-nums}
+<style>.card .audio-card{border:0;background:transparent;padding:0;margin:10px 0 0}.card .audio-card>.t{display:none}
+.dlsec{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.dlsec .dlhint{font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 7px}
+.dlsec .btns{margin:0;gap:8px}
+.dlsec .btns button{flex:1 1 0;min-width:0;padding:10px 6px;font-size:12.5px;white-space:nowrap}
+.trim .tval{width:64px;flex:0 0 64px;text-align:center;direction:ltr;font:inherit;font-size:15px;font-weight:700;color:var(--ink);background:var(--card);border:1.5px solid var(--gold);border-radius:10px;padding:7px 4px;font-variant-numeric:tabular-nums}
 .trim .tval:focus{outline:none;border-color:var(--ink)}
 .trim .tsum{font-size:13.5px;font-weight:700;color:var(--ink);background:#EFE7D6;border:1px solid var(--line);border-radius:10px;padding:7px 10px;text-align:center;margin:4px 0 8px}
 .audio-card .lnk{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--gold)}.dlstate{margin:8px 0 0;font-size:13px;color:#6b6b6b;line-height:1.5}
