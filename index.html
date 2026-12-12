@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="21">
+<meta name="app-version" content="23">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8159,7 +8159,7 @@ const head = '<div class="card">' + av(r.handle, name) + '<div>' +
   (r.file
     ? '<a class="reeldl" href="assets/audio/' + esc(r.file) + '" download="' + esc(dlName(r)) + '" target="_blank" rel="noopener" title="ينزّل ملف الصوت على جهازك — لو التحميل مش بدأ، الملف هيفتح في تاب جديد وتحفظيه من هناك">⬇ تحميل الصوت</a>'
     : '<a class="reeldl reeldl-off" href="' + esc(r.url) + '" target="_blank" rel="noopener" title="الريل ده مفيش له ملف صوت جوه التطبيق — الزرار بيفتح الريل على إنستجرام">مفيش ملف — افتح على إنستجرام</a>') +
-  ''+(r.file ? '<a class="reeldl" href="assets/audio/' + esc(r.file) + '" download="' + esc(dlName(r)) + '" target="_blank" rel="noopener" title="ينزّل ملف الصوت على جهازك">⬇ تحميل الصوت</a>' : '')+'<div class="emb"></div></div></div>';
+  '<div class="emb"></div></div></div>';
 return head + audioCard({ file: r.file || '', title: (r.topic || 'ريلز'), duration: r.duration, views: r.views, viewsLabel: r.viewsLabel, sourceUrl: r.url }, { name: name, handle: r.handle });
 }
 function accountGridCard(a){
@@ -8497,11 +8497,12 @@ const fol = {}; (D.accounts || []).forEach(x => { fol[x.handle] = fcount(x.follo
 const kindOf = {}; (D.accounts || []).forEach(x => { kindOf[x.handle] = x.kind; });
 const rs = D.reels.filter(r => (filter === 'all' || r.kind === filter) && (String(r.topic || '') + ' ' + r.handle + ' ' + accountName(r.handle)).toLowerCase().includes(term)).sort((x, y) => (fol[y.handle] || 0) - (fol[x.handle] || 0));
 count = items.length + ' حساب · ' + rs.length + ' ريلز';
-body = (items.length ? '<div class="grid">' + items.map(accountGridCard).join('') + '</div>' : '') + rs.map(reelCard).join('');
+body = (rs.length ? '<div class="count">ريلز عن «' + esc(q.trim()) + '»</div>' + rs.map(reelCard).join('') : '') + (items.length ? '<div class="count">حسابات بالاسم</div><div class="grid">' + items.map(accountGridCard).join('') + '</div>' : '');
 if (!items.length && !rs.length) body = '<p class="empty">مفيش نتايج.</p>';
 }
 } else {
-const items = D.accounts.filter(a => (!term || (a.name + ' ' + a.type + ' ' + a.handle).toLowerCase().includes(term)) && (filter === 'all' || a.kind === filter)).sort((x, y) => fcount(y.followers) - fcount(x.followers));
+const topicH = new Set(term ? D.reels.filter(r => String(r.topic || '').toLowerCase().includes(term)).map(r => r.handle) : []);
+const items = D.accounts.filter(a => (!term || topicH.has(a.handle) || (a.name + ' ' + a.type + ' ' + a.handle).toLowerCase().includes(term)) && (filter === 'all' || a.kind === filter)).sort((x, y) => fcount(y.followers) - fcount(x.followers));
 count = items.length + ' حساب من ' + D.accounts.length;
 body = items.map(accountCard).join('') || '<p class="empty">مفيش نتايج.</p>';
 }
@@ -8594,7 +8595,7 @@ function paintFooter(){
 const upd = D.updated ? AR_DATE(D.updated) : '';
 const stale = (D.accounts || []).filter(a => a.stale).length + (D.reels || []).filter(r => r.stale).length;
 foot.innerHTML = (upd ? 'آخر تحديث للبيانات: ' + upd + ' · ' : '') + 'الأصوات من حسابات أصحابها على إنستجرام · الاستخدام بمنشن صاحب الصوت' + (stale ? ' · فيه ' + stale + ' صف مش محدث' : '');
-foot.innerHTML += '<div class="mylinks"><a href="https://www.instagram.com/hamsat.tamanina.ai" target="_blank" rel="noopener">صفحتنا على إنستجرام: @hamsat.tamanina.ai</a><a href="https://meromm699-stack.github.io/hamsat-vocal/" target="_blank" rel="noopener">مزيل همسة (مزيل الموسيقى)</a><a href="https://meromm699-stack.github.io/allam-karma/" target="_blank" rel="noopener">عالم كارما</a></div>';
+foot.innerHTML += '<div class="mylinks"><a href="https://www.instagram.com/hamsat.tamanina.ai" target="_blank" rel="noopener">صفحتنا على إنستجرام: @hamsat.tamanina.ai</a><a href="https://meromm699-stack.github.io/hamsat-tamanina/" target="_blank" rel="noopener">تطبيق همسة طمأنينة</a><a href="https://meromm699-stack.github.io/hamsat-vocal/" target="_blank" rel="noopener">مزيل همسة (مزيل الموسيقى)</a><a href="https://meromm699-stack.github.io/allam-karma/" target="_blank" rel="noopener">عالم كارما</a></div>';
 foot.innerHTML += '<div class="visits" id="visits"' + (VISITS === null ? ' hidden' : '') + '>' + (VISITS === null ? '' : Number(VISITS).toLocaleString('ar-EG') + ' زيارة') + '</div>';
 }
 window.addEventListener('hashchange', () => { q = ''; filter = 'all'; render(); });
@@ -8653,7 +8654,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=21').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=23').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
