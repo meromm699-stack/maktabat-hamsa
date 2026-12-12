@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="42">
+<meta name="app-version" content="43">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9047,7 +9047,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=42').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=43').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
@@ -9108,7 +9108,7 @@ w.innerHTML='<div class="d">الصوت بيتشغّل من الريلز نفسه
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.reeldl:not(.reeldl-off)');if(!a)return;var ok=false;try{ok=('download' in document.createElement('a'))}catch(x){}
 if(!ok){e.preventDefault();window.open(a.getAttribute('href'),'_blank','noopener')}});
 </script>
-<style>.card .audio-card{border:0;background:transparent;padding:0;margin:10px 0 0}.card .audio-card>.t{display:none}
+<style>.card .audio-card{border:0;background:transparent;padding:0;margin:10px 0 0;margin-inline-start:-66px}.card .audio-card>.t{display:none}
 .dlsec{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
 .dlsec .dlhint{font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 7px}
 .dlsec .btns{margin:0;gap:8px}
