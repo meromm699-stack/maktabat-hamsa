@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="43">
+<meta name="app-version" content="44">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8547,7 +8547,6 @@ return '<div class="audio-card' + (a.file ? '' : ' nofile') + '" data-file="' + 
 '<div class="hint">قص المقطع: اكتبي الوقت أو حرّكي الشريط، اسمع الأول، وبعدين نزّل.</div>' +
 '<div class="row"><span>من</span><input class="s" type="range" min="0" max="1" step="0.1" value="0"><input class="sv tval" type="text" inputmode="decimal" autocomplete="off" value="0:00" aria-label="بداية المقطع"></div>' +
 '<div class="row"><span>إلى</span><input class="e" type="range" min="0" max="1" step="0.1" value="1"><input class="ev tval" type="text" inputmode="decimal" autocomplete="off" value="0:00" aria-label="نهاية المقطع"></div>' +
-'<div class="len tsum">—</div>' +
 '<div class="btns"><button class="pri play" type="button">▶ اسمع المقطع</button></div>' +
 '<div class="wavewrap"><canvas class="wave" height="76"></canvas><div class="wsel"></div><div class="wmk wmk-s"></div><div class="wmk wmk-e"></div><div class="wph"></div><div class="wavehint">دوسي في أي مكان في الموجة يروح الصوت للنقطة دي · واسحبي عليه للتنقل · العلامتين الدهبي هما بداية ونهاية القص</div></div>' +
 '<div class="dlsec"><div class="dlhint">الصوت بعد القص</div>' +
@@ -8710,7 +8709,6 @@ let a = +s.value, b = +e.value;
 if (b <= a + 0.3) { b = Math.min(dur, a + 0.3); e.value = b; }
 if (sv && document.activeElement !== sv) sv.value = fmtT(a);
 if (ev && document.activeElement !== ev) ev.value = fmtT(b);
-if (sum) sum.textContent = 'من ' + fmtT(a) + ' إلى ' + fmtT(b) + ' · الطول ' + Math.round(b - a) + ' ثانية';
 if (cutline) { const cs = Math.round(a), ce = Math.round(b); const say = (v, isEnd) => { const m = Math.floor(v/60), s2 = v % 60; if (v < 60) return (isEnd ? 'للتانية ' : 'من التانية ') + v; return (isEnd ? 'للدقيقة ' : 'من الدقيقة ') + m + (s2 ? ' والتانية ' + s2 : ''); }; cutline.textContent = say(cs, false) + ' ' + say(ce, true) + ' · طوله ' + (ce - cs) + ' ثانية'; }
 };
 const applyTyped = (inp, rng) => () => {
@@ -9047,7 +9045,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=43').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=44').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
