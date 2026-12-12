@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="34">
+<meta name="app-version" content="35">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8500,7 +8500,6 @@ function listShell(title, body, opts){
 opts = opts || {};
 let h = '';
 h += '<div class="searchwrap"><input class="search" id="q" type="search" placeholder="' + esc(opts.placeholder || 'دوّر بالاسم أو الموضوع') + '" value="' + esc(q) + '"><span class="ico">⌕</span></div>';
-if (opts.seg) h += '<div class="seg">' + opts.seg + '</div>';
 if (opts.chips) h += '<div class="chips">' + opts.chips + '</div>';
 h += '<div class="count">' + title + '</div>' + body;
 return h;
@@ -8996,7 +8995,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=34').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=35').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
