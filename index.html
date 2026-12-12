@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="49">
+<meta name="app-version" content="50">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8548,11 +8548,11 @@ return '<div class="audio-card' + (a.file ? '' : ' nofile') + '" data-file="' + 
 '<div class="hint">قص المقطع: اكتبي الوقت أو حرّكي الشريط، اسمع الأول، وبعدين نزّل.</div>' +
 '<div class="row"><span>من</span><input class="s" type="range" min="0" max="1" step="0.1" value="0"><input class="sv tval" type="text" inputmode="decimal" autocomplete="off" value="0:00" aria-label="بداية المقطع"></div>' +
 '<div class="row"><span>إلى</span><input class="e" type="range" min="0" max="1" step="0.1" value="1"><input class="ev tval" type="text" inputmode="decimal" autocomplete="off" value="0:00" aria-label="نهاية المقطع"></div>' +
-'<div class="dlsec"><div class="dlhint">الصوت بعد القص</div>' +
+'<div class="dlsec">' +
 '<div class="cutline">—</div>' +
 '<div class="dltypes"><button class="tbtn on" type="button" data-t="mp3">MP3</button><button class="tbtn" type="button" data-t="wav">WAV</button></div>' +
-'<button class="dlcut pri" type="button">⬇ تحميل بعد القص</button>' +
-'<button class="dlfull" type="button">⬇ نزّل الصوت كامل</button>' +
+'<button class="dlcut pri" type="button">⬇ التحميل بعد القص</button>' +
+'<button class="dlfull" type="button">⬇ التحميل الصوت كامل</button>' +
 '</div>' +
 '<div class="msg"></div>' +
 '</div></div>';
@@ -8960,7 +8960,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=49').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=50').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
