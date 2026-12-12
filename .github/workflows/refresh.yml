@@ -112,6 +112,9 @@ jobs:
               const re=/const VER=\x27[^\x27]*\x27/;
               if(!re.test(sw)){ console.error("مش لاقي const VER في sw.js"); process.exit(1); }
               fs.writeFileSync("sw.js", sw.replace(re, "const VER=\x27"+v+"\x27"));
+              let ix=fs.readFileSync("index.html","utf8");
+              ix=ix.replace(/(<meta name="app-version" content=")[^"]*(")/, "$1"+v+"$2").replace(/sw\.js\?v=[0-9]+/g, "sw.js?v="+v);
+              fs.writeFileSync("index.html", ix);
               console.log("النسخة بقت "+v);
             '
             git add data.json index.html version.json sw.js assets/audio
