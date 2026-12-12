@@ -6,7 +6,7 @@
  *   node scripts/refresh.mjs --limit 5       # أول 5 حسابات
  *   node scripts/refresh.mjs --dry-run       # يعرض النتايج من غير ما يكتب
  *
- * قاعدة الاختيار: سقف ثابت CAP = ٥ ريل لكل حساب (ونفس الحاجة لقسم القُرّاء).
+ * قاعدة الاختيار: سقف ثابت CAP = ٧ ريل لكل حساب (ونفس الحاجة لقسم القُرّاء).
  *   1) أحدث ريل في الحساب له الأولوية، لكن أي ريل جديد يستنى برّه المكتبة لحد ما ملف صوته يبقى موجود.
  *   2) باقي الأماكن بتتملي بأعلى مشاهدات من الباقيين.
  *   3) اللي يخرج هو أقلهم مشاهدة، وبيتشال معاه ملف صوته (عشان الريبو ما يكبرش).
@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 const UA = 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)';
 const DATA = path.join(process.cwd(), 'data.json');
 const AUDIO_DIR = path.join(process.cwd(), 'assets', 'audio');
-const CAP = 5; // سقف كل حساب: ٥ ريل بالكتير
+const CAP = 7; // سقف كل حساب: ٧ ريل بالكتير
 const retiredAudio = new Set();
 
 const args = process.argv.slice(2);
