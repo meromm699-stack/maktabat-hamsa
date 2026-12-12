@@ -8410,6 +8410,26 @@
      "source": "zekr"
     }
    ]
+  },
+  {
+   "id": "rd-13",
+   "handle": "samir_mustafa_1",
+   "name": "سمير مصطفى",
+   "role": "قارئ",
+   "followers": "204K",
+   "photo": "assets/img/samir_mustafa_1.jpg",
+   "profileUrl": "https://www.instagram.com/samir_mustafa_1/",
+   "lastChecked": "2026-12-13",
+   "stale": false,
+   "audios": [
+    {
+     "id": "au-samirmustafa-014",
+     "title": "سورة إبراهيم",
+     "file": "samirmustafa-014.mp3",
+     "duration": 443.33,
+     "source": "way2quran"
+    }
+   ]
   }
  ],
  "lastRun": {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="55">
+<meta name="app-version" content="56">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8589,7 +8589,7 @@ return '<a class="rcard" href="#/reader/' + esc(r.handle) + '">' + av(r.handle, 
 '<div class="rplay">▶ اسمع</div></a>';
 }
 function audioCard(a, r){
-const arch = a.source === 'archive', ext = a.source === 'mp3quran' ? 'mp3quran' : (a.source === 'zekr' ? 'zekr.online' : null);
+const arch = a.source === 'archive', ext = a.source === 'mp3quran' ? 'mp3quran' : (a.source === 'zekr' ? 'zekr.online' : (a.source === 'way2quran' ? 'way2quran' : null));
 return '<div class="audio-card' + (a.file ? '' : ' nofile') + '" data-file="' + esc(a.file || '') + '" data-owner="' + esc(r.name) + '" data-title="' + esc(a.title || 'تلاوة') + '">' +
 '<div class="t">' + esc(a.title || 'تلاوة') + '</div>' +
 (ext
@@ -9022,7 +9022,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=55').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=56').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
