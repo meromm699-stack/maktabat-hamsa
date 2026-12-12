@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="59">
+<meta name="app-version" content="60">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8565,7 +8565,7 @@ const head = '<div class="card">' + av(r.handle, name) + '<div>' +
 '<div class="d" style="font-weight:700">من: ' + esc(name) + '</div>' +
 '<div class="d">الحساب: @' + bdi(r.handle) + ' · المشاهدات: ' + esc(vl(r)) + ' · آخر تحديث: ' + AR_DATE(r.lastChecked) + ' · البروفايل: instagram.com/' + esc(r.handle) + '</div>' +
 (r.stale ? '<div class="stale">المشاهدات دي مش محدثة</div>' : '') +
-'<a class="lnk" href="' + esc(r.url) + '" target="_blank" rel="noopener">افتح الريلز</a><button type="button" class="mention" data-m="@' + esc(r.handle) + '" style="margin-inline-start:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer">نسخ المنشن <bdi dir="ltr">@' + esc(r.handle) + '</bdi></button>' + (r.file ? '' : '<button type="button" class="playhere" data-u="' + esc(r.url) + '" style="margin-inline-start:12px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّليه هنا</button>') +
+'<a class="lnk" href="' + esc(r.url) + '" target="_blank" rel="noopener">افتح الريلز</a><button type="button" class="mention" data-m="@' + esc(r.handle) + '" style="margin-inline-start:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer">نسخ المنشن <bdi dir="ltr">@' + esc(r.handle) + '</bdi></button>' + (r.file ? '' : '<button type="button" class="playhere" data-u="' + esc(r.url) + '" style="margin-inline-start:12px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّله هنا</button>') +
   '<div class="emb"></div>';
 return head + audioCard({ file: r.file || '', title: (r.topic || 'ريلز'), duration: r.duration, views: r.views, viewsLabel: r.viewsLabel, sourceUrl: r.url }, { name: name, handle: r.handle }) + '</div></div>';
 }
@@ -8597,12 +8597,12 @@ return '<div class="audio-card' + (a.file ? '' : ' nofile') + '" data-file="' + 
 : arch
 ? '<div class="d">المدة: ' + dur(a.duration) + ' · المصدر: أرشيف</div>'
 : '<div class="d">المدة: ' + dur(a.duration) + ' · المصدر: ريلز @' + bdi(r.handle) + ' · المشاهدات: ' + esc(vl(a)) + ' · <a class="lnk" href="' + esc(a.sourceUrl) + '" target="_blank" rel="noopener">الريلز الأصلي</a></div>') +
-(a.file ? '<audio controls preload="metadata" src="assets/audio/' + esc(a.file) + '"></audio>' : '<audio controls preload="metadata"></audio><div class="pick"><div class="hint">الصوت ده مش متاح جوه التطبيق. نزّليه من إنستجرام بالتطبيق اللي بتستخدميه، واختاريه من هنا، وبعدين اقصّيه ونزّليه زي باقي المقاطع.</div><label class="pri pickbtn">📂 اختاري الملف من موبايلك<input class="pickfile" type="file" accept="audio/*,video/*" hidden></label>' + (arch ? '' : '<button type="button" class="playhere" data-u="' + esc(a.sourceUrl) + '" style="margin-inline-start:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّليه هنا</button><div class="emb"></div>') + '</div>') +
+(a.file ? '<audio controls preload="metadata" src="assets/audio/' + esc(a.file) + '"></audio>' : '<audio controls preload="metadata"></audio><div class="pick"><div class="hint">الصوت ده مش متاح جوه التطبيق. نزّله من إنستجرام بالتطبيق اللي بتستخدمه، واختاره من هنا، وبعدين اقصّه ونزّله زي باقي المقاطع.</div><label class="pri pickbtn">📂 اختار الملف من موبايلك<input class="pickfile" type="file" accept="audio/*,video/*" hidden></label>' + (arch ? '' : '<button type="button" class="playhere" data-u="' + esc(a.sourceUrl) + '" style="margin-inline-start:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّله هنا</button><div class="emb"></div>') + '</div>') +
 '<div class="trim">' +
-'<div class="hint">قص المقطع: اكتبي الوقت أو حرّكي الشريط، اسمع الأول، وبعدين نزّل.</div>' +
+'<div class="hint">قص المقطع: اكتب الوقت أو حرّك الشريط، اسمع الأول، وبعدين نزّل.</div>' +
 '<div class="row"><span>من</span><input class="s" type="range" min="0" max="1" step="0.1" value="0"><input class="sv tval" type="text" inputmode="decimal" autocomplete="off" value="0:00" aria-label="بداية المقطع"></div>' +
 '<div class="row"><span>إلى</span><input class="e" type="range" min="0" max="1" step="0.1" value="1"><input class="ev tval" type="text" inputmode="decimal" autocomplete="off" value="0:00" aria-label="نهاية المقطع"></div>' +
-'<div class="btns playsel"><button class="pri play" type="button">▶ اسمع اللي اخترتيه</button></div>' +
+'<div class="btns playsel"><button class="pri play" type="button">▶ اسمع اللي اخترته</button></div>' +
 '<div class="dlsec">' +
 '<div class="cutline">—</div>' +
 '<div class="dltypes"><button class="tbtn on" type="button" data-t="mp3">MP3</button><button class="tbtn" type="button" data-t="wav">WAV</button></div>' +
@@ -8720,7 +8720,7 @@ const f = pickIn.files && pickIn.files[0]; if (!f) return;
 if (card._local) { try { URL.revokeObjectURL(card._local); } catch (e) {} }
 card._local = URL.createObjectURL(f); au.src = card._local; au.load();
 const fb1 = card.querySelector('.dlfull'); if (fb1) fb1.disabled = false; const cb1 = card.querySelector('.dlcut'); if (cb1) cb1.disabled = false;
-const hint = card.querySelector('.pick .hint'); if (hint) hint.textContent = '✓ اتاخد الملف — دلوقتي تقدري تقصّيه وتنزّليه.';
+const hint = card.querySelector('.pick .hint'); if (hint) hint.textContent = '✓ اتاخد الملف — دلوقتي تقدر تقصّه وتنزّله.';
 });
 const s = card.querySelector('input.s'), e = card.querySelector('input.e');
 const sv = card.querySelector('.sv'), ev = card.querySelector('.ev'), sum = card.querySelector('.tsum'), cutline = card.querySelector('.cutline');
@@ -8757,13 +8757,13 @@ const setDur = () => { if (!(au.duration > 0)) return; dur = au.duration; s.max 
 au.addEventListener('loadedmetadata', setDur);
 if (au.readyState >= 1) setDur();
 const playBtn = card.querySelector('.play');
-const resetPlayBtn = () => { if (playBtn) playBtn.textContent = '▶ اسمع اللي اخترتيه'; };
+const resetPlayBtn = () => { if (playBtn) playBtn.textContent = '▶ اسمع اللي اخترته'; };
 const stopSel = () => { stopAt = 0; try { au.pause(); } catch (e0) {} resetPlayBtn(); };
 if (playBtn) playBtn.addEventListener('click', async () => {
 if (!dur) { msg.className = 'msg'; msg.textContent = 'استنى الصوت يحمّل الأول'; return; }
 if (!au.paused && stopAt) { stopSel(); msg.className = 'msg'; msg.textContent = ''; return; }
 const a = +s.value, b = +e.value;
-if (!(b > a)) { msg.className = 'msg'; msg.textContent = 'حددي بداية ونهاية الأول'; return; }
+if (!(b > a)) { msg.className = 'msg'; msg.textContent = 'حدد بداية ونهاية الأول'; return; }
 au.pause(); au.currentTime = a; stopAt = b;
 try {
 await au.play();
@@ -8870,7 +8870,7 @@ const reelHay = r => ((r.topic || '') + ' ' + r.handle + ' ' + accountName(r.han
 const bySort = (x, y) => fcount(y.followers) - fcount(x.followers);
 const items = D.accounts.filter(a => hayLevel(nm(a), qws) >= 2 && (filter === 'all' || a.kind === filter)).sort(bySort);
 if (!term){
-count = D.accounts.length + ' حساب · ' + D.reels.filter(hasAudio).length + ' ريلز · اضغطي على الحساب تشوفي ريلزه';
+count = D.accounts.length + ' حساب · ' + D.reels.filter(hasAudio).length + ' ريلز · اضغط على الحساب تشوف ريلزه';
 body = '<div class="grid">' + items.map(accountGridCard).join('') + '</div>';
 } else {
 const fol = {}; (D.accounts || []).forEach(x => { fol[x.handle] = fcount(x.followers); });
@@ -9040,7 +9040,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=59').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=60').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
@@ -9059,7 +9059,7 @@ window.addEventListener('appinstalled',hide);
     var t=document.createElement('div');t.id='mz-update-toast';t.dir='rtl';
     t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99998;background:#0F3D3E;color:#fff;border-radius:999px;padding:12px 18px;font-weight:700;box-shadow:0 12px 32px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;font-family:inherit';
     var s=document.createElement('span');s.textContent='✨ وصل تحديث جديد';t.appendChild(s);
-    var b=document.createElement('button');b.textContent='حدّثي دلوقتي';
+    var b=document.createElement('button');b.textContent='حدّث دلوقتي';
     b.style.cssText='border:0;background:#fff;color:#0F3D3E;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font-family:inherit';
     b.onclick=doUpdate;t.appendChild(b);document.body.appendChild(t);
   }
@@ -9089,14 +9089,14 @@ function fb(){var i=document.createElement('input');i.value=t;document.body.appe
 try{navigator.clipboard.writeText(t).then(ok,fb)}catch(x){fb()}});
 function mzEmbed(u){var m=String(u).match(/instagram\.com\/(?:reel|p)\/([\w-]+)/);return m?'https://www.instagram.com/reel/'+m[1]+'/embed/':null}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.playhere');if(!b)return;var h=b.parentNode.querySelector('.emb')||b.nextElementSibling;if(!h)return;
-if(h.firstChild){h.innerHTML='';b.textContent='▶ شغّليه هنا';return}
+if(h.firstChild){h.innerHTML='';b.textContent='▶ شغّله هنا';return}
 var u=mzEmbed(b.dataset.u);if(!u){window.open(b.dataset.u,'_blank','noopener');return}
 h.innerHTML='<iframe src="'+u+'" loading="lazy" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="width:100%;max-width:400px;height:560px;border:0;border-radius:14px;margin-top:10px;background:#fff"></iframe>';b.textContent='✕ اقفلي';});
-/* لو ملف الصوت مش موجود: نخفي أدوات القص، ونسيب «الريل الأصلي» و«شغّليه هنا» */
+/* لو ملف الصوت مش موجود: نخفي أدوات القص، ونسيب «الريل الأصلي» و«شغّله هنا» */
 document.addEventListener('error',function(e){var a=e.target;if(!a||a.tagName!=='AUDIO')return;var c=a.closest('.audio-card');if(!c||c.dataset.noaudio)return;c.dataset.noaudio='1';
 var t=c.querySelector('.trim');if(t)t.style.display='none';a.style.display='none';
 var l=c.querySelector('a[href*="instagram.com/"]');var w=document.createElement('div');w.style.marginTop='8px';
-w.innerHTML='<div class="d">الصوت بيتشغّل من الريلز نفسه على إنستجرام.</div>'+(l?'<button type="button" class="playhere" data-u="'+l.href+'" style="margin-top:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّليه هنا</button><div class="emb"></div>':'');c.appendChild(w);},true);
+w.innerHTML='<div class="d">الصوت بيتشغّل من الريلز نفسه على إنستجرام.</div>'+(l?'<button type="button" class="playhere" data-u="'+l.href+'" style="margin-top:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّله هنا</button><div class="emb"></div>':'');c.appendChild(w);},true);
 /* زرار تحميل الريل: لو المتصفح مش بيدعم download، بنفتح الملف في تاب جديد */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.reeldl:not(.reeldl-off)');if(!a)return;var ok=false;try{ok=('download' in document.createElement('a'))}catch(x){}
 if(!ok){e.preventDefault();window.open(a.getAttribute('href'),'_blank','noopener')}});
