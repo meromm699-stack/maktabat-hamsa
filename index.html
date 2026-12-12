@@ -8521,12 +8521,10 @@ const head = '<div class="card">' + av(r.handle, name) + '<div>' +
 return head + audioCard({ file: r.file || '', title: (r.topic || 'ريلز'), duration: r.duration, views: r.views, viewsLabel: r.viewsLabel, sourceUrl: r.url }, { name: name, handle: r.handle });
 }
 function accountGridCard(a){
-const n = (D.reels||[]).filter(r => r.handle === a.handle).length;
-const has = n > 0;
 return '<a class="rcard" href="#/account/' + esc(a.handle) + '">' + av(a.handle, a.name, 'big') +
 '<div class="rname">' + esc(a.name) + '</div>' +
 '<div class="rmeta">' + esc(a.type || '') + ' · ' + esc(a.followers || '') + '</div>' +
-'<div class="rplay">▶ ' + (has ? n + ' ريلز' : 'صفحة الحساب') + '</div></a>';
+'<div class="rplay">▶ صفحة الحساب</div></a>';
 }
 function accountCard(a){
 return '<div class="card">' + av(a.handle, a.name) + '<div>' +
