@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="31">
+<meta name="app-version" content="32">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8545,10 +8545,10 @@ return '<div class="audio-card' + (a.file ? '' : ' nofile') + '" data-file="' + 
 '<div class="d">المدة: ' + dur(a.duration) + ' · المصدر: ريلز @' + bdi(r.handle) + ' · المشاهدات: ' + esc(vl(a)) + ' · <a class="lnk" href="' + esc(a.sourceUrl) + '" target="_blank" rel="noopener">الريلز الأصلي</a></div>' +
 (a.file ? '<audio controls preload="metadata" src="assets/audio/' + esc(a.file) + '"></audio>' : '<audio controls preload="metadata"></audio><div class="pick"><div class="hint">الصوت ده مش متاح جوه التطبيق. نزّليه من إنستجرام بالتطبيق اللي بتستخدميه، واختاريه من هنا، وبعدين اقصّيه ونزّليه زي باقي المقاطع.</div><label class="pri pickbtn">📂 اختاري الملف من موبايلك<input class="pickfile" type="file" accept="audio/*,video/*" hidden></label><button type="button" class="playhere" data-u="' + esc(a.sourceUrl) + '" style="margin-inline-start:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّليه هنا</button><div class="emb"></div></div>') +
 '<div class="trim">' +
-'<div class="hint">قص المقطع: حرّك «من» و«إلى»، اسمع الأول، وبعدين نزّل.</div>' +
-'<div class="row"><span>من</span><input class="s" type="range" min="0" max="1" step="0.1" value="0"><b class="sv">0:00</b></div>' +
-'<div class="row"><span>إلى</span><input class="e" type="range" min="0" max="1" step="0.1" value="1"><b class="ev">0:00</b></div>' +
-'<div class="len">طول المقطع: <b class="lv">—</b></div>' +
+'<div class="hint">قص المقطع: اكتبي الوقت أو حرّكي الشريط، اسمع الأول، وبعدين نزّل.</div>' +
+'<div class="row"><span>من</span><input class="s" type="range" min="0" max="1" step="0.1" value="0"><input class="sv tval" type="text" inputmode="decimal" autocomplete="off" value="0:00" aria-label="بداية المقطع"></div>' +
+'<div class="row"><span>إلى</span><input class="e" type="range" min="0" max="1" step="0.1" value="1"><input class="ev tval" type="text" inputmode="decimal" autocomplete="off" value="0:00" aria-label="نهاية المقطع"></div>' +
+'<div class="len tsum">—</div>' +
 '<div class="btns"><button class="pri play" type="button">▶ اسمع المقطع</button>' +
 '<button class="dlmp3" type="button">⬇ نزّل MP3</button>' +
 '<button class="dlwav" type="button">⬇ WAV</button></div>' +
@@ -8691,16 +8691,36 @@ const fb1 = card.querySelector('.dlfull'); if (fb1) fb1.disabled = false;
 const hint = card.querySelector('.pick .hint'); if (hint) hint.textContent = 'تم: ' + f.name + ' — دلوقتي تقدري تقصّيه وتنزّليه.';
 });
 const s = card.querySelector('input.s'), e = card.querySelector('input.e');
-const sv = card.querySelector('.sv'), ev = card.querySelector('.ev'), lv = card.querySelector('.lv');
+const sv = card.querySelector('.sv'), ev = card.querySelector('.ev'), sum = card.querySelector('.tsum');
 const msg = card.querySelector('.msg');
 let dur = 0, stopAt = 0;
+const fmtT = t => { const n = Math.max(0, Math.round(Number(t) || 0)); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); };
+const parseT = raw => {
+const t = String(raw == null ? '' : raw).trim().replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+if (!t) return null;
+const parts = t.split(':');
+const sec = parts.length === 2 ? (parseFloat(parts[0]) || 0) * 60 + (parseFloat(parts[1]) || 0) : parseFloat(t);
+return isFinite(sec) ? sec : null;
+};
 const refresh = () => {
 if (!dur) return;
 let a = +s.value, b = +e.value;
 if (b <= a + 0.3) { b = Math.min(dur, a + 0.3); e.value = b; }
-sv.textContent = clockT(a); ev.textContent = clockT(b);
-lv.textContent = (b-a).toFixed(1) + ' ثانية';
+if (sv && document.activeElement !== sv) sv.value = fmtT(a);
+if (ev && document.activeElement !== ev) ev.value = fmtT(b);
+if (sum) sum.textContent = 'من ' + fmtT(a) + ' إلى ' + fmtT(b) + ' · الطول ' + Math.round(b - a) + ' ثانية';
 };
+const applyTyped = (inp, rng) => () => {
+if (!dur || !inp) return;
+const t = parseT(inp.value);
+if (t === null) { refresh(); return; }
+rng.value = Math.max(0, Math.min(dur, t));
+refresh();
+};
+if (sv) { sv.addEventListener('change', applyTyped(sv, s)); sv.addEventListener('keydown', k => { if (k.key === 'Enter') { k.preventDefault(); sv.blur(); } }); }
+if (ev) { ev.addEventListener('change', applyTyped(ev, e)); ev.addEventListener('keydown', k => { if (k.key === 'Enter') { k.preventDefault(); ev.blur(); } }); }
+s.addEventListener('input', refresh);
+e.addEventListener('input', refresh);
 const setDur = () => { if (!(au.duration > 0)) return; dur = au.duration; s.max = dur; e.max = dur; s.value = 0; e.value = dur; refresh(); };
 au.addEventListener('loadedmetadata', setDur);
 if (au.readyState >= 1) setDur();
@@ -8973,7 +8993,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=31').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=32').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
@@ -9034,7 +9054,10 @@ w.innerHTML='<div class="d">الصوت بيتشغّل من الريلز نفسه
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.reeldl:not(.reeldl-off)');if(!a)return;var ok=false;try{ok=('download' in document.createElement('a'))}catch(x){}
 if(!ok){e.preventDefault();window.open(a.getAttribute('href'),'_blank','noopener')}});
 </script>
-<style>.audio-card .lnk{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--gold)}.dlstate{margin:8px 0 0;font-size:13px;color:#6b6b6b;line-height:1.5}
+<style>.trim .tval{width:64px;flex:0 0 64px;text-align:center;direction:ltr;font:inherit;font-size:15px;font-weight:700;color:var(--ink);background:var(--card);border:1.5px solid var(--gold);border-radius:10px;padding:7px 4px;font-variant-numeric:tabular-nums}
+.trim .tval:focus{outline:none;border-color:var(--ink)}
+.trim .tsum{font-size:13.5px;font-weight:700;color:var(--ink);background:#EFE7D6;border:1px solid var(--line);border-radius:10px;padding:7px 10px;text-align:center;margin:4px 0 8px}
+.audio-card .lnk{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--gold)}.dlstate{margin:8px 0 0;font-size:13px;color:#6b6b6b;line-height:1.5}
 .dlstate.on{color:#0F6B3E;font-weight:600}
 .dlcache{background:#0F3D3E;color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer;margin-top:8px}
 .dlcache[disabled]{opacity:.6}
