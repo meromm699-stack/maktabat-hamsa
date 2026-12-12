@@ -8523,10 +8523,10 @@ return head + audioCard({ file: r.file || '', title: (r.topic || 'ريلز'), du
 function accountGridCard(a){
 const n = (D.reels||[]).filter(r => r.handle === a.handle).length;
 const has = n > 0;
-return '<a class="rcard" href="' + (has ? '#/account/' + esc(a.handle) : esc(a.profileUrl) + '" target="_blank" rel="noopener') + '">' + av(a.handle, a.name, 'big') +
+return '<a class="rcard" href="#/account/' + esc(a.handle) + '">' + av(a.handle, a.name, 'big') +
 '<div class="rname">' + esc(a.name) + '</div>' +
 '<div class="rmeta">' + esc(a.type || '') + ' · ' + esc(a.followers || '') + '</div>' +
-(has ? '<div class="rplay">▶ ' + n + ' ريلز</div></a>' : '<div class="rplay">افتح على إنستجرام ↗</div></a>');
+'<div class="rplay">▶ ' + (has ? n + ' ريلز' : 'صفحة الحساب') + '</div></a>';
 }
 function accountCard(a){
 return '<div class="card">' + av(a.handle, a.name) + '<div>' +
@@ -8545,7 +8545,7 @@ function audioCard(a, r){
 return '<div class="audio-card' + (a.file ? '' : ' nofile') + '" data-file="' + esc(a.file || '') + '" data-owner="' + esc(r.name) + '" data-title="' + esc(a.title || 'تلاوة') + '">' +
 '<div class="t">' + esc(a.title || 'تلاوة') + '</div>' +
 '<div class="d">المدة: ' + dur(a.duration) + ' · المصدر: ريلز @' + bdi(r.handle) + ' · المشاهدات: ' + esc(vl(a)) + ' · <a class="lnk" href="' + esc(a.sourceUrl) + '" target="_blank" rel="noopener">الريلز الأصلي</a></div>' +
-(a.file ? '<audio controls preload="metadata" src="assets/audio/' + esc(a.file) + '"></audio>' : '<audio controls preload="metadata"></audio><div class="pick"><div class="hint">الصوت ده مش متاح جوه التطبيق. نزّليه من إنستجرام بالتطبيق اللي بتستخدميه، واختاريه من هنا، وبعدين اقصّيه ونزّليه زي باقي المقاطع.</div><label class="pri pickbtn">📂 اختاري الملف من موبايلك<input class="pickfile" type="file" accept="audio/*,video/*" hidden></label></div>') +
+(a.file ? '<audio controls preload="metadata" src="assets/audio/' + esc(a.file) + '"></audio>' : '<audio controls preload="metadata"></audio><div class="pick"><div class="hint">الصوت ده مش متاح جوه التطبيق. نزّليه من إنستجرام بالتطبيق اللي بتستخدميه، واختاريه من هنا، وبعدين اقصّيه ونزّليه زي باقي المقاطع.</div><label class="pri pickbtn">📂 اختاري الملف من موبايلك<input class="pickfile" type="file" accept="audio/*,video/*" hidden></label><button type="button" class="playhere" data-u="' + esc(a.sourceUrl) + '" style="margin-inline-start:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّليه هنا</button><div class="emb"></div></div>') +
 '<div class="trim">' +
 '<div class="hint">قص المقطع: حرّك «من» و«إلى»، اسمع الأول، وبعدين نزّل.</div>' +
 '<div class="row"><span>من</span><input class="s" type="range" min="0" max="1" step="0.1" value="0"><b class="sv">0:00</b></div>' +
@@ -8882,9 +8882,9 @@ main.innerHTML = '<a class="back" href="#/reels">→ كل الحسابات</a>' 
 bindTrims();
 } else if (cur.view === 'quran'){
 const qt = q.trim().toLowerCase();
-const rds = D.readers.filter(r => (r.audios || []).some(a => a.file)).slice().sort((x, y) => fcount(y.followers) - fcount(x.followers));
+const rds = (D.readers || []).slice().sort((x, y) => fcount(y.followers) - fcount(x.followers));
 const byName = rds.filter(r => !qt || (r.name + ' ' + r.handle + ' ' + (r.role || '')).toLowerCase().includes(qt));
-const hits = []; if (qt) rds.forEach(r => r.audios.forEach(a => { if (a.file && ((String(a.title || '') + ' ' + r.name + ' ' + r.handle).toLowerCase().includes(qt) && !byName.includes(r))) hits.push([a, r]); }));
+const hits = []; if (qt) rds.forEach(r => (r.audios || []).forEach(a => { if (((String(a.title || '') + ' ' + r.name + ' ' + r.handle).toLowerCase().includes(qt) && !byName.includes(r))) hits.push([a, r]); }));
 main.innerHTML = listShell(qt ? (byName.length + ' قارئ · ' + hits.length + ' ريلز') : (rds.length + ' قرّاء · كل قارئ صفحته وصوته'),
 (byName.length ? '<div class="grid">' + byName.map(readerCard).join('') + '</div>' : '') + hits.map(h => audioCard(h[0], h[1])).join('') + ((!byName.length && !hits.length) ? '<p class="empty">مفيش نتايج.</p>' : ''), {placeholder: 'دوّر باسم القارئ أو الموضوع'});
 const qi2 = document.getElementById('q');
@@ -8897,7 +8897,7 @@ main.innerHTML = '<a class="back" href="#/quran">→ كل القرّاء</a>' +
 '<div class="hero">' + av(r.handle, r.name, 'big') + '<h2>' + esc(r.name) + '</h2>' +
 '<div class="rmeta">' + esc(r.role || 'قارئ') + ' · ' + esc(r.followers || '') + ' متابع</div>' +
 '<a class="lnk" href="' + esc(r.profileUrl) + '" target="_blank" rel="noopener">افتح حسابه على إنستجرام (@' + bdi(r.handle) + ')</a><div style="margin-top:8px"><button type="button" class="mention" data-m="@' + esc(r.handle) + '" style="margin-inline-start:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer">نسخ المنشن <bdi dir="ltr">@' + esc(r.handle) + '</bdi></button></div></div>' +
-(r.audios.filter(a => a.file).map(a => audioCard(a, r)).join('') || '<p class="empty">صوت تلاوات القارئ ده بيتجهز وهيظهر هنا في التحديث اليومي.</p>');
+((r.audios || []).map(a => audioCard(a, r)).join('') || '<p class="empty">صوت تلاوات القارئ ده بيتجهز وهيظهر هنا في التحديث اليومي.</p>');
 bindTrims();
 } else {
 main.innerHTML = '<p class="empty">الصفحة مش موجودة.</p>';
@@ -9067,7 +9067,6 @@ var u=mzEmbed(b.dataset.u);if(!u){window.open(b.dataset.u,'_blank','noopener');r
 h.innerHTML='<iframe src="'+u+'" loading="lazy" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="width:100%;max-width:400px;height:560px;border:0;border-radius:14px;margin-top:10px;background:#fff"></iframe>';b.textContent='✕ اقفلي';});
 /* لو ملف الصوت مش موجود: نخفي أدوات القص، ونسيب «الريل الأصلي» و«شغّليه هنا» */
 document.addEventListener('error',function(e){var a=e.target;if(!a||a.tagName!=='AUDIO')return;var c=a.closest('.audio-card');if(!c||c.dataset.noaudio)return;c.dataset.noaudio='1';
-if(location.hash.indexOf('#/reader')!==0){c.style.display='none';return;}
 var t=c.querySelector('.trim');if(t)t.style.display='none';a.style.display='none';
 var l=c.querySelector('a[href*="instagram.com/"]');var w=document.createElement('div');w.style.marginTop='8px';
 w.innerHTML='<div class="d">الصوت بيتشغّل من الريلز نفسه على إنستجرام.</div>'+(l?'<button type="button" class="playhere" data-u="'+l.href+'" style="margin-top:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّليه هنا</button><div class="emb"></div>':'');c.appendChild(w);},true);
