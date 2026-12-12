@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="29">
+<meta name="app-version" content="30">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8851,10 +8851,10 @@ count = D.accounts.length + ' حساب · ' + D.reels.length + ' ريلز · ا�
 body = '<div class="grid">' + items.map(accountGridCard).join('') + '</div>';
 } else {
 const fol = {}; (D.accounts || []).forEach(x => { fol[x.handle] = fcount(x.followers); });
-const kindOf = {}; (D.accounts || []).forEach(x => { kindOf[x.handle] = x.kind; });
-const rs = D.reels.filter(r => (filter === 'all' || r.kind === filter) && (String(r.topic || '') + ' ' + r.handle + ' ' + accountName(r.handle)).toLowerCase().includes(term)).sort((x, y) => (fol[y.handle] || 0) - (fol[x.handle] || 0));
-count = items.length + ' حساب · ' + rs.length + ' ريلز';
-body = (rs.length ? '<div class="count">ريلز عن «' + esc(q.trim()) + '»</div>' + rs.map(reelCard).join('') : '') + (items.length ? '<div class="count">حسابات بالاسم</div><div class="grid">' + items.map(accountGridCard).join('') + '</div>' : '');
+const shown = new Set(items.map(a => a.handle));
+const rs = D.reels.filter(r => (filter === 'all' || r.kind === filter) && !shown.has(r.handle) && String(r.topic || '').toLowerCase().includes(term)).sort((x, y) => (fol[y.handle] || 0) - (fol[x.handle] || 0));
+count = items.length + ' حساب' + (rs.length ? ' · ' + rs.length + ' ريلز' : '');
+body = (items.length ? '<div class="grid">' + items.map(accountGridCard).join('') + '</div>' : '') + (rs.length ? '<div class="count">ريلز عن «' + esc(q.trim()) + '»</div>' + rs.map(reelCard).join('') : '');
 if (!items.length && !rs.length) body = '<p class="empty">مفيش نتايج.</p>';
 }
 } else {
@@ -9011,7 +9011,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=29').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=30').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
