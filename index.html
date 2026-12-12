@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="36">
+<meta name="app-version" content="37">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8513,9 +8513,6 @@ const head = '<div class="card">' + av(r.handle, name) + '<div>' +
 '<div class="d">الحساب: @' + bdi(r.handle) + ' · المشاهدات: ' + esc(vl(r)) + ' · آخر تحديث: ' + AR_DATE(r.lastChecked) + ' · البروفايل: instagram.com/' + esc(r.handle) + '</div>' +
 (r.stale ? '<div class="stale">المشاهدات دي مش محدثة</div>' : '') +
 '<a class="lnk" href="' + esc(r.url) + '" target="_blank" rel="noopener">افتح الريلز</a><button type="button" class="mention" data-m="@' + esc(r.handle) + '" style="margin-inline-start:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer">نسخ المنشن <bdi dir="ltr">@' + esc(r.handle) + '</bdi></button><button type="button" class="playhere" data-u="' + esc(r.url) + '" style="margin-inline-start:12px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّليه هنا</button>' +
-  (r.file
-    ? '<a class="reeldl" href="assets/audio/' + esc(r.file) + '" download="' + esc(dlName(r)) + '" target="_blank" rel="noopener" title="ينزّل ملف الصوت على جهازك — لو التحميل مش بدأ، الملف هيفتح في تاب جديد وتحفظيه من هناك">⬇ تحميل الصوت</a>'
-    : '<a class="reeldl reeldl-off" href="' + esc(r.url) + '" target="_blank" rel="noopener" title="الريل ده مفيش له ملف صوت جوه التطبيق — الزرار بيفتح الريل على إنستجرام">مفيش ملف — افتح على إنستجرام</a>') +
   '<div class="emb"></div>';
 return head + audioCard({ file: r.file || '', title: (r.topic || 'ريلز'), duration: r.duration, views: r.views, viewsLabel: r.viewsLabel, sourceUrl: r.url }, { name: name, handle: r.handle }) + '</div></div>';
 }
@@ -8553,11 +8550,12 @@ return '<div class="audio-card' + (a.file ? '' : ' nofile') + '" data-file="' + 
 '<div class="len tsum">—</div>' +
 '<div class="btns"><button class="pri play" type="button">▶ اسمع المقطع</button></div>' +
 '<div class="wavewrap"><canvas class="wave" height="46"></canvas><div class="wavehint">شكل الموجة بيظهر لما تلمس القص</div></div>' +
-'<div class="dlsec"><div class="dlhint">تنزيل</div><div class="btns dlrow">' +
-'<button class="dlmp3" type="button">⬇ نزّل MP3</button>' +
-'<button class="dlwav" type="button">⬇ WAV</button>' +
-'<button class="dl full dlfull" type="button">⬇ نزّل الصوت كامل</button>' +
-'</div></div>' +
+'<div class="dlsec"><div class="dlhint">تنزيل</div>' +
+'<div class="cutline">—</div>' +
+'<div class="dltypes"><button class="tbtn on" type="button" data-t="mp3">MP3</button><button class="tbtn" type="button" data-t="wav">WAV</button></div>' +
+'<button class="dlcut pri" type="button">⬇ تحميل المقصوص</button>' +
+'<button class="dlfull" type="button">⬇ تحميل الصوت كامل</button>' +
+'</div>' +
 '<div class="msg"></div>' +
 '</div></div>';
 }
@@ -8686,16 +8684,16 @@ function bindTrims(){
 document.querySelectorAll('.audio-card').forEach(card => {
 const au = card.querySelector('audio');
 const pickIn = card.querySelector('.pickfile');
-if (card.classList.contains('nofile')) { const fb0 = card.querySelector('.dlfull'); if (fb0) fb0.disabled = true; }
+if (card.classList.contains('nofile')) { const fb0 = card.querySelector('.dlfull'); if (fb0) fb0.disabled = true; const cb0 = card.querySelector('.dlcut'); if (cb0) cb0.disabled = true; }
 if (pickIn) pickIn.addEventListener('change', () => {
 const f = pickIn.files && pickIn.files[0]; if (!f) return;
 if (card._local) { try { URL.revokeObjectURL(card._local); } catch (e) {} }
 card._local = URL.createObjectURL(f); au.src = card._local; au.load();
-const fb1 = card.querySelector('.dlfull'); if (fb1) fb1.disabled = false;
+const fb1 = card.querySelector('.dlfull'); if (fb1) fb1.disabled = false; const cb1 = card.querySelector('.dlcut'); if (cb1) cb1.disabled = false;
 const hint = card.querySelector('.pick .hint'); if (hint) hint.textContent = 'تم: ' + f.name + ' — دلوقتي تقدري تقصّيه وتنزّليه.';
 });
 const s = card.querySelector('input.s'), e = card.querySelector('input.e');
-const sv = card.querySelector('.sv'), ev = card.querySelector('.ev'), sum = card.querySelector('.tsum');
+const sv = card.querySelector('.sv'), ev = card.querySelector('.ev'), sum = card.querySelector('.tsum'), cutline = card.querySelector('.cutline');
 const msg = card.querySelector('.msg');
 let dur = 0, stopAt = 0;
 const fmtT = t => { const n = Math.max(0, Math.round(Number(t) || 0)); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); };
@@ -8713,6 +8711,7 @@ if (b <= a + 0.3) { b = Math.min(dur, a + 0.3); e.value = b; }
 if (sv && document.activeElement !== sv) sv.value = fmtT(a);
 if (ev && document.activeElement !== ev) ev.value = fmtT(b);
 if (sum) sum.textContent = 'من ' + fmtT(a) + ' إلى ' + fmtT(b) + ' · الطول ' + Math.round(b - a) + ' ثانية';
+if (cutline) cutline.textContent = 'المقطع المقصوص: من ' + fmtT(a) + ' إلى ' + fmtT(b) + ' · ' + Math.round(b - a) + ' ثانية';
 };
 const applyTyped = (inp, rng) => () => {
 if (!dur || !inp) return;
@@ -8747,22 +8746,66 @@ catch (e) { waveDrawn = false; }
 }
 const trimBox = card.querySelector('.trim');
 if (trimBox) trimBox.addEventListener('pointerdown', ensureWave, {once:true});
+let dlType = 'mp3';
+const typeBtns = Array.prototype.slice.call(card.querySelectorAll('.dltypes .tbtn'));
+typeBtns.forEach(bt => bt.addEventListener('click', () => {
+dlType = bt.dataset.t;
+typeBtns.forEach(x => x.classList.toggle('on', x === bt));
+}));
+function encodeCut(b, type){
+if (type === 'wav'){
+let wb = b;
+if (b.numberOfChannels > 1){
+const mono = new AudioBuffer({length:b.length, sampleRate:b.sampleRate, numberOfChannels:1});
+const src0 = b.getChannelData(0), dst = mono.getChannelData(0);
+for (let i2=0;i2<src0.length;i2++) dst[i2] = src0[i2];
+wb = mono;
+}
+return {blob: encodeWavBlob(wb), ext:'wav', note:'WAV', dur: wb.duration};
+}
+const ch = isMono(b) ? 1 : 2;
+let kbps = 128, blob = encodeMp3Blob(b, ch, kbps);
+if (blob.size > 2*1024*1024) { kbps = 96; blob = encodeMp3Blob(b, ch, kbps); }
+return {blob: blob, ext:'mp3', note: kbps+'kbps · '+(ch===1?'مونو':'ستيريو'), dur: b.duration};
+}
+const cutBtn = card.querySelector('.dlcut');
+if (cutBtn) cutBtn.addEventListener('click', async () => {
+const t0 = Date.now();
+cutBtn.disabled = true; msg.className = 'msg'; msg.textContent = 'بجهّز المقصوص…';
+try {
+const b = await makeBuf();
+const out = encodeCut(b, dlType);
+const name = fname() + '.' + out.ext;
+offerSave(out.blob, name, msg);
+msg.className = 'msg ok';
+msg.textContent = 'تم: '+name+' · '+out.dur.toFixed(1)+' ثانية · '+out.note+' · '+Math.round(out.blob.size/1024)+' كيلوبايت · '+((Date.now()-t0)/1000).toFixed(1)+' ث';
+} catch (err) { msg.className = 'msg'; msg.textContent = 'مش قادر أطلع المقصوص: ' + err.message; }
+finally { cutBtn.disabled = false; }
+});
 const fullBtn = card.querySelector('.dlfull');
 if (fullBtn) fullBtn.addEventListener('click', async () => {
-const url = srcOf();
-fullBtn.disabled = true; msg.className = 'msg'; msg.textContent = 'بجهّز الملف كامل…';
+const t0 = Date.now();
+fullBtn.disabled = true; msg.className = 'msg'; msg.textContent = 'بجهّز الصوت كامل…';
 try {
+const url = srcOf();
+let blob, name, note;
+if (dlType === 'wav'){
+const buf = await loadBuf(url);
+const out = encodeCut(buf, 'wav');
+blob = out.blob; note = 'WAV';
+name = cleanName(card.dataset.owner) + ' - ' + cleanName(card.dataset.title) + ' (كامل).wav';
+} else {
 const r = await fetch(url, {cache:'force-cache'});
 if (!r.ok) throw new Error('الملف مش موجود (HTTP ' + r.status + ')');
-const blob = await r.blob();
+blob = await r.blob(); note = 'MP3';
 try { const c = await caches.open('quran-media-v1'); await c.put(url, new Response(blob, {headers:{'content-type':'audio/mpeg','content-length':String(blob.size)}})); } catch (e) {}
-const name = cleanName(card.dataset.owner) + ' - ' + cleanName(card.dataset.title) + '.mp3';
-msg.className = 'msg ok';
-msg.textContent = 'جاهز · ' + Math.round(blob.size/1024) + ' كيلوبايت';
+name = cleanName(card.dataset.owner) + ' - ' + cleanName(card.dataset.title) + '.mp3';
+}
 offerSave(blob, name, msg);
-} catch (err) {
-msg.className = 'msg'; msg.textContent = 'مش قادر أنزّل الملف: ' + err.message;
-} finally { fullBtn.disabled = false; }
+msg.className = 'msg ok';
+msg.textContent = 'تم: '+name+' · '+note+' · '+Math.round(blob.size/1024)+' كيلوبايت · '+((Date.now()-t0)/1000).toFixed(1)+' ث';
+} catch (err) { msg.className = 'msg'; msg.textContent = 'مش قادر أنزّل الصوت كامل: ' + err.message; }
+finally { fullBtn.disabled = false; }
 });
 const fname = () => cleanName(card.dataset.owner) + ' - ' + mmss(+s.value) + '-' + mmss(+e.value);
 async function makeBuf(){
@@ -8773,41 +8816,6 @@ const buf = await loadBuf(srcOf());
 ensureWave();
 return await trimBuf(buf, a, Math.min(b, buf.duration));
 }
-card.querySelector('.dlmp3').addEventListener('click', async ev2 => {
-const btn = ev2.currentTarget, t0 = Date.now();
-btn.disabled = true; msg.className = 'msg'; msg.textContent = 'بجهّز المقطع…';
-try {
-const b = await makeBuf();
-const ch = isMono(b) ? 1 : 2;
-let kbps = 128, blob = encodeMp3Blob(b, ch, kbps);
-if (blob.size > 2*1024*1024) { kbps = 96; blob = encodeMp3Blob(b, ch, kbps); }
-const name = fname() + '.mp3';
-offerSave(blob, name, msg);
-msg.className = 'msg ok';
-msg.textContent = 'تم: '+name+' · '+b.duration.toFixed(1)+' ثانية · '+kbps+'kbps · '+(ch===1?'مونو':'ستيريو')+' · '+Math.round(blob.size/1024)+' كيلوبايت · '+((Date.now()-t0)/1000).toFixed(1)+' ث';
-} catch (err) { msg.textContent = 'مش قادر أطلع المقطع: ' + err.message; }
-finally { btn.disabled = false; }
-});
-card.querySelector('.dlwav').addEventListener('click', async ev2 => {
-const btn = ev2.currentTarget, t0 = Date.now();
-btn.disabled = true; msg.className = 'msg'; msg.textContent = 'بجهّز WAV…';
-try {
-const b = await makeBuf();
-let wb = b;
-if (isMono(b) && b.numberOfChannels > 1) {
-const mono = new AudioBuffer({length:b.length, sampleRate:b.sampleRate, numberOfChannels:1});
-const src0 = b.getChannelData(0), dst = mono.getChannelData(0);
-for (let i=0;i<src0.length;i++) dst[i] = src0[i];
-wb = mono;
-}
-const blob = encodeWavBlob(wb);
-const name = fname() + '.wav';
-offerSave(blob, name, msg);
-msg.className = 'msg ok';
-msg.textContent = 'تم: '+name+' · '+wb.duration.toFixed(1)+' ثانية · WAV · '+Math.round(blob.size/1024)+' كيلوبايت · '+((Date.now()-t0)/1000).toFixed(1)+' ث';
-} catch (err) { msg.textContent = 'مش قادر أطلع المقطع: ' + err.message; }
-finally { btn.disabled = false; }
-});
 });
 }
 window.__trimTest = async function(file, a, b){
@@ -8997,7 +9005,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=36').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=37').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
@@ -9063,6 +9071,14 @@ if(!ok){e.preventDefault();window.open(a.getAttribute('href'),'_blank','noopener
 .dlsec .dlhint{font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 7px}
 .dlsec .btns{margin:0;gap:8px}
 .dlsec .btns button{flex:1 1 0;min-width:0;padding:10px 6px;font-size:12.5px;white-space:nowrap}
+.dlsec .cutline{font-size:13px;font-weight:700;color:var(--ink);background:#EFE7D6;border:1px solid var(--line);border-radius:10px;padding:7px 10px;text-align:center;margin:0 0 9px;font-variant-numeric:tabular-nums}
+.dlsec .dltypes{display:flex;gap:8px;margin:0 0 9px}
+.dlsec .tbtn{flex:1 1 0;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:9px 6px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.dlsec .tbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dlsec .dlcut,.dlsec .dlfull{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:12px 10px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;margin:0 0 8px}
+.dlsec .dlcut{background:var(--gold);color:var(--ink);border:0}
+.dlsec .dlfull{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.dlsec button:disabled{opacity:.6}
 .trim .tval{width:64px;flex:0 0 64px;text-align:center;direction:ltr;font:inherit;font-size:15px;font-weight:700;color:var(--ink);background:var(--card);border:1.5px solid var(--gold);border-radius:10px;padding:7px 4px;font-variant-numeric:tabular-nums}
 .trim .tval:focus{outline:none;border-color:var(--ink)}
 .trim .tsum{font-size:13.5px;font-weight:700;color:var(--ink);background:#EFE7D6;border:1px solid var(--line);border-radius:10px;padding:7px 10px;text-align:center;margin:4px 0 8px}
