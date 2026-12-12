@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "accounts": [
   {
    "handle": "alaa_jaber_",
@@ -11,8 +11,8 @@
    "profileUrl": "https://www.instagram.com/alaa_jaber_/",
    "photo": "assets/img/alaa_jaber_.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "posts": 762
   },
@@ -26,8 +26,8 @@
    "profileUrl": "https://www.instagram.com/ahmadalsabouni/",
    "photo": "assets/img/ahmadalsabouni.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": true,
    "posts": 162
@@ -42,8 +42,8 @@
    "profileUrl": "https://www.instagram.com/ybh.100/",
    "photo": "assets/img/ybh.100.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "verified": true,
    "posts": 1486
@@ -58,8 +58,8 @@
    "profileUrl": "https://www.instagram.com/hamza_al_fadel/",
    "photo": "assets/img/hamza_al_fadel.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 849
   },
@@ -73,8 +73,8 @@
    "profileUrl": "https://www.instagram.com/arxamira/",
    "photo": "assets/img/arxamira.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 441
   },
@@ -88,8 +88,8 @@
    "profileUrl": "https://www.instagram.com/omarabdelkafy/",
    "photo": "assets/img/omarabdelkafy.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "posts": 508
   },
@@ -103,8 +103,8 @@
    "profileUrl": "https://www.instagram.com/tahernasrofficial/",
    "photo": "assets/img/tahernasrofficial.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "note": "سكرين شوت 2026-12-07 كان لريل مش للبروفايل، فمفيش عدد متابعين فيه يتأكد. الأرقام المسجّلة (2.5M) من آخر قراءة، مش متأكدة النهاردة.",
    "posts": 2862
@@ -119,8 +119,8 @@
    "profileUrl": "https://www.instagram.com/mojahed.obed/",
    "photo": "assets/img/mojahed.obed.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": true,
    "posts": 191
@@ -135,8 +135,8 @@
    "profileUrl": "https://www.instagram.com/mmohamedofficial/",
    "photo": "assets/img/mmohamedofficial.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "posts": 999
   },
@@ -150,8 +150,8 @@
    "profileUrl": "https://www.instagram.com/mshari_bodraid/",
    "photo": "assets/img/mshari_bodraid.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "note": "الحساب موثّق (علامة توثيق في السكرين شوت). سكرين شوت تاني كان «أعاد النشر» من حساب تاني — يعني الريل المعروض مش منشوره الأصلي.",
    "verified": true,
@@ -167,8 +167,8 @@
    "profileUrl": "https://www.instagram.com/adviser_azzah/",
    "photo": "assets/img/adviser_azzah.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 618
   },
@@ -182,8 +182,8 @@
    "profileUrl": "https://www.instagram.com/dr.ola.life/",
    "photo": "assets/img/dr.ola.life.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 144
   },
@@ -197,8 +197,8 @@
    "profileUrl": "https://www.instagram.com/nisreen.kenzy22/",
    "photo": "assets/img/nisreen.kenzy22.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "note": "السكرين شوت مكتوب فيه noreen.kenzy22 و nisreen.kenzy22 فوق بعض. الهاندل المسجّل هنا nisreen.kenzy22 (نسرين سكيك، 1.5M) — مش مضاف حساب تاني بنفس الاسم.",
    "posts": 325
@@ -213,8 +213,8 @@
    "profileUrl": "https://www.instagram.com/amr_montasser1/",
    "photo": "assets/img/amr_montasser1.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 1196
   },
@@ -228,7 +228,7 @@
    "profileUrl": "https://www.instagram.com/yahyaalmasaeed/",
    "photo": "assets/img/yahyaalmasaeed.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "discovery": "no-results",
    "kind": "شيوخ",
    "verified": true,
@@ -244,8 +244,8 @@
    "profileUrl": "https://www.instagram.com/noor.rihan_/",
    "photo": "assets/img/noor.rihan_.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 2107
   },
@@ -259,8 +259,8 @@
    "profileUrl": "https://www.instagram.com/kemotivation/",
    "photo": "assets/img/kemotivation.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 3672
   },
@@ -274,8 +274,8 @@
    "profileUrl": "https://www.instagram.com/kamalnazzal/",
    "photo": "assets/img/kamalnazzal.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "verified": true,
    "posts": 827
@@ -290,8 +290,8 @@
    "profileUrl": "https://www.instagram.com/mohamed_voice/",
    "photo": "assets/img/mohamed_voice.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 628
   },
@@ -305,8 +305,8 @@
    "profileUrl": "https://www.instagram.com/basma_shahla/",
    "photo": "assets/img/basma_shahla.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 1075
   },
@@ -320,8 +320,8 @@
    "profileUrl": "https://www.instagram.com/drahmedelarabyofficial/",
    "photo": "assets/img/drahmedelarabyofficial.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "verified": true,
    "posts": 200
@@ -336,8 +336,8 @@
    "profileUrl": "https://www.instagram.com/abdalkader_houria/",
    "photo": "assets/img/abdalkader_houria.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "verified": true,
    "posts": 308
@@ -352,8 +352,8 @@
    "profileUrl": "https://www.instagram.com/dr.fatma.anter/",
    "photo": "assets/img/dr.fatma.anter.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "verified": true,
    "posts": 1176
@@ -368,8 +368,8 @@
    "profileUrl": "https://www.instagram.com/os4xo/",
    "photo": "assets/img/os4xo.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 666,
    "verified": true,
@@ -386,8 +386,8 @@
    "profileUrl": "https://www.instagram.com/abbas_alfadil_/",
    "photo": "assets/img/abbas_alfadil_.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "note": "اتضاف من سكرين شوت بعتتها مروة 2026-12-07؛ الاسم والأرقام والصورة من صفحة الحساب العامة (إيمبد إنستجرام) في نفس اليوم. الصورة من صفحة الحساب العامة (إيمبد إنستجرام) 2026-12-07.",
    "posts": 1743
@@ -402,8 +402,8 @@
    "profileUrl": "https://www.instagram.com/eslam_gamal.aziz/",
    "photo": "assets/img/eslam_gamal.aziz.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "verified": true,
    "posts": 1465
@@ -418,8 +418,8 @@
    "profileUrl": "https://www.instagram.com/dr.odai_naimat/",
    "photo": "assets/img/dr.odai_naimat.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": true,
    "posts": 93
@@ -434,8 +434,8 @@
    "profileUrl": "https://www.instagram.com/bader_alnufais/",
    "photo": "assets/img/bader_alnufais.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "posts": 729
   },
@@ -449,8 +449,8 @@
    "profileUrl": "https://www.instagram.com/m.heshamofficial/",
    "photo": "assets/img/m.heshamofficial.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 1242
   },
@@ -464,8 +464,8 @@
    "profileUrl": "https://www.instagram.com/farah.alshekh/",
    "photo": "assets/img/farah.alshekh.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "posts": 543
@@ -479,9 +479,9 @@
    "section": "ديني",
    "profileUrl": "https://www.instagram.com/ayoubfekry/",
    "photo": "assets/img/ayoubfekry.jpg",
-   "lastChecked": "2026-12-11",
+   "lastChecked": "2026-12-10",
    "stale": false,
-   "discovery": "no-results",
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 1593
   },
@@ -495,8 +495,8 @@
    "profileUrl": "https://www.instagram.com/zahra.layq/",
    "photo": "assets/img/zahra.layq.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 452
   },
@@ -510,8 +510,8 @@
    "profileUrl": "https://www.instagram.com/aya_sezigen/",
    "photo": "assets/img/aya_sezigen.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 134
   },
@@ -525,8 +525,8 @@
    "profileUrl": "https://www.instagram.com/mostafaaborawash/",
    "photo": "assets/img/mostafaaborawash.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 265
   },
@@ -540,8 +540,8 @@
    "profileUrl": "https://www.instagram.com/asmae.elfarissi/",
    "photo": "assets/img/asmae.elfarissi.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 1248
   },
@@ -555,8 +555,8 @@
    "profileUrl": "https://www.instagram.com/s1k9r/",
    "photo": "assets/img/s1k9r.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "posts": 1004
@@ -571,8 +571,8 @@
    "profileUrl": "https://www.instagram.com/dr_heshamesmat/",
    "photo": "assets/img/dr_heshamesmat.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "posts": 148,
    "bio": "Dr.Hesham Esmat",
@@ -588,8 +588,8 @@
    "profileUrl": "https://www.instagram.com/belalalgohmani/",
    "photo": "assets/img/belalalgohmani.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "verified": false,
    "posts": 354
@@ -604,8 +604,8 @@
    "profileUrl": "https://www.instagram.com/fahadalmoteary/",
    "photo": "assets/img/fahadalmoteary.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "posts": 1260,
    "bio": "إمام وخطيب مسجد الدولة الكبير",
@@ -621,8 +621,8 @@
    "profileUrl": "https://www.instagram.com/f9le/",
    "photo": "assets/img/f9le.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "note": "اتضاف من سكرين شوت بعتتها مروة 2026-12-07؛ الاسم والأرقام والصورة من صفحة الحساب العامة (إيمبد إنستجرام) في نفس اليوم. الصورة من صفحة الحساب العامة (إيمبد إنستجرام) 2026-12-07.",
    "posts": 1358
@@ -637,8 +637,8 @@
    "profileUrl": "https://www.instagram.com/omar_d9/",
    "photo": "assets/img/omar_d9.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": true,
    "posts": 924
@@ -653,8 +653,8 @@
    "profileUrl": "https://www.instagram.com/ayahesham.soliman/",
    "photo": "assets/img/ayahesham.soliman.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 804
   },
@@ -668,8 +668,8 @@
    "profileUrl": "https://www.instagram.com/hala_shehada93/",
    "photo": "assets/img/hala_shehada93.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 3205
   },
@@ -683,8 +683,8 @@
    "profileUrl": "https://www.instagram.com/skh.2060/",
    "photo": "assets/img/skh.2060.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "posts": 84
@@ -699,8 +699,8 @@
    "profileUrl": "https://www.instagram.com/alghusun.188/",
    "photo": "assets/img/alghusun.188.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "note": "البايو اللي في سكرين شوت 2026-12-07 مكتوب فيه «محتوى ذكاء اصطناعي». ريل شافته: «رفيق، رقيق، خفيف، وكأن لا ظل له» — ٣٦٠ ألف لايك.",
    "posts": 279
@@ -715,8 +715,8 @@
    "profileUrl": "https://www.instagram.com/aya.mahmoud_official/",
    "photo": "assets/img/aya.mahmoud_official.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "posts": 442
   },
@@ -730,8 +730,8 @@
    "profileUrl": "https://www.instagram.com/abushawishissam/",
    "photo": "assets/img/abushawishissam.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 920
   },
@@ -745,8 +745,8 @@
    "profileUrl": "https://www.instagram.com/omaima_khedr/",
    "photo": "assets/img/omaima_khedr.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 391
   },
@@ -760,8 +760,8 @@
    "profileUrl": "https://www.instagram.com/dua.simply.me/",
    "photo": "assets/img/dua.simply.me.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 17
   },
@@ -775,8 +775,8 @@
    "profileUrl": "https://www.instagram.com/ameerdanaofficial/",
    "photo": "assets/img/ameerdanaofficial.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "posts": 44
   },
@@ -790,8 +790,8 @@
    "profileUrl": "https://www.instagram.com/sutoor_lines/",
    "photo": "assets/img/sutoor_lines.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 453
   },
@@ -805,8 +805,8 @@
    "profileUrl": "https://www.instagram.com/salma_maiz/",
    "photo": "assets/img/salma_maiz.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 1971
   },
@@ -820,8 +820,8 @@
    "profileUrl": "https://www.instagram.com/medjdouli_ne/",
    "photo": "assets/img/medjdouli_ne.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 142
   },
@@ -835,8 +835,8 @@
    "profileUrl": "https://www.instagram.com/a7mad_shamel/",
    "photo": "assets/img/a7mad_shamel.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "verified": true,
    "posts": 1064
@@ -851,8 +851,8 @@
    "profileUrl": "https://www.instagram.com/nur.alfurqan/",
    "photo": "assets/img/nur.alfurqan.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 616
   },
@@ -866,8 +866,8 @@
    "profileUrl": "https://www.instagram.com/moekonga/",
    "photo": "assets/img/moekonga.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "posts": 6545
@@ -882,8 +882,8 @@
    "profileUrl": "https://www.instagram.com/mostafa_albaik1/",
    "photo": "assets/img/mostafa_albaik1.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "verified": true,
    "posts": 483
@@ -898,8 +898,8 @@
    "profileUrl": "https://www.instagram.com/eman.magdi.abdulaziz/",
    "photo": "assets/img/eman.magdi.abdulaziz.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "note": "من سكرين شوت 2026-12-07: 114 ألف متابع، 70 منشور، 258 متابعة، البايو: «EGY 📍 KSA — لعل قلبك يجد هنا ما يعينه 🌱 — إن الغمر غالب فلا تقبل له ثمنًا إلا الجنة — ﴿وَأَنَّ إِلَىٰ رَبِّكَ الْمُنتَهَىٰ﴾»، ولينك تيك توك iman.magdi. (كان مسجّل 115K قبل التحديث)",
    "posts": 76
@@ -914,7 +914,7 @@
    "profileUrl": "https://www.instagram.com/saadelmula/",
    "photo": "assets/img/saadelmula.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "discovery": "no-results",
    "kind": "شيوخ",
    "verified": false,
@@ -930,8 +930,8 @@
    "profileUrl": "https://www.instagram.com/3avus/",
    "photo": "assets/img/3avus.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "posts": 406
   },
@@ -945,8 +945,8 @@
    "profileUrl": "https://www.instagram.com/moh.k.1/",
    "photo": "assets/img/moh.k.1.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "posts": 130
@@ -961,8 +961,8 @@
    "profileUrl": "https://www.instagram.com/ojalomar/",
    "photo": "assets/img/ojalomar.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "posts": 370
@@ -977,8 +977,8 @@
    "profileUrl": "https://www.instagram.com/amjad_samir246/",
    "photo": "assets/img/amjad_samir246.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "شيوخ",
    "verified": false,
    "note": "مروة أكدت 2026-12-07 إن الشيخ أمجد سمير معندوش حساب رسمي على إنستجرام، واللي موجود حسابات تانية بتنشر باسمه. الصفحة دي (amjad_samir246) مكتوب في البايو بتاعها بالأحمر «ليست الصفحة الرسمية للشيخ أمجد»، وفيه كمان حساب amgadsamer1 ناشر ريل باسمه (تربية نفسك بـ الله — ٩٬٩٣٩ لايك في السكرين شوت) بس الإيمبد بتاعه مش راجع بيانات دلوقتي فمش مضاف كحساب. الريلز اللي تحت من الصفحة غير الرسمية، والصورة والأرقام من صفحة الحساب العامة 2026-12-07.",
@@ -993,9 +993,9 @@
    "section": "ديني",
    "profileUrl": "https://www.instagram.com/noorcast_deen/",
    "photo": "assets/img/noorcast_deen.jpg",
-   "lastChecked": "2026-12-11",
+   "lastChecked": "2026-12-10",
    "stale": false,
-   "discovery": "no-results",
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "posts": 19
@@ -1010,8 +1010,8 @@
    "profileUrl": "https://www.instagram.com/mohammedfadaaq/",
    "photo": "assets/img/mohammedfadaaq.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": true,
    "posts": 230
@@ -1026,8 +1026,8 @@
    "profileUrl": "https://www.instagram.com/latakia_horse/",
    "photo": "assets/img/latakia_horse.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "posts": 353
@@ -1042,8 +1042,8 @@
    "profileUrl": "https://www.instagram.com/al_bayan.23/",
    "photo": "assets/img/al_bayan.23.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "posts": 64
@@ -1058,8 +1058,8 @@
    "profileUrl": "https://www.instagram.com/asm.qu7/",
    "photo": "assets/img/asm.qu7.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "posts": 105
@@ -1074,8 +1074,8 @@
    "profileUrl": "https://www.instagram.com/ziadelsharkawy9/",
    "photo": "assets/img/ziadelsharkawy9.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "note": "اتضاف من سكرين شوت بعتتها مروة 2026-12-07؛ الاسم والأرقام والصورة من صفحة الحساب العامة (إيمبد إنستجرام) في نفس اليوم. الصورة من صفحة الحساب العامة (إيمبد إنستجرام) 2026-12-07.",
    "posts": 162
@@ -1090,8 +1090,8 @@
    "profileUrl": "https://www.instagram.com/albesatahmadi/",
    "photo": "assets/img/albesatahmadi.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "posts": 209
@@ -1121,8 +1121,8 @@
    "profileUrl": "https://www.instagram.com/abbasfarhani_/",
    "photo": "assets/img/abbasfarhani_.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "posts": 330
@@ -1137,8 +1137,8 @@
    "profileUrl": "https://www.instagram.com/ahmed.elaraby.official/",
    "photo": "assets/img/ahmed.elaraby.official.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "note": "11,200 متابع · 151 منشور · 133 متابعة · البايو: «كاتب في الأدب العربي» · الاسم في الصفحة: «د احمد العربي - الصفحه الرسم…». الأرقام من سكرين شوت مروة بتاريخ 2026-12-07. ملاحظة: فيه حساب تاني في الداتا اسمه drahmedelarabyofficial (930K، داعية وأستاذ فقه) — ممكن يكون شخص مختلف، محتاج تأكيد من مروة.",
@@ -1154,8 +1154,8 @@
    "profileUrl": "https://www.instagram.com/made.by.nour3/",
    "photo": "assets/img/made.by.nour3.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "posts": 319
@@ -1170,7 +1170,7 @@
    "profileUrl": "https://www.instagram.com/obada.99/",
    "photo": "",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "discovery": "no-results",
    "kind": "عادية",
    "verified": false,
@@ -1188,8 +1188,8 @@
    "profileUrl": "https://www.instagram.com/mhmd327208/",
    "photo": "assets/img/mhmd327208.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "posts": 92
@@ -1204,8 +1204,8 @@
    "profileUrl": "https://www.instagram.com/othmane_zaidi/",
    "photo": "assets/img/othmane_zaidi.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "posts": 10
@@ -1220,8 +1220,8 @@
    "profileUrl": "https://www.instagram.com/qtsh56/",
    "photo": "assets/img/qtsh56.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "posts": 34
@@ -1236,29 +1236,29 @@
    "profileUrl": "https://www.instagram.com/nour.roushdy/",
    "photo": "assets/img/nour.roushdy.jpg",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "discovery": "no-results",
+   "stale": false,
+   "discovery": "ok",
    "kind": "عادية",
    "verified": false,
    "posts": 11
+  },
+  {
+   "handle": "ibrahiiim.13",
+   "name": "إبراهيم الحلقي",
+   "type": "الشيخ الطفل: مواعظ وأدعية ومحادثات مع والده (درعا، سوريا)",
+   "followers": "3.2M",
+   "followersCount": 3226805,
+   "section": "ديني",
+   "profileUrl": "https://www.instagram.com/ibrahiiim.13/",
+   "photo": "assets/img/ibrahiiim.13.jpg",
+   "lastChecked": "2026-12-12",
+   "stale": false,
+   "discovery": "ok",
+   "kind": "شيوخ",
+   "posts": 506
   }
  ],
  "reels": [
-  {
-   "handle": "yahyaalmasaeed",
-   "code": "DMdT9htNmj6",
-   "url": "https://www.instagram.com/reel/DMdT9htNmj6/",
-   "topic": "ريلز",
-   "views": 13800000,
-   "viewsLabel": "13.8M",
-   "section": "ديني",
-   "kind": "شيوخ",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
-  },
   {
    "handle": "nisreen.kenzy22",
    "code": "DFsUNK4oG0h",
@@ -1271,22 +1271,7 @@
    "file": "nisreen.kenzy22-DFsUNK4oG0h.mp3",
    "duration": 17.4,
    "lastChecked": "2026-12-10",
-   "stale": true
-  },
-  {
-   "handle": "yahyaalmasaeed",
-   "code": "DMv1RGENODr",
-   "url": "https://www.instagram.com/reel/DMv1RGENODr/",
-   "topic": "ريلز",
-   "views": 7400000,
-   "viewsLabel": "7.4M",
-   "section": "ديني",
-   "kind": "شيوخ",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false
   },
   {
    "handle": "hamza_al_fadel",
@@ -1300,7 +1285,7 @@
    "file": "hamza_al_fadel-DTnqUnPCAx0.mp3",
    "duration": 39.5,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "arxamira",
@@ -1312,7 +1297,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "arxamira-DfPXtyMu4oH.mp3",
    "duration": 129.7,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -1329,7 +1314,7 @@
    "file": "noor.rihan_-Dc8PSvmOkYT.mp3",
    "duration": 67.5,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "noor.rihan_",
@@ -1343,7 +1328,7 @@
    "file": "noor.rihan_-Dc3gMZbsrVq.mp3",
    "duration": 115.8,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "hamza_al_fadel",
@@ -1357,7 +1342,7 @@
    "file": "hamza_al_fadel-DRICpugk746.mp3",
    "duration": 39.1,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "hamza_al_fadel",
@@ -1371,7 +1356,7 @@
    "file": "hamza_al_fadel-DE7yydXy510.mp3",
    "duration": 63.4,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "omar_d9",
@@ -1385,7 +1370,7 @@
    "file": "omar_d9-DRHfFizjW2I.mp3",
    "duration": 32.7,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "ahmadalsabouni",
@@ -1397,7 +1382,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ahmadalsabouni-DgLBBY3AxZ4.mp3",
    "duration": 59,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -1412,7 +1397,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mostafaaborawash-DecWnewNZTH.mp3",
    "duration": 30.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -1429,7 +1414,7 @@
    "file": "mostafaaborawash-DdETOQdNNkZ.mp3",
    "duration": 17.5,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "basma_shahla",
@@ -1443,7 +1428,7 @@
    "file": "basma_shahla-C6ijmAAN7st.mp3",
    "duration": 37.9,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "arxamira",
@@ -1455,7 +1440,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "arxamira-DgkZiu0i-Hh.mp3",
    "duration": 131.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -1470,25 +1455,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mojahed.obed-DgRyCu6ox0i.mp3",
    "duration": 42.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
-  },
-  {
-   "handle": "mostafa_albaik1",
-   "code": "DOy2Q19iBUx",
-   "url": "https://www.instagram.com/reel/DOy2Q19iBUx/",
-   "topic": "ريلز",
-   "views": 1700000,
-   "viewsLabel": "1.7M",
-   "section": "ديني",
-   "kind": "شيوخ",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
   },
   {
    "handle": "mojahed.obed",
@@ -1500,7 +1470,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mojahed.obed-DfxqiuIoLqZ.mp3",
    "duration": 34.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -1517,22 +1487,7 @@
    "file": "dr.odai_naimat-DcgiBP5iiO3.mp3",
    "duration": 21.8,
    "lastChecked": "2026-12-10",
-   "stale": true
-  },
-  {
-   "handle": "mostafa_albaik1",
-   "code": "DKxVJEJtSID",
-   "url": "https://www.instagram.com/reel/DKxVJEJtSID/",
-   "topic": "ريلز",
-   "views": 1600000,
-   "viewsLabel": "1.6M",
-   "section": "ديني",
-   "kind": "شيوخ",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false
   },
   {
    "handle": "arxamira",
@@ -1546,7 +1501,7 @@
    "file": "arxamira-DM8O9ZAT0FO.mp3",
    "duration": 88.2,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "ameerdanaofficial",
@@ -1560,7 +1515,7 @@
    "file": "ameerdanaofficial-Dezj9LBgIuq.mp3",
    "duration": 72.1,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "ahmadalsabouni",
@@ -1574,7 +1529,7 @@
    "file": "ahmadalsabouni-DNL3JB8yN3K.mp3",
    "duration": 47.6,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "dr.odai_naimat",
@@ -1588,7 +1543,7 @@
    "file": "dr.odai_naimat-DdO5WeoCArv.mp3",
    "duration": 28,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "ahmadalsabouni",
@@ -1602,22 +1557,7 @@
    "file": "ahmadalsabouni-DSQM7qqkkZn.mp3",
    "duration": 36.6,
    "lastChecked": "2026-12-10",
-   "stale": true
-  },
-  {
-   "handle": "mostafa_albaik1",
-   "code": "Df9k0VCoNBa",
-   "url": "https://www.instagram.com/reel/Df9k0VCoNBa/",
-   "topic": "ريلز",
-   "views": 1400000,
-   "viewsLabel": "1.4M",
-   "section": "ديني",
-   "kind": "شيوخ",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false
   },
   {
    "handle": "medjdouli_ne",
@@ -1631,7 +1571,7 @@
    "file": "medjdouli_ne-Dd9qJ-Dqk1K.mp3",
    "duration": 129.6,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "mshari_bodraid",
@@ -1645,7 +1585,7 @@
    "file": "mshari_bodraid-DSqQMqtjJQj.mp3",
    "duration": 55.1,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "asmae.elfarissi",
@@ -1659,22 +1599,7 @@
    "file": "asmae.elfarissi-DY7wid5xAbb.mp3",
    "duration": 26.1,
    "lastChecked": "2026-12-10",
-   "stale": true
-  },
-  {
-   "handle": "mostafa_albaik1",
-   "code": "DQ2RifyiN_2",
-   "url": "https://www.instagram.com/reel/DQ2RifyiN_2/",
-   "topic": "ريلز",
-   "views": 1200000,
-   "viewsLabel": "1.2M",
-   "section": "ديني",
-   "kind": "شيوخ",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false
   },
   {
    "handle": "3avus",
@@ -1688,7 +1613,7 @@
    "file": "3avus-Dc_I4l9MYyw.mp3",
    "duration": 41.9,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "alaa_jaber_",
@@ -1700,10 +1625,10 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no video_url",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false,
+   "file": "alaa_jaber_-DgQEMY-o1b5.mp3",
+   "duration": 44.4,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "m.heshamofficial",
@@ -1717,7 +1642,7 @@
    "file": "m.heshamofficial-DfVow8zM2Yt.mp3",
    "duration": 80.1,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "adviser_azzah",
@@ -1731,7 +1656,7 @@
    "file": "adviser_azzah-DOWCay_DLp1.mp3",
    "duration": 58.4,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "basma_shahla",
@@ -1745,7 +1670,7 @@
    "file": "basma_shahla-DFOLy1st-Oj.mp3",
    "duration": 31,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "alaa_jaber_",
@@ -1757,7 +1682,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "alaa_jaber_-DgKk6IGIc-M.mp3",
    "duration": 60.7,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -1772,7 +1697,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "dr.odai_naimat-DfNK1vkiY2I.mp3",
    "duration": 35.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -1789,7 +1714,7 @@
    "file": "omarabdelkafy-DDup5S1zlGk.mp3",
    "duration": 86.8,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "3avus",
@@ -1803,7 +1728,7 @@
    "file": "3avus-Dcy_VA0M382.mp3",
    "duration": 93.2,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "tahernasrofficial",
@@ -1817,7 +1742,7 @@
    "file": "tahernasrofficial-DBeuHREKTX7.mp3",
    "duration": 89.2,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "fahadalmoteary",
@@ -1829,10 +1754,10 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false,
+   "file": "fahadalmoteary-DNjGlcMICLu.mp3",
+   "duration": 102.2,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "nisreen.kenzy22",
@@ -1844,7 +1769,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "nisreen.kenzy22-DgQNRl5o0FB.mp3",
    "duration": 24.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -1861,7 +1786,7 @@
    "file": "3avus-DcrdQbSMxqa.mp3",
    "duration": 18.1,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "salma_maiz",
@@ -1875,22 +1800,7 @@
    "file": "salma_maiz-CUIn5G1qUtc.mp3",
    "duration": 16.3,
    "lastChecked": "2026-12-10",
-   "stale": true
-  },
-  {
-   "handle": "its_yazanjo",
-   "code": "DfQBU3Bx1MX",
-   "url": "https://www.instagram.com/reel/DfQBU3Bx1MX/",
-   "topic": "ريلز",
-   "views": 761600,
-   "viewsLabel": "761.6K",
-   "section": "ديني",
-   "kind": "عادية",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false
   },
   {
    "handle": "kemotivation",
@@ -1904,7 +1814,7 @@
    "file": "kemotivation-C6terFcNnRR.mp3",
    "duration": 74,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "ahmadalsabouni",
@@ -1918,7 +1828,7 @@
    "file": "ahmadalsabouni-DgdB_Duu13Y.mp3",
    "duration": 56.3,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "mmohamedofficial",
@@ -1932,7 +1842,7 @@
    "file": "mmohamedofficial-DDKURBUIR9d.mp3",
    "duration": 59.6,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "eman.magdi.abdulaziz",
@@ -1946,7 +1856,7 @@
    "file": "eman.magdi.abdulaziz-DeFLwf4CHiP.mp3",
    "duration": 175.6,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "kemotivation",
@@ -1960,7 +1870,7 @@
    "file": "kemotivation-DAOaWhmsQNZ.mp3",
    "duration": 254.9,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "mmohamedofficial",
@@ -1974,7 +1884,7 @@
    "file": "mmohamedofficial-DDcQr_SI-tL.mp3",
    "duration": 45.4,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "mohammedfadaaq",
@@ -1988,7 +1898,7 @@
    "file": "mohammedfadaaq-Des_HIzIZZm.mp3",
    "duration": 74.3,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "noor.rihan_",
@@ -2002,7 +1912,7 @@
    "file": "noor.rihan_-Df9g81BOG_M.mp3",
    "duration": 59.7,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "hamza_al_fadel",
@@ -2014,7 +1924,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "hamza_al_fadel-Df5NNezOoqm.mp3",
    "duration": 38.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2031,7 +1941,7 @@
    "file": "amr_montasser1-DgiDku7i8Tb.mp3",
    "duration": 134.8,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "omar_d9",
@@ -2045,7 +1955,7 @@
    "file": "omar_d9-DRzWai7DLzL.mp3",
    "duration": 36.5,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "aya_sezigen",
@@ -2059,7 +1969,7 @@
    "file": "aya_sezigen-Ddj1yFGxmTR.mp3",
    "duration": 78.9,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "asmae.elfarissi",
@@ -2073,7 +1983,7 @@
    "file": "asmae.elfarissi-DgQda1Cx8rq.mp3",
    "duration": 31,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "arxamira",
@@ -2087,7 +1997,7 @@
    "file": "arxamira-DNyUI1lZuRp.mp3",
    "duration": 76.6,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "abushawishissam",
@@ -2101,7 +2011,7 @@
    "file": "abushawishissam-DYNhquSspAf.mp3",
    "duration": 14,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "zahra.layq",
@@ -2113,7 +2023,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "zahra.layq-DgQSYuDDcuV.mp3",
    "duration": 136.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2130,7 +2040,7 @@
    "file": "medjdouli_ne-DgfxjZlx2_f.mp3",
    "duration": 125.6,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "abushawishissam",
@@ -2144,7 +2054,7 @@
    "file": "abushawishissam-DXm1bDuDCmg.mp3",
    "duration": 85.8,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "omar_d9",
@@ -2156,25 +2066,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "omar_d9-DgUyjdMtG6k.mp3",
    "duration": 54.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
-  },
-  {
-   "handle": "its_yazanjo",
-   "code": "Ddeli-tsH3o",
-   "url": "https://www.instagram.com/reel/Ddeli-tsH3o/",
-   "topic": "ريلز",
-   "views": 438200,
-   "viewsLabel": "438.2K",
-   "section": "ديني",
-   "kind": "عادية",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
   },
   {
    "handle": "mojahed.obed",
@@ -2188,7 +2083,7 @@
    "file": "mojahed.obed-DfaRm3nom1r.mp3",
    "duration": 38.3,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "ahmadalsabouni",
@@ -2200,7 +2095,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ahmadalsabouni-DgPoFp2o0kT.mp3",
    "duration": 51.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2217,7 +2112,7 @@
    "file": "mohamed_voice-DOy6M0HDDmV.mp3",
    "duration": 6.1,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "asmae.elfarissi",
@@ -2231,22 +2126,7 @@
    "file": "asmae.elfarissi-DgYUBl-RZKS.mp3",
    "duration": 41.3,
    "lastChecked": "2026-12-10",
-   "stale": true
-  },
-  {
-   "handle": "its_yazanjo",
-   "code": "Dgdpj3kMwKf",
-   "url": "https://www.instagram.com/reel/Dgdpj3kMwKf/",
-   "topic": "ريلز",
-   "views": 397000,
-   "viewsLabel": "397K",
-   "section": "ديني",
-   "kind": "عادية",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false
   },
   {
    "handle": "dr.odai_naimat",
@@ -2258,25 +2138,10 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "dr.odai_naimat-DfSZaciCvee.mp3",
    "duration": 29.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
-  },
-  {
-   "handle": "abbasfarhani_",
-   "code": "Dd4rSIwg0O5",
-   "url": "https://www.instagram.com/reel/Dd4rSIwg0O5/",
-   "topic": "ريلز",
-   "views": 370900,
-   "viewsLabel": "370.9K",
-   "section": "ديني",
-   "kind": "عادية",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
   },
   {
    "handle": "ayoubfekry",
@@ -2288,7 +2153,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ayoubfekry-DgXjzpGt9OP.mp3",
    "duration": 47.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2303,7 +2168,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "omarabdelkafy-DgVbHaEJ_7F.mp3",
    "duration": 37.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2318,7 +2183,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "hamza_al_fadel-DfkZKkbOIWG.mp3",
    "duration": 41.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2335,22 +2200,7 @@
    "file": "mohammedfadaaq-Dfnxq1EILRC.mp3",
    "duration": 72.2,
    "lastChecked": "2026-12-10",
-   "stale": true
-  },
-  {
-   "handle": "its_yazanjo",
-   "code": "Dfc4uZxRoX3",
-   "url": "https://www.instagram.com/reel/Dfc4uZxRoX3/",
-   "topic": "ريلز",
-   "views": 340000,
-   "viewsLabel": "340K",
-   "section": "ديني",
-   "kind": "عادية",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false
   },
   {
    "handle": "abushawishissam",
@@ -2364,7 +2214,7 @@
    "file": "abushawishissam-DCFRbdPsK5x.mp3",
    "duration": 22.9,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "asm.qu7",
@@ -2376,10 +2226,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no video_url",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false,
+   "file": "asm.qu7-DdHpbOFsHZ-.mp3",
+   "duration": 67.6,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "ayahesham.soliman",
@@ -2393,7 +2243,7 @@
    "file": "ayahesham.soliman-DePk_eUoONt.mp3",
    "duration": 101.2,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "amjad_samir246",
@@ -2405,7 +2255,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "amjad_samir246-DONucotCB5S.mp3",
    "duration": 156.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2422,7 +2272,7 @@
    "file": "eman.magdi.abdulaziz-DXUXTkogrwV.mp3",
    "duration": 154.9,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "mojahed.obed",
@@ -2436,7 +2286,7 @@
    "file": "mojahed.obed-Dezvq1BuOmy.mp3",
    "duration": 28.4,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "nisreen.kenzy22",
@@ -2450,22 +2300,7 @@
    "file": "nisreen.kenzy22-DecF1dYsfyC.mp3",
    "duration": 103.9,
    "lastChecked": "2026-12-10",
-   "stale": true
-  },
-  {
-   "handle": "saadelmula",
-   "code": "DgdKHpNi1fo",
-   "url": "https://www.instagram.com/reel/DgdKHpNi1fo/",
-   "topic": "ريلز",
-   "views": 284800,
-   "viewsLabel": "284.8K",
-   "section": "ديني",
-   "kind": "شيوخ",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false
   },
   {
    "handle": "tahernasrofficial",
@@ -2477,7 +2312,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "tahernasrofficial-DgX9ZqaskMr.mp3",
    "duration": 38,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2492,7 +2327,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "omarabdelkafy-DgDZkQppUBM.mp3",
    "duration": 18.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2509,7 +2344,7 @@
    "file": "medjdouli_ne-DdZe0AOqjqF.mp3",
    "duration": 26.3,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "mmohamedofficial",
@@ -2523,7 +2358,7 @@
    "file": "mmohamedofficial-DMFx-pFISou.mp3",
    "duration": 23.9,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "alghusun.188",
@@ -2537,7 +2372,7 @@
    "file": "alghusun.188-DgS2Z6SN9u5.mp3",
    "duration": 15,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "arxamira",
@@ -2551,7 +2386,7 @@
    "file": "arxamira-DYAVv64M8SE.mp3",
    "duration": 70.5,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "mohamed_voice",
@@ -2565,7 +2400,7 @@
    "file": "mohamed_voice-DN8RSf5jGxt.mp3",
    "duration": 7.9,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "nisreen.kenzy22",
@@ -2579,7 +2414,7 @@
    "file": "nisreen.kenzy22-Db2ipiYM52w.mp3",
    "duration": 8.2,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "kamalnazzal",
@@ -2591,25 +2426,10 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "kamalnazzal-DgPLBneKQ5o.mp3",
    "duration": 31.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
-  },
-  {
-   "handle": "amjad_samir246",
-   "code": "DMDNYB_I1-R",
-   "url": "https://www.instagram.com/reel/DMDNYB_I1-R/",
-   "topic": "الاستخارة",
-   "views": 249100,
-   "viewsLabel": "249.1K",
-   "section": "ديني",
-   "kind": "شيوخ",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
   },
   {
    "handle": "dr_heshamesmat",
@@ -2621,10 +2441,10 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false,
+   "file": "dr_heshamesmat-DgakyUwmS8d.mp3",
+   "duration": 473.6,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "kamalnazzal",
@@ -2636,7 +2456,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "kamalnazzal-DghJg_AqEnl.mp3",
    "duration": 35.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2653,22 +2473,7 @@
    "file": "kemotivation-DYCR0huNP7q.mp3",
    "duration": 346.2,
    "lastChecked": "2026-12-10",
-   "stale": true
-  },
-  {
-   "handle": "its_yazanjo",
-   "code": "DduPA4Gqy2F",
-   "url": "https://www.instagram.com/reel/DduPA4Gqy2F/",
-   "topic": "ريلز",
-   "views": 228800,
-   "viewsLabel": "228.8K",
-   "section": "ديني",
-   "kind": "عادية",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false
   },
   {
    "handle": "noor.rihan_",
@@ -2680,8 +2485,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true
+   "stale": false,
+   "file": "noor.rihan_-DgqLwkeNjK3.mp3",
+   "duration": 130.9,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "nisreen.kenzy22",
@@ -2693,7 +2500,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "nisreen.kenzy22-DgLSgOxo-h2.mp3",
    "duration": 11,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2708,10 +2515,10 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false,
+   "file": "dr_heshamesmat-DgS2TzfGVXg.mp3",
+   "duration": 217.4,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "alaa_jaber_",
@@ -2723,7 +2530,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "alaa_jaber_-Dgm3V7PRyHE.mp3",
    "duration": 65.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2740,7 +2547,7 @@
    "file": "mojahed.obed-DgagGQsIX8x.mp3",
    "duration": 44.2,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "tahernasrofficial",
@@ -2754,7 +2561,7 @@
    "file": "tahernasrofficial-DKz73SUKjKk.mp3",
    "duration": 50.7,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "dr.ola.life",
@@ -2768,7 +2575,7 @@
    "file": "dr.ola.life-DecUpHDtKhS.mp3",
    "duration": 329.1,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "ayoubfekry",
@@ -2782,7 +2589,7 @@
    "file": "ayoubfekry-Dc1N-e9tHym.mp3",
    "duration": 35.2,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "obada.99",
@@ -2794,25 +2601,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "obada.99-DgfCQV4Od1t.mp3",
    "duration": 41.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
-  },
-  {
-   "handle": "amjad_samir246",
-   "code": "DMVyZ3BIk5y",
-   "url": "https://www.instagram.com/reel/DMVyZ3BIk5y/",
-   "topic": "أخطر ٤ فتن على الدعاة",
-   "views": 184800,
-   "viewsLabel": "184.8K",
-   "section": "ديني",
-   "kind": "شيوخ",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
   },
   {
    "handle": "aya_sezigen",
@@ -2824,7 +2616,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "aya_sezigen-Der0t9htUIU.mp3",
    "duration": 96.7,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2839,7 +2631,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "made.by.nour3-DgfipcKsfGW.mp3",
    "duration": 50,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2856,7 +2648,7 @@
    "file": "dr.ola.life-Dgh_-RfNCus.mp3",
    "duration": 93,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "salma_maiz",
@@ -2868,7 +2660,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "salma_maiz-DfsBiFvIwrC.mp3",
    "duration": 44.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2885,7 +2677,7 @@
    "file": "mshari_bodraid-DgavxkDgv2q.mp3",
    "duration": 13.5,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "ojalomar",
@@ -2897,7 +2689,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ojalomar-DgkO9cGsTLw.mp3",
    "duration": 17.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2912,7 +2704,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "abdalkader_houria-Dgnlj0IMJbq.mp3",
    "duration": 43.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2928,9 +2720,9 @@
    "kind": "شيوخ",
    "lastChecked": "2026-12-08",
    "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "file": "fahadalmoteary-DgdYWcSMY0w.mp3",
+   "duration": 51.9,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "dr.fatma.anter",
@@ -2942,7 +2734,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "dr.fatma.anter-Dgfnc2mx2TI.mp3",
    "duration": 90.7,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2959,7 +2751,7 @@
    "file": "mshari_bodraid-DgOC222RG_w.mp3",
    "duration": 28.6,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "ayoubfekry",
@@ -2971,7 +2763,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ayoubfekry-DgIOlfrNgwB.mp3",
    "duration": 30.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -2988,7 +2780,7 @@
    "file": "omarabdelkafy-DWekYeWM5bd.mp3",
    "duration": 36.7,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "ameerdanaofficial",
@@ -3000,7 +2792,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ameerdanaofficial-DXr1dlmAGKY.mp3",
    "duration": 20.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3015,10 +2807,10 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false,
+   "file": "dr_heshamesmat-DghjdwOj3hA.mp3",
+   "duration": 154.9,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "ameerdanaofficial",
@@ -3030,7 +2822,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ameerdanaofficial-DfFs5M5Afri.mp3",
    "duration": 43.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3045,7 +2837,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "tahernasrofficial-Df2hE3uM4Kh.mp3",
    "duration": 91.7,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3062,7 +2854,7 @@
    "file": "alaa_jaber_-C7mNJwINEPD.mp3",
    "duration": 60.7,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "omarabdelkafy",
@@ -3076,7 +2868,7 @@
    "file": "omarabdelkafy-DY5EE4AM6HW.mp3",
    "duration": 94.4,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "kamalnazzal",
@@ -3088,25 +2880,10 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "kamalnazzal-DgZaZbGgAhH.mp3",
    "duration": 30.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
-  },
-  {
-   "handle": "yahyaalmasaeed",
-   "code": "DgDX4e9sE0d",
-   "url": "https://www.instagram.com/reel/DgDX4e9sE0d/",
-   "topic": "ريلز",
-   "views": 118200,
-   "viewsLabel": "118.2K",
-   "section": "ديني",
-   "kind": "شيوخ",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
   },
   {
    "handle": "belalalgohmani",
@@ -3118,7 +2895,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "belalalgohmani-DeRkU_ZoafD.mp3",
    "duration": 53.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3135,7 +2912,7 @@
    "file": "mohamed_voice-DIKNCT2OrQb.mp3",
    "duration": 52.3,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "moh.k.1",
@@ -3147,7 +2924,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "moh.k.1-DgdDpW4IZRZ.mp3",
    "duration": 23.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3162,7 +2939,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "adviser_azzah-DgaB6mrNATO.mp3",
    "duration": 59.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3177,25 +2954,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mohamed_voice-Df8FPkdN2Ah.mp3",
    "duration": 112.7,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
-  },
-  {
-   "handle": "dr.fatma.anter",
-   "code": "DfZ6rGDMdbk",
-   "url": "https://www.instagram.com/reel/DfZ6rGDMdbk/",
-   "topic": "ريلز",
-   "views": 107900,
-   "viewsLabel": "107.9K",
-   "section": "ديني",
-   "kind": "شيوخ",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
   },
   {
    "handle": "dr.ola.life",
@@ -3207,7 +2969,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "dr.ola.life-DgXwPTItdpI.mp3",
    "duration": 153.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3222,7 +2984,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mohamed_voice-DgBItMGg54T.mp3",
    "duration": 46.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3239,7 +3001,7 @@
    "file": "ameerdanaofficial-DfaTskcgHIA.mp3",
    "duration": 34.1,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "ybh.100",
@@ -3251,7 +3013,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ybh.100-Dgf-HR6A4Wg.mp3",
    "duration": 162.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3268,20 +3030,6 @@
    "file": "alaa_jaber_-Dge5GIGRCgQ.mp3",
    "duration": 42.6,
    "lastChecked": "2026-12-10",
-   "stale": true
-  },
-  {
-   "handle": "ayoubfekry",
-   "code": "Df2iIabNslg",
-   "url": "https://www.instagram.com/reel/Df2iIabNslg/",
-   "topic": "\"مش كل خروج ليه رجوع\" — علاقات",
-   "views": 100738,
-   "viewsLabel": "100K",
-   "section": "ديني",
-   "kind": "عادية",
-   "file": "ayoubfekry-Df2iIabNslg.mp3",
-   "duration": 44.6,
-   "lastChecked": "2026-12-11",
    "stale": false
   },
   {
@@ -3296,22 +3044,21 @@
    "file": "m.heshamofficial-DfHqkSSsZES.mp3",
    "duration": 34.5,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
-   "handle": "dr.fatma.anter",
-   "code": "Df7cOCoMdzt",
-   "url": "https://www.instagram.com/reel/Df7cOCoMdzt/",
-   "topic": "ريلز",
-   "views": 99800,
-   "viewsLabel": "99.8K",
+   "handle": "ayoubfekry",
+   "code": "Df2iIabNslg",
+   "url": "https://www.instagram.com/reel/Df2iIabNslg/",
+   "topic": "\"مش كل خروج ليه رجوع\" — علاقات",
+   "views": 99755,
+   "viewsLabel": "99K",
    "section": "ديني",
-   "kind": "شيوخ",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "kind": "عادية",
+   "file": "ayoubfekry-Df2iIabNslg.mp3",
+   "duration": 44.6,
+   "lastChecked": "2026-12-10",
+   "stale": false
   },
   {
    "handle": "adviser_azzah",
@@ -3323,7 +3070,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "adviser_azzah-DgkZuLOt7w4.mp3",
    "duration": 64.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3338,7 +3085,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ybh.100-DgWaAUSoO-H.mp3",
    "duration": 105.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3353,7 +3100,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "basma_shahla-DghsGeeOlAn.mp3",
    "duration": 164.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3370,7 +3117,7 @@
    "file": "hala_shehada93-DZ4qs-SuCsp.mp3",
    "duration": 100.4,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "basma_shahla",
@@ -3382,25 +3129,10 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "basma_shahla-DgcOxoqIkhD.mp3",
    "duration": 70.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
-  },
-  {
-   "handle": "yahyaalmasaeed",
-   "code": "DgF__mBshsD",
-   "url": "https://www.instagram.com/reel/DgF__mBshsD/",
-   "topic": "ريلز",
-   "views": 89500,
-   "viewsLabel": "89.5K",
-   "section": "ديني",
-   "kind": "شيوخ",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
   },
   {
    "handle": "ayoubfekry",
@@ -3414,7 +3146,7 @@
    "file": "ayoubfekry-Dghw9-rOhKU.mp3",
    "duration": 48.1,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "s1k9r",
@@ -3426,7 +3158,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "s1k9r-DgitZq6Brfi.mp3",
    "duration": 12.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3441,7 +3173,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ayahesham.soliman-DganHvkMGRN.mp3",
    "duration": 41.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3456,7 +3188,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "f9le-DOBuRuiAsTd.mp3",
    "duration": 43.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3471,7 +3203,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "drahmedelarabyofficial-DghtNepKoMg.mp3",
    "duration": 58.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3486,7 +3218,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "drahmedelarabyofficial-DgXz0HPohCZ.mp3",
    "duration": 61,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3501,7 +3233,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "basma_shahla-DfzPgW2itYA.mp3",
    "duration": 77.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3516,7 +3248,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ojalomar-DgiTkyQvn1N.mp3",
    "duration": 26.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3531,7 +3263,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "al_bayan.23-DfRAk_2svBU.mp3",
    "duration": 53.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3546,8 +3278,10 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true
+   "stale": false,
+   "file": "dr_heshamesmat-DgnmSQKjIeI.mp3",
+   "duration": 137.6,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "farah.alshekh",
@@ -3559,7 +3293,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "farah.alshekh-DgW_2ghNSSD.mp3",
    "duration": 99.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3576,7 +3310,7 @@
    "file": "sutoor_lines-DfruLgrJmx5.mp3",
    "duration": 40.1,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "medjdouli_ne",
@@ -3588,7 +3322,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "medjdouli_ne-Dgho98SNha3.mp3",
    "duration": 96,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3603,7 +3337,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "belalalgohmani-DeRqQc4Ng40.mp3",
    "duration": 190.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3618,25 +3352,10 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mshari_bodraid-DgidukIgQ7m.mp3",
    "duration": 18,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
-  },
-  {
-   "handle": "yahyaalmasaeed",
-   "code": "Dfz58DNsBTK",
-   "url": "https://www.instagram.com/reel/Dfz58DNsBTK/",
-   "topic": "ريلز",
-   "views": 70000,
-   "viewsLabel": "70K",
-   "section": "ديني",
-   "kind": "شيوخ",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
   },
   {
    "handle": "al_bayan.23",
@@ -3648,7 +3367,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "al_bayan.23-DfNhzn6sZkT.mp3",
    "duration": 43.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3663,7 +3382,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "obada.99-DgkTcoNOUVC.mp3",
    "duration": 62.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3678,7 +3397,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "asmae.elfarissi-Dgn3zsrA7bk.mp3",
    "duration": 114.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3693,7 +3412,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ybh.100-DgaLUWEI2ur.mp3",
    "duration": 249.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3708,7 +3427,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "eslam_gamal.aziz-DgfrDL9R0yw.mp3",
    "duration": 30.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3723,7 +3442,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "kamalnazzal-DgTDk48g6Tb.mp3",
    "duration": 29.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3738,7 +3457,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "eslam_gamal.aziz-DghkWLYtu_Z.mp3",
    "duration": 46.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3753,7 +3472,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "abdalkader_houria-DgdSct3NOLx.mp3",
    "duration": 57.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3770,7 +3489,7 @@
    "file": "zahra.layq-C4ssxSqCRpR.mp3",
    "duration": 49.8,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "dr_heshamesmat",
@@ -3782,8 +3501,10 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true
+   "stale": false,
+   "file": "dr_heshamesmat-DgqN9aHk8-E.mp3",
+   "duration": 116.3,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "kamalnazzal",
@@ -3795,7 +3516,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "kamalnazzal-DgVu609AoYz.mp3",
    "duration": 60,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3810,7 +3531,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "omar_d9-DgTEq6oNUEL.mp3",
    "duration": 37.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3825,7 +3546,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "drahmedelarabyofficial-DgSni5Roc2D.mp3",
    "duration": 40.7,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3842,7 +3563,7 @@
    "file": "bader_alnufais-DgfWe1fqNX_.mp3",
    "duration": 74.5,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "bader_alnufais",
@@ -3856,7 +3577,7 @@
    "file": "bader_alnufais-DVf6_6DjA6P.mp3",
    "duration": 41.5,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "abdalkader_houria",
@@ -3868,8 +3589,10 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true
+   "stale": false,
+   "file": "abdalkader_houria-DgqR53dBQgb.mp3",
+   "duration": 50.2,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "dr.ola.life",
@@ -3883,7 +3606,7 @@
    "file": "dr.ola.life-Dfr48D1ttcz.mp3",
    "duration": 99.9,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "dr.ola.life",
@@ -3895,7 +3618,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "dr.ola.life-DgaV5n0trhw.mp3",
    "duration": 179.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3910,10 +3633,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no video_url",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false,
+   "file": "noorcast_deen-Dgnp5spxbnJ.mp3",
+   "duration": 41.9,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "drahmedelarabyofficial",
@@ -3925,7 +3648,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "drahmedelarabyofficial-DgaOCJ3o44c.mp3",
    "duration": 65.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3942,7 +3665,7 @@
    "file": "alghusun.188-Df-PHgBNR5o.mp3",
    "duration": 11.1,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "omaima_khedr",
@@ -3954,7 +3677,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "omaima_khedr-DgcsO0pipiz.mp3",
    "duration": 57.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3969,7 +3692,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "abdalkader_houria-DgVk_YKNUXx.mp3",
    "duration": 29.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -3986,7 +3709,7 @@
    "file": "ayahesham.soliman-DfSoMmOottA.mp3",
    "duration": 158.5,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "kemotivation",
@@ -3998,8 +3721,10 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true
+   "stale": false,
+   "file": "kemotivation-DgAb7iNoB02.mp3",
+   "duration": 166.2,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "ybh.100",
@@ -4011,7 +3736,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ybh.100-DgAruYWuKuk.mp3",
    "duration": 40.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4028,7 +3753,7 @@
    "file": "tahernasrofficial-DO9OMakDGNk.mp3",
    "duration": 50,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "bader_alnufais",
@@ -4040,7 +3765,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "bader_alnufais-DgZ7FWwM4N9.mp3",
    "duration": 23.7,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4057,7 +3782,7 @@
    "file": "adviser_azzah-Dgft4nXtYCr.mp3",
    "duration": 52.4,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "ayahesham.soliman",
@@ -4069,7 +3794,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ayahesham.soliman-DgQPM7Eob_6.mp3",
    "duration": 106.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4086,7 +3811,7 @@
    "file": "nur.alfurqan-DS0PiyUiGEl.mp3",
    "duration": 24.5,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "amr_montasser1",
@@ -4100,7 +3825,7 @@
    "file": "amr_montasser1-Df4coTvI7AR.mp3",
    "duration": 260.8,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "latakia_horse",
@@ -4112,7 +3837,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "latakia_horse-Dgnh1qkKITK.mp3",
    "duration": 23.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4127,7 +3852,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mmohamedofficial-Dghm4EiwtSi.mp3",
    "duration": 30.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4144,7 +3869,7 @@
    "file": "mohammedfadaaq-DfdRShwOajZ.mp3",
    "duration": 79,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "omaima_khedr",
@@ -4158,7 +3883,7 @@
    "file": "omaima_khedr-DdMoKe8KN3y.mp3",
    "duration": 118.3,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "bader_alnufais",
@@ -4170,7 +3895,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "bader_alnufais-DgccXp9IDCQ.mp3",
    "duration": 23,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4185,7 +3910,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "obada.99-DgmxAQHuBEh.mp3",
    "duration": 35.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4200,7 +3925,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mostafaaborawash-DdFykmnIujU.mp3",
    "duration": 73.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4215,7 +3940,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "eman.magdi.abdulaziz-DgYQlrbOxIo.mp3",
    "duration": 101.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4230,7 +3955,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "hala_shehada93-DgHqTUpu7lg.mp3",
    "duration": 38.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4245,7 +3970,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "skh.2060-DfvEtN9I0ZT.mp3",
    "duration": 48.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4260,7 +3985,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "belalalgohmani-Dgb2yhCIWyo.mp3",
    "duration": 89.7,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4277,7 +4002,7 @@
    "file": "omaima_khedr-DPL_PssDOjc.mp3",
    "duration": 62.7,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "nur.alfurqan",
@@ -4291,7 +4016,7 @@
    "file": "nur.alfurqan-DgQUkg2IoAZ.mp3",
    "duration": 72.3,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "hala_shehada93",
@@ -4305,7 +4030,7 @@
    "file": "hala_shehada93-DgAag62ufs9.mp3",
    "duration": 55,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "farah.alshekh",
@@ -4317,7 +4042,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "farah.alshekh-DgVYnD0N6lp.mp3",
    "duration": 118.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4332,7 +4057,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "eman.magdi.abdulaziz-DgF9Mc0CD2S.mp3",
    "duration": 124.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4349,7 +4074,7 @@
    "file": "amr_montasser1-DfVIZNzhPF9.mp3",
    "duration": 157,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "abdalkader_houria",
@@ -4361,7 +4086,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "abdalkader_houria-Dgif1XjNXBc.mp3",
    "duration": 36.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4376,7 +4101,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "asmae.elfarissi-DggAqCAg3C3.mp3",
    "duration": 40.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4391,7 +4116,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "dr.fatma.anter-DgNa0Q1MYiH.mp3",
    "duration": 154.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4406,7 +4131,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "aya.mahmoud_official-DgiodpBNh7w.mp3",
    "duration": 51.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4421,8 +4146,10 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true
+   "stale": false,
+   "file": "kemotivation-DgFSdCAoeK7.mp3",
+   "duration": 99.8,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "ybh.100",
@@ -4434,7 +4161,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ybh.100-DgPoUkPRKnm.mp3",
    "duration": 316.7,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4449,7 +4176,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "skh.2060-DggEPscM1Ro.mp3",
    "duration": 13.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4466,7 +4193,7 @@
    "file": "eman.magdi.abdulaziz-DXewPH2gleF.mp3",
    "duration": 108.3,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "drahmedelarabyofficial",
@@ -4478,7 +4205,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "drahmedelarabyofficial-Dgau8rcKXLq.mp3",
    "duration": 80.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4493,7 +4220,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "salma_maiz-DfXv4xlokbi.mp3",
    "duration": 50.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4510,7 +4237,7 @@
    "file": "sutoor_lines-Dfr56iDpl6q.mp3",
    "duration": 22.7,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "zahra.layq",
@@ -4524,7 +4251,7 @@
    "file": "zahra.layq-CzHDsnuN-7i.mp3",
    "duration": 25,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "omaima_khedr",
@@ -4536,7 +4263,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "omaima_khedr-DgYBvRiCThU.mp3",
    "duration": 65.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4551,7 +4278,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "albesatahmadi-DgaJCkxIg9z.mp3",
    "duration": 88.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4566,7 +4293,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "belalalgohmani-DexB_eholcf.mp3",
    "duration": 31,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4581,7 +4308,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "latakia_horse-DgfhNctq_3l.mp3",
    "duration": 19.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4596,7 +4323,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "s1k9r-DggFtjmBFk5.mp3",
    "duration": 17.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4613,7 +4340,7 @@
    "file": "nur.alfurqan-DgF9z3Vo-sP.mp3",
    "duration": 50.5,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "zahra.layq",
@@ -4625,7 +4352,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "zahra.layq-DgSvGf9NUi0.mp3",
    "duration": 45.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4642,7 +4369,7 @@
    "file": "dua.simply.me-DfmzoFNTltZ.mp3",
    "duration": 135.1,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "farah.alshekh",
@@ -4654,10 +4381,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no video_url",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false,
+   "file": "farah.alshekh-DgS1C12tJGi.mp3",
+   "duration": 30.3,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "al_bayan.23",
@@ -4669,7 +4396,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "al_bayan.23-DfzfQ7DMlVk.mp3",
    "duration": 70.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4686,7 +4413,7 @@
    "file": "aya_sezigen-Df7nzodNU8y.mp3",
    "duration": 64.9,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "ojalomar",
@@ -4698,7 +4425,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ojalomar-DgmztlZMOF7.mp3",
    "duration": 27.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4713,7 +4440,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mohammedfadaaq-DgdvcWVItIb.mp3",
    "duration": 77.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4730,7 +4457,7 @@
    "file": "ameerdanaofficial-DR4uEvCjPYI.mp3",
    "duration": 88.4,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "farah.alshekh",
@@ -4742,7 +4469,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "farah.alshekh-DgdZMx_Ry7G.mp3",
    "duration": 47.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4757,7 +4484,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "s1k9r-DglKVXJhxbK.mp3",
    "duration": 19.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4774,7 +4501,7 @@
    "file": "omaima_khedr-Dc9aWCOKBOx.mp3",
    "duration": 92.6,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "medjdouli_ne",
@@ -4786,7 +4513,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "medjdouli_ne-DgndyDOReq8.mp3",
    "duration": 29.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4801,7 +4528,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "dua.simply.me-DeL7EKSgFYf.mp3",
    "duration": 6.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4816,8 +4543,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true
+   "stale": false,
+   "file": "albesatahmadi-DgqNbEmP1Z7.mp3",
+   "duration": 64.1,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "alghusun.188",
@@ -4829,7 +4558,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "alghusun.188-Dgf64T2Mcar.mp3",
    "duration": 11.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4844,7 +4573,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "noAudio": true,
    "audioError": "ffmpeg dio/dua.simply.me-Dfr8QvaE9Wl.mp3.\nError opening output files: Invalid argument\n",
    "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
@@ -4859,7 +4588,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "amjad_samir246-DdzhnNbIonk.mp3",
    "duration": 56.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4874,7 +4603,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mmohamedofficial-DgmZ2r4hi_7.mp3",
    "duration": 124.7,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4891,22 +4620,7 @@
    "file": "aya_sezigen-DgfU5s3N9cu.mp3",
    "duration": 54.5,
    "lastChecked": "2026-12-10",
-   "stale": true
-  },
-  {
-   "handle": "saadelmula",
-   "code": "Dgsmi6dhvEI",
-   "url": "https://www.instagram.com/reel/Dgsmi6dhvEI/",
-   "topic": "ريلز",
-   "views": 20200,
-   "viewsLabel": "20.2K",
-   "section": "ديني",
-   "kind": "شيوخ",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false
   },
   {
    "handle": "sutoor_lines",
@@ -4920,7 +4634,7 @@
    "file": "sutoor_lines-DgBePGKIK5A.mp3",
    "duration": 48.1,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "skh.2060",
@@ -4932,7 +4646,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "skh.2060-DgNxFiOh6lF.mp3",
    "duration": 19.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4947,7 +4661,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "alghusun.188-DgmpeVns-Qw.mp3",
    "duration": 16.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -4964,7 +4678,7 @@
    "file": "bader_alnufais-DU-ywPBDFzo.mp3",
    "duration": 23.8,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "ayahesham.soliman",
@@ -4978,7 +4692,7 @@
    "file": "ayahesham.soliman-DeHzqsSIdME.mp3",
    "duration": 85.2,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "obada.99",
@@ -4990,7 +4704,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "obada.99-Dgcif-wsib1.mp3",
    "duration": 44.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5007,7 +4721,7 @@
    "file": "adviser_azzah-Dgc4hLzsZc-.mp3",
    "duration": 53.6,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "noor.rihan_",
@@ -5019,7 +4733,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "noor.rihan_-Dgc6vguN7bP.mp3",
    "duration": 59.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5036,7 +4750,7 @@
    "file": "dua.simply.me-DgPmWd9gPbr.mp3",
    "duration": 139.7,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "moh.k.1",
@@ -5048,7 +4762,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "moh.k.1-Dffkb5sRW1Y.mp3",
    "duration": 32.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5063,7 +4777,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "amjad_samir246-DXCwaBpjMU3.mp3",
    "duration": 41.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5078,7 +4792,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mshari_bodraid-DgfXzh4RBH1.mp3",
    "duration": 163.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5093,7 +4807,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "albesatahmadi-Dgh3XphtcMH.mp3",
    "duration": 81.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5108,7 +4822,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "nour.roushdy-DWMSzDwjMb3.mp3",
    "duration": 10.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5123,7 +4837,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "skh.2060-DfwkpG3Inlg.mp3",
    "duration": 46,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5138,25 +4852,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "skh.2060-Df7ypExoAz8.mp3",
    "duration": 31.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
-  },
-  {
-   "handle": "m.heshamofficial",
-   "code": "DfKPUfEMETx",
-   "url": "https://www.instagram.com/reel/DfKPUfEMETx/",
-   "topic": "ريلز",
-   "views": 14900,
-   "viewsLabel": "14.9K",
-   "section": "عام",
-   "kind": "عادية",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
   },
   {
    "handle": "dua.simply.me",
@@ -5170,7 +4869,7 @@
    "file": "dua.simply.me-Dfhr6fFTY-f.mp3",
    "duration": 98.6,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "obada.99",
@@ -5182,7 +4881,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "obada.99-DghoKSWuaZW.mp3",
    "duration": 38.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5197,7 +4896,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "amjad_samir246-DORUFayDP1-.mp3",
    "duration": 138.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5212,7 +4911,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "s1k9r-Df7_Ye4xICf.mp3",
    "duration": 11.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5227,10 +4926,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no video_url",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false,
+   "file": "ziadelsharkawy9-DgW3ONdN0Ok.mp3",
+   "duration": 49.6,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "amjad_samir246",
@@ -5242,7 +4941,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "amjad_samir246-DOOxM3MDPJ4.mp3",
    "duration": 136.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5257,7 +4956,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "aya_sezigen-DepRPyOsxtn.mp3",
    "duration": 100.7,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5272,7 +4971,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "hala_shehada93-DfkjuYSuWci.mp3",
    "duration": 28.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5287,7 +4986,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "qtsh56-DgdTA92oxWy.mp3",
    "duration": 14.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5302,7 +5001,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "eslam_gamal.aziz-Dge7NQOtGVm.mp3",
    "duration": 76.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5317,7 +5016,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "made.by.nour3-Dgh7wJfM5zQ.mp3",
    "duration": 30.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5332,7 +5031,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "s1k9r-Dgn2-CFBxkW.mp3",
    "duration": 16.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5349,7 +5048,7 @@
    "file": "salma_maiz-DZqMJW3oIVv.mp3",
    "duration": 49,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "belalalgohmani",
@@ -5361,7 +5060,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "belalalgohmani-DghdlbaN9m5.mp3",
    "duration": 43,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5378,7 +5077,7 @@
    "file": "dr.odai_naimat-DOLyNlqjIp7.mp3",
    "duration": 57.3,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "zahra.layq",
@@ -5392,7 +5091,7 @@
    "file": "zahra.layq-DNDsCvpNKxW.mp3",
    "duration": 48,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "fahadalmoteary",
@@ -5404,10 +5103,10 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false,
+   "file": "fahadalmoteary-DgdMtqDi1sM.mp3",
+   "duration": 62.7,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "hala_shehada93",
@@ -5421,7 +5120,7 @@
    "file": "hala_shehada93-DgKZCy5OdsH.mp3",
    "duration": 22.9,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "mohammedfadaaq",
@@ -5433,7 +5132,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mohammedfadaaq-DfUU3N9Ob14.mp3",
    "duration": 76.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5448,7 +5147,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "nur.alfurqan-DgkvosooMI_.mp3",
    "duration": 75.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5463,7 +5162,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "a7mad_shamel-Dgf0nAIOBUc.mp3",
    "duration": 79.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5478,7 +5177,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "eslam_gamal.aziz-DgpRaHwtO7q.mp3",
    "duration": 26.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5493,7 +5192,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "sutoor_lines-Dgnv6-kIBXL.mp3",
    "duration": 79.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5508,7 +5207,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ojalomar-DgfuqbfB7AC.mp3",
    "duration": 24.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5523,7 +5222,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "eslam_gamal.aziz-DgnqrrXxZnN.mp3",
    "duration": 188.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5538,7 +5237,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "sutoor_lines-Dgl2blYoQu8.mp3",
    "duration": 67.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5555,7 +5254,7 @@
    "file": "aya.mahmoud_official-DdrsG50oGHS.mp3",
    "duration": 22.5,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "fahadalmoteary",
@@ -5567,8 +5266,10 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true
+   "stale": false,
+   "file": "fahadalmoteary-DgnNOoRukwF.mp3",
+   "duration": 82.8,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "farah.alshekh",
@@ -5580,7 +5281,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "farah.alshekh-DgZtY3Wtvxx.mp3",
    "duration": 95.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5595,7 +5296,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "nour.roushdy-DVwSamCjCsr.mp3",
    "duration": 6.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5610,7 +5311,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "os4xo-DgaDYggotS7.mp3",
    "duration": 171.7,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5627,7 +5328,7 @@
    "file": "salma_maiz-DYRcDJ2oCQL.mp3",
    "duration": 40,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "nour.roushdy",
@@ -5639,7 +5340,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "noAudio": true,
    "audioError": "ffmpeg udio/nour.roushdy-DUGd7igDL31.mp3.\nError opening output files: Invalid argument\n",
    "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
@@ -5654,7 +5355,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "os4xo-DgSD0ijo8fy.mp3",
    "duration": 79.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5669,10 +5370,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no video_url",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false,
+   "file": "nur.alfurqan-DgiPsYUB1pb.mp3",
+   "duration": 44.7,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "albesatahmadi",
@@ -5684,7 +5385,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "albesatahmadi-DgfKDx7N3ZZ.mp3",
    "duration": 88.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5699,7 +5400,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "a7mad_shamel-DgQwaXFMRH7.mp3",
    "duration": 30.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5714,7 +5415,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "noorcast_deen-Dgk2DI-xVFg.mp3",
    "duration": 19.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5729,7 +5430,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "moh.k.1-DfaoxMjI8x-.mp3",
    "duration": 31,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5746,7 +5447,7 @@
    "file": "aya.mahmoud_official-Dd3rNrzkaQB.mp3",
    "duration": 58.3,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "ziadelsharkawy9",
@@ -5758,7 +5459,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ziadelsharkawy9-DgnXgOARxzy.mp3",
    "duration": 54.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5773,7 +5474,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "os4xo-Dgcp_oOoZPh.mp3",
    "duration": 63,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5788,7 +5489,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "abushawishissam-DgIp3ihsFhl.mp3",
    "duration": 22.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5803,7 +5504,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "f9le-DOoS3Aagjvs.mp3",
    "duration": 15.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5820,7 +5521,7 @@
    "file": "aya.mahmoud_official-DYu3yaVoK9Z.mp3",
    "duration": 25.5,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "moh.k.1",
@@ -5832,7 +5533,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "moh.k.1-DgNmIsZxBW2.mp3",
    "duration": 36.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5847,7 +5548,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "f9le-DNYSpowIjwO.mp3",
    "duration": 35,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5864,7 +5565,7 @@
    "file": "m.heshamofficial-De9vsP1sZG4.mp3",
    "duration": 460.1,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "dr.fatma.anter",
@@ -5876,8 +5577,10 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true
+   "stale": false,
+   "file": "dr.fatma.anter-Dgxgc2DIiTV.mp3",
+   "duration": 102.8,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "nour.roushdy",
@@ -5889,7 +5592,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "nour.roushdy-DV4Cav5jLEK.mp3",
    "duration": 15.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5904,7 +5607,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ojalomar-Dgk4UEhp0Pr.mp3",
    "duration": 22.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5919,7 +5622,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ziadelsharkawy9-DgYKGqtM2Jw.mp3",
    "duration": 50.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5934,8 +5637,10 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true
+   "stale": false,
+   "file": "fahadalmoteary-DgiXES2NcjL.mp3",
+   "duration": 42.4,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "moh.k.1",
@@ -5947,7 +5652,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "moh.k.1-Dfxsu8St7n0.mp3",
    "duration": 30.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5962,7 +5667,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "al_bayan.23-DfIW4wxMPbn.mp3",
    "duration": 22.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5977,7 +5682,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "os4xo-Dge3oZBOFH1.mp3",
    "duration": 94.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -5992,7 +5697,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "aya.mahmoud_official-Dgfst_fDZhI.mp3",
    "duration": 21.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6007,7 +5712,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "al_bayan.23-DfWyE3wMNAA.mp3",
    "duration": 39.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6022,7 +5727,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "f9le-DN_JavhDITZ.mp3",
    "duration": 48.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6037,7 +5742,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "f9le-DI1pOTdNvMf.mp3",
    "duration": 27.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6052,7 +5757,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "abushawishissam-DgVZ-zcOeUf.mp3",
    "duration": 19.7,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6069,7 +5774,7 @@
    "file": "omar_d9-DagUYbYtPWy.mp3",
    "duration": 31.1,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "ziadelsharkawy9",
@@ -6081,10 +5786,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no video_url",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false,
+   "file": "ziadelsharkawy9-DgW8R9etGsZ.mp3",
+   "duration": 13.4,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "latakia_horse",
@@ -6096,7 +5801,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "latakia_horse-DgbCPrOo7iV.mp3",
    "duration": 21.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6111,7 +5816,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "a7mad_shamel-DgZ-IZbIVM-.mp3",
    "duration": 83.7,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6126,7 +5831,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mhmd327208-DglcTG2Jlp7.mp3",
    "duration": 8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6141,7 +5846,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "albesatahmadi-DgcmZbPInq3.mp3",
    "duration": 107.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6158,7 +5863,7 @@
    "file": "mostafaaborawash-DV02DCcjf4R.mp3",
    "duration": 52,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "ziadelsharkawy9",
@@ -6170,7 +5875,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ziadelsharkawy9-DgaRIF-MHlN.mp3",
    "duration": 11,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6185,7 +5890,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "os4xo-DgP3RoqIFDy.mp3",
    "duration": 118.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6200,8 +5905,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true
+   "stale": false,
+   "file": "abbasfarhani_-DgvfpWrgzc0.mp3",
+   "duration": 30.2,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "asm.qu7",
@@ -6213,7 +5920,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "asm.qu7-DdZt1F7gJeo.mp3",
    "duration": 86.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6228,7 +5935,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "latakia_horse-Dgkrb3EqeBA.mp3",
    "duration": 21.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6243,7 +5950,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "made.by.nour3-Dgk00sdMlvJ.mp3",
    "duration": 45.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6258,7 +5965,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "made.by.nour3-DgnURBJseXr.mp3",
    "duration": 11.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6273,7 +5980,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "a7mad_shamel-DglN4WGuCmw.mp3",
    "duration": 34.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6288,7 +5995,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "abbas_alfadil_-DgfvnAMuXwX.mp3",
    "duration": 28.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6303,8 +6010,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true
+   "stale": false,
+   "file": "abbas_alfadil_-Dgvfyz1Re_V.mp3",
+   "duration": 19.3,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "a7mad_shamel",
@@ -6316,7 +6025,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "a7mad_shamel-Dgi0Wofuxz3.mp3",
    "duration": 24.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6331,7 +6040,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "latakia_horse-Dgf5idVRQFX.mp3",
    "duration": 7.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6346,7 +6055,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "asm.qu7-Dbv5ogfsd76.mp3",
    "duration": 100.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6363,7 +6072,7 @@
    "file": "mostafaaborawash-DUqfjDbDH0p.mp3",
    "duration": 40,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "asm.qu7",
@@ -6375,7 +6084,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "asm.qu7-DcZGDJAME3I.mp3",
    "duration": 64.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6390,25 +6099,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "abbas_alfadil_-Dgddw8LuoVK.mp3",
    "duration": 15.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
-  },
-  {
-   "handle": "saadelmula",
-   "code": "Dgk3JS7i29X",
-   "url": "https://www.instagram.com/reel/Dgk3JS7i29X/",
-   "topic": "ريلز",
-   "views": 1600,
-   "viewsLabel": "1.6K",
-   "section": "ديني",
-   "kind": "شيوخ",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
   },
   {
    "handle": "noorcast_deen",
@@ -6420,10 +6114,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no video_url",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false,
+   "file": "noorcast_deen-DgXRURxxIX0.mp3",
+   "duration": 43.1,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "mhmd327208",
@@ -6435,7 +6129,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mhmd327208-Dgm0_PVtjF2.mp3",
    "duration": 7.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6452,7 +6146,7 @@
    "file": "alghusun.188-DgY81OKoyIS.mp3",
    "duration": 14,
    "lastChecked": "2026-12-10",
-   "stale": true
+   "stale": false
   },
   {
    "handle": "mhmd327208",
@@ -6464,7 +6158,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mhmd327208-DglexZGNM5x.mp3",
    "duration": 8.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6479,7 +6173,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mostafa_albaik1-Df5T3mSoQZN.mp3",
    "duration": 180.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6494,8 +6188,10 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true
+   "stale": false,
+   "file": "amr_montasser1-DgsBuMBBYyd.mp3",
+   "duration": 372.5,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "mhmd327208",
@@ -6507,25 +6203,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mhmd327208-DgoSYiLo7xn.mp3",
    "duration": 7.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
-  },
-  {
-   "handle": "saadelmula",
-   "code": "DgiT7kXgn5G",
-   "url": "https://www.instagram.com/reel/DgiT7kXgn5G/",
-   "topic": "ريلز",
-   "views": 1100,
-   "viewsLabel": "1.1K",
-   "section": "ديني",
-   "kind": "شيوخ",
-   "lastChecked": "2026-12-11",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no audio file",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
   },
   {
    "handle": "amr_montasser1",
@@ -6537,8 +6218,10 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true
+   "stale": false,
+   "file": "amr_montasser1-DgqLdHikWze.mp3",
+   "duration": 1585.2,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "abbasfarhani_",
@@ -6550,7 +6233,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "abbasfarhani_-Dfewd2sOsiR.mp3",
    "duration": 22.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6565,7 +6248,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "noorcast_deen-DgiZ1ZnxCRv.mp3",
    "duration": 32,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6580,8 +6263,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true
+   "stale": false,
+   "file": "abbasfarhani_-DgxnqREN7fF.mp3",
+   "duration": 16.2,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "saadelmula",
@@ -6593,7 +6278,7 @@
    "section": "ديني",
    "kind": "شيوخ",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "saadelmula-Dgfv0evBJnx.mp3",
    "duration": 29.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6608,7 +6293,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "3avus-Dgbf_DMIEEF.mp3",
    "duration": 20.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6623,10 +6308,10 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
-   "noAudio": true,
-   "audioError": "no video_url",
-   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+   "stale": false,
+   "file": "abbasfarhani_-DfdGSzAg6Yw.mp3",
+   "duration": 39.4,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
    "handle": "3avus",
@@ -6638,7 +6323,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "3avus-DgQOni4oPD6.mp3",
    "duration": 23.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6653,7 +6338,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "asm.qu7-De4eM9PN6LP.mp3",
    "duration": 68.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6668,7 +6353,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ahmed.elaraby.official-DUzMUgNCoYq.mp3",
    "duration": 52.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6683,7 +6368,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "abbas_alfadil_-DgnQ8IquzVL.mp3",
    "duration": 68.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6693,11 +6378,11 @@
    "code": "DgarZvLRHTu",
    "url": "https://www.instagram.com/reel/DgarZvLRHTu/",
    "topic": "❤️❤️ #podcast",
-   "views": 647,
-   "viewsLabel": "647",
+   "views": 628,
+   "viewsLabel": "628",
    "section": "ديني",
    "kind": "عادية",
-   "lastChecked": "2026-12-11",
+   "lastChecked": "2026-12-10",
    "stale": false,
    "file": "noorcast_deen-DgarZvLRHTu.mp3",
    "duration": 103.3,
@@ -6713,7 +6398,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "moekonga-Dgml7ujtRJ0.mp3",
    "duration": 30,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6728,7 +6413,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "made.by.nour3-DgdDCnds2Qt.mp3",
    "duration": 18.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6743,7 +6428,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "abbas_alfadil_-Dghgcv2O9sA.mp3",
    "duration": 35.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6758,7 +6443,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ahmed.elaraby.official-DVtN-oLjDZt.mp3",
    "duration": 25.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6773,7 +6458,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "m.heshamofficial-Dgm9FWrMmnI.mp3",
    "duration": 72.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6788,7 +6473,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ahmed.elaraby.official-DVtOe8qDIQN.mp3",
    "duration": 57.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6803,7 +6488,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "moekonga-Dgmj5q1tR8_.mp3",
    "duration": 34.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6818,7 +6503,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "othmane_zaidi-Cnc8rGuj5jf.mp3",
    "duration": 29.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6833,7 +6518,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "moekonga-DgkdtYzNrlb.mp3",
    "duration": 39.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6848,7 +6533,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ahmed.elaraby.official-Df242MVJN5x.mp3",
    "duration": 66.9,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6863,7 +6548,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "ahmed.elaraby.official-DgkWGJMtRD0.mp3",
    "duration": 69.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6878,7 +6563,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "mhmd327208-DgoItTeoIgL.mp3",
    "duration": 17.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6893,7 +6578,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "moekonga-DgnG0kNN94K.mp3",
    "duration": 73.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6908,7 +6593,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "othmane_zaidi-CitOvX_jKvc.mp3",
    "duration": 14.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6923,7 +6608,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "qtsh56-DgnBc-nIBc3.mp3",
    "duration": 17.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6938,7 +6623,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "qtsh56-Dgda1o2oPdp.mp3",
    "duration": 24.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6953,7 +6638,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "qtsh56-DgnpWZbsrzA.mp3",
    "duration": 28.1,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6968,7 +6653,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "nour.roushdy-DdB6xUMNZ_i.mp3",
    "duration": 28.4,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6983,7 +6668,7 @@
    "section": "عام",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "moekonga-Dgkm5Oftpag.mp3",
    "duration": 66,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -6998,7 +6683,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "othmane_zaidi-Cl6shkIDIXj.mp3",
    "duration": 9.5,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -7013,7 +6698,7 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
    "file": "qtsh56-DgdTEfKIuuP.mp3",
    "duration": 31.3,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
@@ -7028,10 +6713,445 @@
    "section": "ديني",
    "kind": "عادية",
    "lastChecked": "2026-12-10",
-   "stale": true,
+   "stale": false,
+   "file": "othmane_zaidi-C1kABfAiCcD.mp3",
+   "duration": 50.0,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "yahyaalmasaeed",
+   "code": "DMdT9htNmj6",
+   "url": "https://www.instagram.com/reel/DMdT9htNmj6/",
+   "topic": "ريلز",
+   "views": 13800000,
+   "viewsLabel": "13.8M",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "yahyaalmasaeed-DMdT9htNmj6.mp3",
+   "duration": 41.5,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "yahyaalmasaeed",
+   "code": "DMv1RGENODr",
+   "url": "https://www.instagram.com/reel/DMv1RGENODr/",
+   "topic": "ريلز",
+   "views": 7400000,
+   "viewsLabel": "7.4M",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "yahyaalmasaeed-DMv1RGENODr.mp3",
+   "duration": 30.1,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "yahyaalmasaeed",
+   "code": "DgDX4e9sE0d",
+   "url": "https://www.instagram.com/reel/DgDX4e9sE0d/",
+   "topic": "ريلز",
+   "views": 118200,
+   "viewsLabel": "118.2K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "yahyaalmasaeed-DgDX4e9sE0d.mp3",
+   "duration": 17.6,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "yahyaalmasaeed",
+   "code": "DgF__mBshsD",
+   "url": "https://www.instagram.com/reel/DgF__mBshsD/",
+   "topic": "ريلز",
+   "views": 89500,
+   "viewsLabel": "89.5K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "yahyaalmasaeed-DgF__mBshsD.mp3",
+   "duration": 13.7,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "yahyaalmasaeed",
+   "code": "Dfz58DNsBTK",
+   "url": "https://www.instagram.com/reel/Dfz58DNsBTK/",
+   "topic": "ريلز",
+   "views": 70000,
+   "viewsLabel": "70K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "yahyaalmasaeed-Dfz58DNsBTK.mp3",
+   "duration": 44.7,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "dr.fatma.anter",
+   "code": "DfZ6rGDMdbk",
+   "url": "https://www.instagram.com/reel/DfZ6rGDMdbk/",
+   "topic": "ريلز",
+   "views": 107900,
+   "viewsLabel": "107.9K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "dr.fatma.anter-DfZ6rGDMdbk.mp3",
+   "duration": 107.7,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "dr.fatma.anter",
+   "code": "Df7cOCoMdzt",
+   "url": "https://www.instagram.com/reel/Df7cOCoMdzt/",
+   "topic": "ريلز",
+   "views": 99800,
+   "viewsLabel": "99.8K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "dr.fatma.anter-Df7cOCoMdzt.mp3",
+   "duration": 79.5,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "mostafa_albaik1",
+   "code": "DOy2Q19iBUx",
+   "url": "https://www.instagram.com/reel/DOy2Q19iBUx/",
+   "topic": "ريلز",
+   "views": 1700000,
+   "viewsLabel": "1.7M",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "mostafa_albaik1-DOy2Q19iBUx.mp3",
+   "duration": 73.0,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "mostafa_albaik1",
+   "code": "DKxVJEJtSID",
+   "url": "https://www.instagram.com/reel/DKxVJEJtSID/",
+   "topic": "ريلز",
+   "views": 1600000,
+   "viewsLabel": "1.6M",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "mostafa_albaik1-DKxVJEJtSID.mp3",
+   "duration": 131.7,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "mostafa_albaik1",
+   "code": "Df9k0VCoNBa",
+   "url": "https://www.instagram.com/reel/Df9k0VCoNBa/",
+   "topic": "ريلز",
+   "views": 1400000,
+   "viewsLabel": "1.4M",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "mostafa_albaik1-Df9k0VCoNBa.mp3",
+   "duration": 47.0,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "mostafa_albaik1",
+   "code": "DQ2RifyiN_2",
+   "url": "https://www.instagram.com/reel/DQ2RifyiN_2/",
+   "topic": "ريلز",
+   "views": 1200000,
+   "viewsLabel": "1.2M",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "mostafa_albaik1-DQ2RifyiN_2.mp3",
+   "duration": 47.0,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "saadelmula",
+   "code": "DgdKHpNi1fo",
+   "url": "https://www.instagram.com/reel/DgdKHpNi1fo/",
+   "topic": "ريلز",
+   "views": 284800,
+   "viewsLabel": "284.8K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "saadelmula-DgdKHpNi1fo.mp3",
+   "duration": 34.5,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "saadelmula",
+   "code": "Dgsmi6dhvEI",
+   "url": "https://www.instagram.com/reel/Dgsmi6dhvEI/",
+   "topic": "ريلز",
+   "views": 20200,
+   "viewsLabel": "20.2K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "saadelmula-Dgsmi6dhvEI.mp3",
+   "duration": 13.7,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "saadelmula",
+   "code": "Dgk3JS7i29X",
+   "url": "https://www.instagram.com/reel/Dgk3JS7i29X/",
+   "topic": "ريلز",
+   "views": 1600,
+   "viewsLabel": "1.6K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "saadelmula-Dgk3JS7i29X.mp3",
+   "duration": 18.6,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "saadelmula",
+   "code": "DgiT7kXgn5G",
+   "url": "https://www.instagram.com/reel/DgiT7kXgn5G/",
+   "topic": "ريلز",
+   "views": 1100,
+   "viewsLabel": "1.1K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "saadelmula-DgiT7kXgn5G.mp3",
+   "duration": 20.8,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "m.heshamofficial",
+   "code": "DfKPUfEMETx",
+   "url": "https://www.instagram.com/reel/DfKPUfEMETx/",
+   "topic": "ريلز",
+   "views": 14900,
+   "viewsLabel": "14.9K",
+   "section": "عام",
+   "kind": "عادية",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "m.heshamofficial-DfKPUfEMETx.mp3",
+   "duration": 110.6,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "abbasfarhani_",
+   "code": "Dd4rSIwg0O5",
+   "url": "https://www.instagram.com/reel/Dd4rSIwg0O5/",
+   "topic": "ريلز",
+   "views": 370900,
+   "viewsLabel": "370.9K",
+   "section": "ديني",
+   "kind": "عادية",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "abbasfarhani_-Dd4rSIwg0O5.mp3",
+   "duration": 30.3,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "its_yazanjo",
+   "code": "DfQBU3Bx1MX",
+   "url": "https://www.instagram.com/reel/DfQBU3Bx1MX/",
+   "topic": "ريلز",
+   "views": 761600,
+   "viewsLabel": "761.6K",
+   "section": "ديني",
+   "kind": "عادية",
+   "lastChecked": "2026-12-11",
+   "stale": false,
    "noAudio": true,
-   "audioError": "no video_url",
+   "audioError": "no audio file",
    "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+  },
+  {
+   "handle": "its_yazanjo",
+   "code": "Ddeli-tsH3o",
+   "url": "https://www.instagram.com/reel/Ddeli-tsH3o/",
+   "topic": "ريلز",
+   "views": 438200,
+   "viewsLabel": "438.2K",
+   "section": "ديني",
+   "kind": "عادية",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "noAudio": true,
+   "audioError": "no audio file",
+   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+  },
+  {
+   "handle": "its_yazanjo",
+   "code": "Dgdpj3kMwKf",
+   "url": "https://www.instagram.com/reel/Dgdpj3kMwKf/",
+   "topic": "ريلز",
+   "views": 397000,
+   "viewsLabel": "397K",
+   "section": "ديني",
+   "kind": "عادية",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "noAudio": true,
+   "audioError": "no audio file",
+   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+  },
+  {
+   "handle": "its_yazanjo",
+   "code": "Dfc4uZxRoX3",
+   "url": "https://www.instagram.com/reel/Dfc4uZxRoX3/",
+   "topic": "ريلز",
+   "views": 340000,
+   "viewsLabel": "340K",
+   "section": "ديني",
+   "kind": "عادية",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "noAudio": true,
+   "audioError": "no audio file",
+   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+  },
+  {
+   "handle": "its_yazanjo",
+   "code": "DduPA4Gqy2F",
+   "url": "https://www.instagram.com/reel/DduPA4Gqy2F/",
+   "topic": "ريلز",
+   "views": 228800,
+   "viewsLabel": "228.8K",
+   "section": "ديني",
+   "kind": "عادية",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "noAudio": true,
+   "audioError": "no audio file",
+   "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه"
+  },
+  {
+   "handle": "amjad_samir246",
+   "code": "DMDNYB_I1-R",
+   "url": "https://www.instagram.com/reel/DMDNYB_I1-R/",
+   "topic": "الاستخارة",
+   "views": 249100,
+   "viewsLabel": "249.1K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "amjad_samir246-DMDNYB_I1-R.mp3",
+   "duration": 157.5,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "amjad_samir246",
+   "code": "DMVyZ3BIk5y",
+   "url": "https://www.instagram.com/reel/DMVyZ3BIk5y/",
+   "topic": "أخطر ٤ فتن على الدعاة",
+   "views": 184800,
+   "viewsLabel": "184.8K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-11",
+   "stale": false,
+   "file": "amjad_samir246-DMVyZ3BIk5y.mp3",
+   "duration": 52.8,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "ibrahiiim.13",
+   "code": "Dgx1FQTIGwG",
+   "url": "https://www.instagram.com/reel/Dgx1FQTIGwG/",
+   "topic": "الصلاة على النبي ﷺ — مقطع لنشره",
+   "views": 161082,
+   "viewsLabel": "161K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "file": "ibrahiiim.13-Dgx1FQTIGwG.mp3",
+   "duration": 34.3,
+   "lastChecked": "2026-12-12",
+   "stale": false,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "ibrahiiim.13",
+   "code": "Dgs7zlaOBaM",
+   "url": "https://www.instagram.com/reel/Dgs7zlaOBaM/",
+   "topic": "دعاء جامع: علم وإيمان وتقوى وقلب سليم",
+   "views": 66603,
+   "viewsLabel": "66K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "file": "ibrahiiim.13-Dgs7zlaOBaM.mp3",
+   "duration": 62.8,
+   "lastChecked": "2026-12-12",
+   "stale": false,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "ibrahiiim.13",
+   "code": "Dgz7EQtIG_Z",
+   "url": "https://www.instagram.com/reel/Dgz7EQtIG_Z/",
+   "topic": "دعاء آخر ساعة من يوم الجمعة: شفاء ورزق",
+   "views": 51344,
+   "viewsLabel": "51K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "file": "ibrahiiim.13-Dgz7EQtIG_Z.mp3",
+   "duration": 46.7,
+   "lastChecked": "2026-12-12",
+   "stale": false,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "ibrahiiim.13",
+   "code": "DgnZEXDhgkg",
+   "url": "https://www.instagram.com/reel/DgnZEXDhgkg/",
+   "topic": "خطبة الوداع — «يا أيها الناس اسمعوا قولي»",
+   "views": 29381,
+   "viewsLabel": "29K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "file": "ibrahiiim.13-DgnZEXDhgkg.mp3",
+   "duration": 82.2,
+   "lastChecked": "2026-12-12",
+   "stale": false,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "ibrahiiim.13",
+   "code": "DgqLtrChbMf",
+   "url": "https://www.instagram.com/reel/DgqLtrChbMf/",
+   "topic": "دعاء للأب: احفظه بعينك التي لا تنام",
+   "views": 19513,
+   "viewsLabel": "19K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "file": "ibrahiiim.13-DgqLtrChbMf.mp3",
+   "duration": 87.9,
+   "lastChecked": "2026-12-12",
+   "stale": false,
+   "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   }
  ],
  "readers": [
@@ -7043,7 +7163,7 @@
    "followers": "68.6K",
    "photo": "assets/img/abdullahshaabn_reciter.jpg",
    "profileUrl": "https://www.instagram.com/abdullahshaabn_reciter/",
-   "lastChecked": "2026-12-11",
+   "lastChecked": "2026-12-05",
    "stale": false,
    "audios": [
     {
@@ -7108,7 +7228,7 @@
    "followers": "2M",
    "photo": "assets/img/islamsobhi_official.jpg",
    "profileUrl": "https://www.instagram.com/islamsobhi_official/",
-   "lastChecked": "2026-12-11",
+   "lastChecked": "2026-12-05",
    "stale": false,
    "audios": [
     {
@@ -7173,7 +7293,7 @@
    "followers": "1.4M",
    "photo": "assets/img/hazzaalblushi95.jpg",
    "profileUrl": "https://www.instagram.com/hazzaalblushi95/",
-   "lastChecked": "2026-12-11",
+   "lastChecked": "2026-12-05",
    "stale": false,
    "audios": [
     {
@@ -7238,7 +7358,7 @@
    "followers": "86.2K",
    "photo": "assets/img/mohmedhesham_official.jpg",
    "profileUrl": "https://www.instagram.com/mohmedhesham_official/",
-   "lastChecked": "2026-12-11",
+   "lastChecked": "2026-12-05",
    "stale": false,
    "audios": [
     {
@@ -7303,7 +7423,7 @@
    "followers": "1.9M",
    "photo": "assets/img/9li9.jpg",
    "profileUrl": "https://www.instagram.com/9li9/",
-   "lastChecked": "2026-12-11",
+   "lastChecked": "2026-12-05",
    "stale": false,
    "audios": [
     {
@@ -7368,7 +7488,7 @@
    "followers": "3.1M",
    "photo": "assets/img/mdibirov_official.jpg",
    "profileUrl": "https://www.instagram.com/mdibirov_official/",
-   "lastChecked": "2026-12-11",
+   "lastChecked": "2026-12-05",
    "stale": false,
    "audios": [
     {
@@ -7433,7 +7553,7 @@
    "followers": "936K",
    "photo": "assets/img/mevlankurtishi.jpg",
    "profileUrl": "https://www.instagram.com/mevlankurtishi/",
-   "lastChecked": "2026-12-11",
+   "lastChecked": "2026-12-05",
    "stale": false,
    "audios": [
     {
@@ -7498,7 +7618,7 @@
    "followers": "528K",
    "photo": "assets/img/abdallahsaid_official.jpg",
    "profileUrl": "https://www.instagram.com/abdallahsaid_official/",
-   "lastChecked": "2026-12-11",
+   "lastChecked": "2026-12-05",
    "stale": false,
    "audios": [
     {
@@ -7563,7 +7683,7 @@
    "followers": "59.7K",
    "photo": "assets/img/omarshalabyyy.jpg",
    "profileUrl": "https://www.instagram.com/omarshalabyyy/",
-   "lastChecked": "2026-12-11",
+   "lastChecked": "2026-12-05",
    "stale": false,
    "audios": [
     {
@@ -7592,8 +7712,8 @@
      "title": "تلاوة 2",
      "file": "omarshalabyyy-DYu5JU1gbtN.mp3",
      "duration": 62.4,
-     "views": 74989,
-     "viewsLabel": "74K",
+     "views": 74904,
+     "viewsLabel": "75K",
      "code": "DYu5JU1gbtN",
      "sourceUrl": "https://www.instagram.com/reel/DYu5JU1gbtN/"
     },
@@ -7628,7 +7748,7 @@
    "followers": "389K",
    "photo": "assets/img/yaser_al.dosari.jpg",
    "profileUrl": "https://www.instagram.com/yaser_al.dosari/",
-   "lastChecked": "2026-12-11",
+   "lastChecked": "2026-12-12",
    "stale": false,
    "audios": [
     {
@@ -7690,11 +7810,11 @@
   }
  ],
  "lastRun": {
-  "date": "2026-12-11",
-  "accounts": 79,
-  "ok": 2,
-  "failed": 77,
-  "changedReels": 3,
-  "addedReels": 0
+  "date": "2026-12-10",
+  "accounts": 85,
+  "ok": 79,
+  "failed": 6,
+  "changedReels": 355,
+  "addedReels": 4
  }
 }
