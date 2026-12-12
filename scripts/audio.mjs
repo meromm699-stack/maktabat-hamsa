@@ -2,7 +2,7 @@
 /**
  * تنزيل صوت الريلز (من غير تسجيل دخول) وتحويله mp3 في assets/audio.
  *
- *   node scripts/audio.mjs                  # كل اللي ناقصه صوت (بحد أقصى 40 في المرة)
+ *   node scripts/audio.mjs                  # المستنيين واللي ناقصه صوت في المكتبة (لحد 40 في المرة)
  *   node scripts/audio.mjs --limit 10       # عدد أقل
  *   node scripts/audio.mjs --only a,b,c     # حسابات محددة
  *   node scripts/audio.mjs --dry-run        # يعرض من غير ما ينزّل ولا يكتب
@@ -16,12 +16,11 @@
  *
  * اللي بيفشل بيتكتب فيه audioError وaudioTried، ومش بيتحاول تاني قبل ما يعدي
  * RETRY_DAYS يوم، عشان الريلز الميتة أو المقفولة ما تاخدش طلبات كل يوم.
- * لو الريل مش موجود أو اتشال، بيتبقى من غير صوت والتطبيق بيعرضه عادي.
+ * الريل المستني بيفضل برّه المكتبة بعد التنزيل، وrefresh.mjs بيدخله لو اتختار في التشغيل اللي بعده.
  */
-import { readFile, writeFile, rename, mkdir, stat, unlink } from 'node:fs/promises';
+import { readFile, writeFile, rename, mkdir, stat, mkdtemp, rm } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 const run = promisify(execFile);
@@ -109,10 +108,14 @@ async function toMp3(mp4, mp3) {
     '-vn', '-c:a', 'libmp3lame', '-b:a', '48k', '-ac', '1', '-ar', '44100',
     mp3,
   ], { maxBuffer: 4 << 20 });
+  return await inspectMp3(mp3);
+}
+
+async function inspectMp3(mp3) {
   const s = await stat(mp3);
-  if (s.size < 15000) throw new Error('الـmp3 طلع صغير أوي (' + s.size + ' بايت)');
+  if (!s.isFile() || s.size < 15000) throw new Error('الـmp3 طلع صغير أوي (' + s.size + ' بايت)');
   const { stdout } = await run('ffprobe', [
-    '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', mp3,
+    '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=duration', '-of', 'default=nw=1:nk=1', mp3,
   ]);
   const dur = Number(String(stdout).trim());
   if (!Number.isFinite(dur) || dur < 1) throw new Error('مش عارف أقرا طول الملف');
@@ -121,9 +124,9 @@ async function toMp3(mp4, mp3) {
 
 const safeName = h => String(h).replace(/[^A-Za-z0-9._-]/g, '_');
 
-/** قائمة الشغل: ريلز + تلاوات القرّاء اللي من غير ملف صوت */
+/** قائمة الشغل: المستنيين برّه المكتبة، وبعدهم الريلز والتلاوات الموجودة. */
 function collect(data) {
-  const items = [];
+  const items = (data.pendingAudio || []).map(q => ({ handle: q.handle, code: q.code, item: q }));
   for (const r of data.reels || []) items.push({ kind: 'reel', handle: r.handle, code: r.code, item: r });
   for (const rd of data.readers || []) {
     for (const a of rd.audios || []) items.push({ kind: 'audio', handle: rd.handle, code: a.code, item: a });
@@ -132,7 +135,6 @@ function collect(data) {
 }
 
 async function main() {
-  await mkdir(AUDIO_DIR, { recursive: true });
   try {
     await run('ffmpeg', ['-version']);
   } catch {
@@ -148,90 +150,104 @@ async function main() {
     process.exit(1);
   }
 
+  const before = JSON.stringify(data);
+  if (data.pendingAudio !== undefined && !Array.isArray(data.pendingAudio)) throw new Error('pendingAudio مش قائمة، مش هكتب حاجة');
   const cutoff = daysAgo(RETRY_DAYS);
-  let todo = collect(data).filter(x => x.code && !x.item.file);
-  if (only.length) todo = todo.filter(x => only.includes(x.handle));
-  if (!forceRetry) todo = todo.filter(x => !x.item.audioTried || x.item.audioTried < cutoff);
+  const selected = collect(data).filter(x => /^[A-Za-z0-9_-]+$/.test(x.code || '') && (!only.length || only.includes(x.handle)));
+  const todo = [];
+  for (const x of selected) {
+    if (x.item.file && /^[A-Za-z0-9._-]+\.mp3$/i.test(x.item.file)) {
+      try {
+        const s = await stat(path.join(AUDIO_DIR, x.item.file));
+        if (s.isFile() && s.size > 0) continue;
+      } catch {}
+    }
+    if (!forceRetry && x.item.audioTried && x.item.audioTried > cutoff) continue;
+    todo.push(x);
+  }
   const total = todo.length;
-  todo = todo.slice(0, limit);
+  const batch = todo.slice(0, limit);
+  log(`ناقصه صوت: ${total} — هحاول في ${batch.length} النهاردة` + (dry ? ' (تجربة من غير تنزيل)' : ''));
+  if (dry) {
+    for (const x of batch) log(`… ${x.handle} ${x.code}: هيتفحص (تجربة)`);
+    log('dry-run: مش هكتب حاجة');
+    return;
+  }
 
-  log(`ناقصه صوت: ${total} — هحاول في ${todo.length} النهاردة` + (dry ? ' (تجربة من غير تنزيل)' : ''));
-
+  if (batch.length) await mkdir(AUDIO_DIR, { recursive: true });
+  const tmpDir = batch.length ? await mkdtemp(path.join(path.dirname(AUDIO_DIR), '.hamsa-audio-')) : null;
   let ok = 0, failed = 0, skipped = 0;
-  for (const x of todo) {
-    const file = `${safeName(x.handle)}-${x.code}.mp3`;
-    const mp3 = path.join(AUDIO_DIR, file);
-    const mp4 = path.join(tmpdir(), `hamsa-${x.code}.mp4`);
+  const saveAudio = (x, file, duration) => {
+    x.item.file = file;
+    x.item.duration = duration;
+    delete x.item.noAudio;
+    delete x.item.audioError;
+    x.item.audioTried = today;
+  };
+  try {
+    for (const x of batch) {
+      const file = `${safeName(x.handle)}-${x.code}.mp3`;
+      const mp3 = path.join(AUDIO_DIR, file);
+      const mp4 = path.join(tmpDir, 'video.mp4');
+      const tmpMp3 = path.join(tmpDir, 'audio.mp3');
 
-    // الملف موجود على الديسك خلاص؟ نربطه ونمشي
-    try {
-      const s = await stat(mp3);
-      if (s.size > 15000) {
-        x.item.file = file;
-        if (!x.item.duration) {
-          try {
-            const { stdout } = await run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', mp3]);
-            const d = Number(String(stdout).trim());
-            if (Number.isFinite(d) && d > 0) x.item.duration = Math.round(d * 10) / 10;
-          } catch {}
-        }
-        delete x.item.noAudio;
-        delete x.item.audioError;
+      // لو تحويل سابق خلص قبل ما البيانات تتحفظ، نربط الملف بعد ما نتأكد إن فيه صوت.
+      try {
+        const info = await inspectMp3(mp3);
+        saveAudio(x, file, info.duration);
         skipped++;
         log(`= ${x.handle} ${x.code}: الملف موجود خلاص`);
         continue;
-      }
-    } catch {}
+      } catch {}
 
-    if (dry) { log(`… ${x.handle} ${x.code}: هينزل (تجربة)`); continue; }
-
-    let lastErr = null;
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      try {
-        const url = await videoUrl(x.code);
-        await sleep(400);
-        const bytes = await download(url, mp4);
-        const info = await toMp3(mp4, mp3);
-        x.item.file = file;
-        x.item.duration = info.duration;
-        delete x.item.noAudio;
-        delete x.item.audioError;
-        x.item.audioTried = today;
-        ok++;
-        log(`✓ ${x.handle} ${x.code}: ${file} — ${info.duration}s، ${Math.round(info.bytes / 1024)}KB (فيديو ${Math.round(bytes / 1024 / 1024 * 10) / 10}MB)`);
-        lastErr = null;
-        break;
-      } catch (e) {
-        lastErr = e;
-        // رابط الفيديو في إنستجرام بيفضل صالح شوية وبعدين بيرجع 403؛
-        // محاولة تانية بترجع رابط جديد من نفس صفحة الريل
-        if (attempt === 1) await sleep(1500);
+      let lastErr = null;
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          const url = await videoUrl(x.code);
+          await sleep(400);
+          const bytes = await download(url, mp4);
+          const info = await toMp3(mp4, tmpMp3);
+          // ظهور اسم الملف النهائي معناه إن التحويل وفحص الصوت خلصوا بنجاح.
+          await rename(tmpMp3, mp3);
+          saveAudio(x, file, info.duration);
+          ok++;
+          log(`✓ ${x.handle} ${x.code}: ${file}، ${info.duration}s، ${Math.round(info.bytes / 1024)}KB (فيديو ${Math.round(bytes / 1024 / 1024 * 10) / 10}MB)`);
+          lastErr = null;
+          break;
+        } catch (e) {
+          lastErr = e;
+          // الرابط ممكن تنتهي صلاحيته، فبنجرب برابط جديد.
+          if (attempt === 1) await sleep(1500);
+        }
       }
+      if (lastErr) {
+        failed++;
+        const msg = String(lastErr.message || lastErr);
+        x.item.audioError = msg.slice(0, 120);
+        // لو الريل اتشال أو مفيش رابط، نستنى أسبوع. أخطاء الشبكة تتعاد التشغيل الجاي.
+        const permanent = /مش متاح|مفيش رابط/.test(msg);
+        if (permanent) x.item.audioTried = today;
+        log(`✗ ${x.handle} ${x.code}: ${x.item.audioError}` + (permanent ? '' : ' (هيحاول تاني بكرة)'));
+      }
+      await sleep(delayMs);
     }
-    if (lastErr) {
-      failed++;
-      const msg = String(lastErr.message || lastErr);
-      x.item.audioError = msg.slice(0, 120);
-      // الأخطاء الدايمة (الريل اتشال / مفيش رابط) بنستنا أسبوع قبل ما نجرّب تاني.
-      // 403 من سيرفر الفيديو أو مشكلة نت بتتعاد تاني في التشغيل اللي بعده.
-      const permanent = /مش متاح|مفيش رابط/.test(msg);
-      if (permanent) x.item.audioTried = today;
-      log(`✗ ${x.handle} ${x.code}: ${x.item.audioError}` + (permanent ? '' : ' (هيحاول تاني بكرة)'));
-    }
-    await unlink(mp4).catch(() => {});
-    await sleep(delayMs);
+  } finally {
+    if (tmpDir) await rm(tmpDir, { recursive: true, force: true });
   }
 
-  const summary = { date: today, wanted: total, tried: todo.length, ok, existing: skipped, failed };
+  const summary = { date: today, wanted: total, tried: batch.length, ok, existing: skipped, failed };
   log('ملخص الصوت:', JSON.stringify(summary));
+  if (before === JSON.stringify(data)) {
+    log('مفيش تغييرات في بيانات الصوت.');
+    if (failed) process.exitCode = 3;
+    return;
+  }
   data.lastAudio = summary;
-
-  if (dry) { log('dry-run: مش هكتب حاجة'); return; }
-  if (!ok && !skipped) { log('مفيش أي ملف صوت جديد — data.json زي ما هو.'); process.exitCode = 3; return; }
   const tmp = DATA + '.tmp';
   await writeFile(tmp, JSON.stringify(data, null, 1) + '\n', 'utf8');
   await rename(tmp, DATA);
   log('data.json اتحدث.');
+  if (failed && !ok && !skipped) process.exitCode = 3;
 }
 
 main().catch(e => { console.error('فشل غير متوقع:', e); process.exit(1); });

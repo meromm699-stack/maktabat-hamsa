@@ -7,11 +7,11 @@
  *   node scripts/refresh.mjs --dry-run       # يعرض النتايج من غير ما يكتب
  *
  * قاعدة الاختيار: سقف ثابت CAP = ٥ ريل لكل حساب (ونفس الحاجة لقسم القُرّاء).
- *   1) أحدث ريل في الحساب داخل المكتبة دايمًا — بالكود اللي وقته أحدث، مش بالمشاهدات.
+ *   1) أحدث ريل في الحساب له الأولوية، لكن أي ريل جديد يستنى برّه المكتبة لحد ما ملف صوته يبقى موجود.
  *   2) باقي الأماكن بتتملي بأعلى مشاهدات من الباقيين.
  *   3) اللي يخرج هو أقلهم مشاهدة، وبيتشال معاه ملف صوته (عشان الريبو ما يكبرش).
  * في قسم القُرّاء بس: التلاوة اللي ليها ملف صوت متحمّل ليه مكانه الأول، ومايتشالش غير لو مفيش مكان خالص.
- * يعني مفيش سقف بيتعدى ومفيش ريل جديد بيضيع. مش محتاج --newest خلاص.
+ * المرشحين اللي ليهم مكان بس بيتسجلوا في pendingAudio، وaudio.mjs بيجهّز صوتهم للتحديث اللي بعده.
  *
  * المسار الشغال (متجرب 2026-12-07):
  *   1) https://www.instagram.com/<handle>/embed/  → المتابعين + البوستات + آخر الريلز بكودها ووقت نشرها (وبيحدد الفيديو)
@@ -19,14 +19,15 @@
  * صفحة البروفايل العادية بتحوّل لتسجيل الدخول، ومحركات البحث مش بترجّع كودات، فالاتنين اتجاهلوا.
  * أي فشل بيتمسك لوحده: الصف اللي فشل بيفضل بأرقامه القديمة وبيتعلم إنه مش محدث.
  */
-import { readFile, writeFile, rename, unlink } from 'node:fs/promises';
+import { readFile, writeFile, rename, unlink, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const UA = 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)';
 const DATA = path.join(process.cwd(), 'data.json');
 const AUDIO_DIR = path.join(process.cwd(), 'assets', 'audio');
-const CAP = 5; // سقف كل حساب: ٥ ريل بالظبط
+const CAP = 5; // سقف كل حساب: ٥ ريل بالكتير
+const retiredAudio = new Set();
 
 const args = process.argv.slice(2);
 const getArg = (n, d = '') => { const i = args.indexOf('--' + n); return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : d; };
@@ -125,14 +126,13 @@ export function pickTop(candidates, newestCode, cap = CAP, keepAllProtected = fa
     keep.add(c.code);
   }
   if (newestCode && byCode.has(newestCode) && !keep.has(newestCode)) {
-    if (keep.size >= cap && keepAllProtected) {
-      // الحسابات: ريل ليه ملف صوت عمره ما بيتشال، فلو مفيش مكان الأحدث مش بيدخل
-    } else {
-    if (keep.size >= cap) {
-      const victim = [...keep].map(code => byCode.get(code)).filter(x => x.protected).sort(byViews).pop();
-      if (victim) keep.delete(victim.code);
-    }
-    keep.add(newestCode);
+    // الحسابات: الريل اللي ليه ملف صوت عمره ما بيتشال، فلو مفيش مكان الأحدث بيستنى
+    if (!(keepAllProtected && keep.size >= cap)) {
+      if (keep.size >= cap) {
+        const victim = [...keep].map(code => byCode.get(code)).filter(x => x.protected).sort(byViews).pop();
+        if (victim) keep.delete(victim.code);
+      }
+      keep.add(newestCode);
     }
   }
   for (const c of all.filter(x => !x.protected).sort(byViews)) {
@@ -142,98 +142,127 @@ export function pickTop(candidates, newestCode, cap = CAP, keepAllProtected = fa
   return keep;
 }
 
-async function dropAudio(file) {
-  if (!file || dry) return; // في --dry-run مش بنلمس أي ملف
-  await unlink(path.join(AUDIO_DIR, file)).catch(() => {});
+// بنثق في نتيجة التحويل من audio.mjs بس لو الملف نفسه موجود على الديسك.
+const audioName = file => typeof file === 'string' && /^[A-Za-z0-9._-]+\.mp3$/i.test(file);
+async function hasAudio(file) {
+  if (!audioName(file)) return false;
+  try {
+    const s = await stat(path.join(AUDIO_DIR, file));
+    return s.isFile() && s.size > 0;
+  } catch { return false; }
 }
 
-/**
- * بتطبّق القاعدة على حساب: بتشيل اللي خارج السقف (ومعاه صوته)، وبتضيف اللي داخل،
- * وبتكتب وقت النشر للموجود لو عرفناه. بترجع { added, removed, newestIn }.
- */
-async function applySelection(acc, discovered, newestCode, data, today) {
-  const mine = data.reels.filter(r => r.handle === acc.handle);
+/** نفس الاختيار للحسابات والقرّاء. المرشح الجديد ميدخلش الاختيار من غير ملف صوت جاهز. */
+async function applySelection(owner, mine, discovered, newestCode, data, kind) {
+  const isReader = kind === 'reader';
   const known = new Set(mine.map(r => r.code));
-  const candidates = [
-    ...mine.map(r => ({ code: r.code, views: r.views, takenAt: r.takenAt || '', inLibrary: true, protected: !!r.file })),
-    ...discovered.map(d => ({ code: d.code, views: d.views, takenAt: d.takenAt || '', inLibrary: known.has(d.code) })),
-  ];
-  const keep = pickTop(candidates, newestCode, CAP, true);
+  const own = q => q.handle === owner.handle && q.kind === kind;
+  const saved = (data.pendingAudio || []).filter(own);
+  if (!discovered.length && !saved.length) return { added: 0, removed: 0 };
+  if (!newestCode) newestCode = saved.find(q => q.newest)?.code;
 
+  const pending = new Map(saved.filter(q => !known.has(q.code)).map(q => [q.code, q]));
+  const fresh = new Map(discovered.map(d => [d.code, d]));
+  for (const d of discovered) {
+    if (known.has(d.code)) continue;
+    const old = pending.get(d.code);
+    pending.set(d.code, {
+      ...old, kind, handle: owner.handle, code: d.code,
+      views: d.views ?? old?.views ?? null, topic: d.topic || old?.topic || '',
+      takenAt: d.takenAt || old?.takenAt || '',
+    });
+  }
+  const ready = new Map();
+  for (const q of pending.values()) {
+    if (await hasAudio(q.file)) ready.set(q.code, q);
+  }
+  if (!discovered.length && !ready.size) return { added: 0, removed: 0 };
+
+  const existing = [];
+  for (const r of mine) {
+    const d = fresh.get(r.code);
+    existing.push({
+      code: r.code, views: d?.views ?? r.views, takenAt: d?.takenAt || r.takenAt || '', inLibrary: true,
+      protected: await hasAudio(r.file),
+    });
+  }
+  const keep = pickTop([...existing, ...ready.values()], newestCode, CAP, true);
+  const library = isReader ? owner.audios : data.reels;
   let removed = 0, added = 0;
-  for (const r of [...mine]) {
-    if (keep.has(r.code)) continue;
-    data.reels.splice(data.reels.indexOf(r), 1);
-    await dropAudio(r.file);
+  for (const r of mine) {
+    if (keep.has(r.code)) {
+      if (!r.takenAt && fresh.get(r.code)?.takenAt) r.takenAt = fresh.get(r.code).takenAt;
+      continue;
+    }
+    library.splice(library.indexOf(r), 1);
+    if (r.file) retiredAudio.add(r.file);
     removed++;
   }
-  const have = new Set(data.reels.filter(r => r.handle === acc.handle).map(r => r.code));
-  for (const c of candidates) {
-    if (!keep.has(c.code) || have.has(c.code)) continue;
-    const d = discovered.find(x => x.code === c.code) || {};
-    data.reels.push({
-      handle: acc.handle, code: c.code,
-      url: 'https://www.instagram.com/reel/' + c.code + '/',
-      topic: d.topic || '', views: c.views ?? 0, viewsLabel: fmt(c.views),
-      section: acc.section || '', kind: acc.kind || 'عادية',
-      takenAt: c.takenAt || '', lastChecked: today, stale: false, noAudio: true,
+  const admitted = [];
+  for (const c of ready.values()) {
+    if (!keep.has(c.code)) continue;
+    const url = 'https://www.instagram.com/reel/' + c.code + '/';
+    const meta = { code: c.code, views: c.views ?? 0, viewsLabel: fmt(c.views), takenAt: c.takenAt, file: c.file, duration: c.duration ?? null };
+    library.push(isReader ? {
+      ...meta, id: 'au-' + owner.handle + '-' + c.code, title: c.topic ? c.topic.slice(0, 60) : 'تلاوة', sourceUrl: url,
+    } : {
+      ...meta, handle: owner.handle, url, topic: c.topic, section: owner.section || '', kind: owner.kind || 'عادية',
+      lastChecked: today, stale: false,
     });
-    have.add(c.code); added++;
+    admitted.push(c);
+    pending.delete(c.code);
+    added++;
   }
-  for (const r of data.reels) {
-    if (r.handle !== acc.handle || r.takenAt) continue;
-    const d = discovered.find(x => x.code === r.code);
-    if (d && d.takenAt) r.takenAt = d.takenAt;
+
+  // بنطّلب الصوت للمرشحين اللي فعلاً ممكن يدخلوا، مش لكل اللي ظهر في الإيمبد.
+  const wouldKeep = pickTop([
+    ...existing.filter(r => keep.has(r.code)),
+    ...admitted.map(c => ({ ...c, inLibrary: true })),
+    ...pending.values(),
+  ], newestCode, CAP, true);
+  const next = [];
+  for (const q of pending.values()) {
+    if (!wouldKeep.has(q.code)) continue;
+    next.push({ ...q, newest: q.code === newestCode });
   }
-  return { added, removed, newestIn: !!newestCode && keep.has(newestCode) };
+  const queued = new Set(next.map(q => q.code));
+  for (const q of saved) {
+    if (!queued.has(q.code) && q.file) retiredAudio.add(q.file);
+  }
+  if (JSON.stringify(saved) !== JSON.stringify(next)) {
+    data.pendingAudio = [...(data.pendingAudio || []).filter(q => !own(q)), ...next];
+  }
+  return { added, removed };
 }
 
-/** نفس القاعدة على قارئ: بيكمّل لـ CAP بأحدث ريل + أعلى مشاهدات، والتلاوات اللي ليها ملف صوت بتتشال آخر حاجة. */
-async function refreshReader(rd, today) {
-  let touched = 0, added = 0, removed = 0, newestIn = true;
+async function getDiscovery(handle) {
+  const p = await profileEmbed(handle);
+  const discovered = [];
+  for (const it of p.items.slice(0, 8)) {
+    try { discovered.push({ ...it, ...(await reelInfo(it.code)) }); }
+    catch { discovered.push({ ...it, views: null, topic: '' }); }
+    await sleep(delayMs);
+  }
+  return { ...p, discovered };
+}
+
+/** القُرّاء بيتحدّثوا بنفس بوابة الصوت، مع الحفاظ على أولوية التلاوات الموجودة بملف فعلي. */
+async function refreshReader(rd, data) {
+  let touched = 0;
   for (const a of rd.audios) {
     try { const info = await reelInfo(a.code); if (info.views !== a.views) touched++; a.views = info.views; a.viewsLabel = fmt(info.views); } catch {}
     await sleep(delayMs);
   }
+  let discovered = [];
   try {
-    const p = await profileEmbed(rd.handle);
+    const p = await getDiscovery(rd.handle);
     if (p.followers) rd.followers = fmt(p.followers);
-    const items = p.items.slice(0, 8);
-    const discovered = [];
-    for (const it of items) {
-      try { discovered.push({ ...it, ...(await reelInfo(it.code)) }); } catch { discovered.push({ ...it, views: null, topic: '' }); }
-      await sleep(delayMs);
-    }
-    const newestCode = items[0] ? items[0].code : null;
-    const known = new Set(rd.audios.map(a => a.code));
-    const candidates = [
-      ...rd.audios.map(a => ({ code: a.code, views: a.views, takenAt: a.takenAt || '', inLibrary: true, protected: !a.noAudio && !!a.file })),
-      ...discovered.map(d => ({ code: d.code, views: d.views, takenAt: d.takenAt || '', inLibrary: known.has(d.code) })),
-    ];
-    const keep = pickTop(candidates, newestCode);
-    for (const a of [...rd.audios]) {
-      if (keep.has(a.code)) continue;
-      rd.audios.splice(rd.audios.indexOf(a), 1);
-      await dropAudio(a.file);
-      removed++;
-    }
-    const have = new Set(rd.audios.map(a => a.code));
-    for (const c of candidates) {
-      if (!keep.has(c.code) || have.has(c.code)) continue;
-      const d = discovered.find(x => x.code === c.code) || {};
-      rd.audios.push({ id: 'au-' + rd.handle + '-' + c.code, title: d.topic ? d.topic.slice(0, 60) : 'تلاوة', file: '', duration: null, views: c.views ?? 0, viewsLabel: fmt(c.views), code: c.code, sourceUrl: 'https://www.instagram.com/reel/' + c.code + '/', noAudio: true, takenAt: c.takenAt || '' });
-      have.add(c.code); added++;
-    }
-    for (const a of rd.audios) {
-      if (a.takenAt) continue;
-      const d = discovered.find(x => x.code === a.code);
-      if (d && d.takenAt) a.takenAt = d.takenAt;
-    }
-    newestIn = !newestCode || keep.has(newestCode);
-    rd.audios.sort((x, y) => (y.views || 0) - (x.views || 0));
+    discovered = p.discovered;
     rd.lastChecked = today; rd.stale = false;
   } catch { rd.stale = true; }
-  return { touched, added, removed, newestIn };
+  const { added, removed } = await applySelection(rd, [...rd.audios], discovered, discovered[0]?.code, data, 'reader');
+  rd.audios.sort((x, y) => (y.views || 0) - (x.views || 0));
+  return { touched, added, removed };
 }
 
 async function main() {
@@ -241,8 +270,9 @@ async function main() {
   let data;
   try { data = JSON.parse(raw); } catch (e) { console.error('data.json مش مقروء، مش هكتب فيه حاجة:', e.message); process.exit(1); }
   if (!Array.isArray(data.accounts) || !Array.isArray(data.reels)) { console.error('data.json ناقص accounts/reels، وقفت.'); process.exit(1); }
-  if (getArg('newest')) log('‏--newest مابقاش له لازمة: أحدث ريل بقى داخل دايمًا والسقف ٥، فاتجاهل.');
-  log(`السقف: ${CAP} ريل لكل حساب (أحدث ريل داخل دايمًا + أعلى مشاهدات للباقي)`);
+  if (data.pendingAudio !== undefined && !Array.isArray(data.pendingAudio)) throw new Error('pendingAudio مش قائمة، مش هكتب حاجة');
+  const pendingBefore = JSON.stringify(data.pendingAudio || []);
+  log(`السقف: ${CAP} ريل لكل حساب (الجديد بيدخل لما صوته يبقى جاهز)`);
 
   let targets = data.accounts;
   if (only.length) targets = targets.filter(a => only.includes(a.handle));
@@ -265,32 +295,23 @@ async function main() {
       await sleep(delayMs);
     }
 
+    let discovered = [];
     try {
-      const p = await profileEmbed(acc.handle);
+      const p = await getDiscovery(acc.handle);
       if (p.followers) {
         if (acc.followersCount !== p.followers) accChanged++;
         acc.followers = fmt(p.followers); acc.followersCount = p.followers;
         if (p.posts) acc.posts = p.posts;
         accOk = true;
       }
-      const items = p.items.slice(0, 8);
-      const discovered = [];
-      for (const it of items) {
-        try { discovered.push({ ...it, ...(await reelInfo(it.code)) }); } catch { discovered.push({ ...it, views: null, topic: '' }); }
-        await sleep(delayMs);
-      }
-      if (discovered.length) {
-        const newestCode = items[0].code;
-        const r = await applySelection(acc, discovered, newestCode, data, today);
-        addedTotal += r.added; removedTotal += r.removed;
-        const now = data.reels.filter(x => x.handle === acc.handle && !x.file).length;
-        if (now > CAP) overCap++;
-        if (r.added || r.removed) {
-          log(`  ↻ ${acc.handle}: +${r.added} / -${r.removed} (بقى ${now}، أحدث ريل ${r.newestIn ? 'داخل' : 'مش داخل'} ${newestCode})`);
-        }
-        acc.discovery = 'ok';
-      } else acc.discovery = 'no-results';
+      discovered = p.discovered;
+      acc.discovery = discovered.length ? 'ok' : 'no-results';
     } catch (e) { acc.discovery = 'failed'; lastErr = lastErr || e.message; }
+    const r = await applySelection(acc, mine, discovered, discovered[0]?.code, data, 'reel');
+    addedTotal += r.added; removedTotal += r.removed;
+    const now = data.reels.filter(x => x.handle === acc.handle).length;
+    if (discovered.length && data.reels.filter(x => x.handle === acc.handle && !x.file).length > CAP) overCap++;
+    if (r.added || r.removed) log(`  ↻ ${acc.handle}: +${r.added} / -${r.removed} (بقى ${now})`);
 
     if (accOk) { acc.lastChecked = today; acc.stale = false; ok++; }
     else { acc.stale = true; failed++; }
@@ -300,9 +321,9 @@ async function main() {
 
   if (!only.length && !limit) {
     for (const rd of data.readers || []) {
-      const r = await refreshReader(rd, today);
+      const r = await refreshReader(rd, data);
       addedTotal += r.added; removedTotal += r.removed; changed += r.touched;
-      log(`✓ قارئ ${rd.handle}: اتغير ${r.touched}، +${r.added} / -${r.removed}` + (r.newestIn ? '' : ' (أحدث ريل مش داخل: الأماكن كلها محتوى بملف صوت)'));
+      log(`✓ قارئ ${rd.handle}: اتغير ${r.touched}، +${r.added} / -${r.removed}`);
     }
   }
   data.accounts.sort((a, b) => (b.followersCount || 0) - (a.followersCount || 0));
@@ -314,10 +335,17 @@ async function main() {
   if (overCap) { console.error(`فيه ${overCap} حساب عدى السقف ${CAP} — دي حاجة غلط في الكود`); process.exitCode = 3; }
 
   if (dry) { log('dry-run: مش هكتب الملف'); return; }
-  if (!ok && !addedTotal) { log('مفيش أي نجاح — مش هكتب الملف عشان البيانات القديمة تفضل زي ما هي.'); process.exitCode = 2; return; }
+  if (!ok && !addedTotal && pendingBefore === JSON.stringify(data.pendingAudio || [])) { log('مفيش أي نجاح — مش هكتب الملف عشان البيانات القديمة تفضل زي ما هي.'); process.exitCode = 2; return; }
   const tmp = DATA + '.tmp';
   await writeFile(tmp, JSON.stringify(data, null, 1) + '\n', 'utf8');
   await rename(tmp, DATA);
+  // الحذف بعد حفظ البيانات، ومن غير ما نمسح ملف لسه مرتبط بريل أو تلاوة تانية.
+  const liveFiles = new Set([
+    ...data.reels, ...(data.readers || []).flatMap(rd => rd.audios), ...(data.pendingAudio || []),
+  ].map(r => r.file));
+  for (const f of retiredAudio) {
+    if (audioName(f) && !liveFiles.has(f)) await unlink(path.join(AUDIO_DIR, f)).catch(() => {});
+  }
   log('data.json اتحدث.');
   if (failed && !ok) process.exitCode = 2;
 }
