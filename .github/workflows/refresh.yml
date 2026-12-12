@@ -65,7 +65,7 @@ jobs:
           const count={}, dup=[];
           const seen=new Set();
           for(const r of d.reels){
-            count[r.handle]=(count[r.handle]||0)+1;
+            if(!r.file) count[r.handle]=(count[r.handle]||0)+1;
             const k=r.handle+"|"+r.code;
             if(seen.has(k)) dup.push(k);
             seen.add(k);

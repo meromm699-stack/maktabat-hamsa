@@ -101,7 +101,7 @@ const fmt = v => v == null ? 'غير متاح' : v >= 1e6 ? (v / 1e6).toFixed(1)
  *   3) الباقي بيتقفل بأعلى مشاهدات من اللي فاضل.
  * يعني السقف ثابت، وأحدث ريل داخل، واللي يخرج أقلهم مشاهدة.
  */
-export function pickTop(candidates, newestCode, cap = CAP) {
+export function pickTop(candidates, newestCode, cap = CAP, keepAllProtected = false) {
   const byCode = new Map();
   for (const c of candidates) {
     if (!c || !c.code) continue;
@@ -121,15 +121,19 @@ export function pickTop(candidates, newestCode, cap = CAP) {
   const keep = new Set();
 
   for (const c of all.filter(x => x.protected).sort(byViews)) {
-    if (keep.size >= cap) break;
+    if (keep.size >= cap && !keepAllProtected) break;
     keep.add(c.code);
   }
   if (newestCode && byCode.has(newestCode) && !keep.has(newestCode)) {
+    if (keep.size >= cap && keepAllProtected) {
+      // الحسابات: ريل ليه ملف صوت عمره ما بيتشال، فلو مفيش مكان الأحدث مش بيدخل
+    } else {
     if (keep.size >= cap) {
       const victim = [...keep].map(code => byCode.get(code)).filter(x => x.protected).sort(byViews).pop();
       if (victim) keep.delete(victim.code);
     }
     keep.add(newestCode);
+    }
   }
   for (const c of all.filter(x => !x.protected).sort(byViews)) {
     if (keep.size >= cap) break;
@@ -151,10 +155,10 @@ async function applySelection(acc, discovered, newestCode, data, today) {
   const mine = data.reels.filter(r => r.handle === acc.handle);
   const known = new Set(mine.map(r => r.code));
   const candidates = [
-    ...mine.map(r => ({ code: r.code, views: r.views, takenAt: r.takenAt || '', inLibrary: true })),
+    ...mine.map(r => ({ code: r.code, views: r.views, takenAt: r.takenAt || '', inLibrary: true, protected: !!r.file })),
     ...discovered.map(d => ({ code: d.code, views: d.views, takenAt: d.takenAt || '', inLibrary: known.has(d.code) })),
   ];
-  const keep = pickTop(candidates, newestCode);
+  const keep = pickTop(candidates, newestCode, CAP, true);
 
   let removed = 0, added = 0;
   for (const r of [...mine]) {
@@ -279,7 +283,7 @@ async function main() {
         const newestCode = items[0].code;
         const r = await applySelection(acc, discovered, newestCode, data, today);
         addedTotal += r.added; removedTotal += r.removed;
-        const now = data.reels.filter(x => x.handle === acc.handle).length;
+        const now = data.reels.filter(x => x.handle === acc.handle && !x.file).length;
         if (now > CAP) overCap++;
         if (r.added || r.removed) {
           log(`  ↻ ${acc.handle}: +${r.added} / -${r.removed} (بقى ${now}، أحدث ريل ${r.newestIn ? 'داخل' : 'مش داخل'} ${newestCode})`);
