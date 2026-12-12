@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="47">
+<meta name="app-version" content="48">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8665,7 +8665,7 @@ const f = pickIn.files && pickIn.files[0]; if (!f) return;
 if (card._local) { try { URL.revokeObjectURL(card._local); } catch (e) {} }
 card._local = URL.createObjectURL(f); au.src = card._local; au.load();
 const fb1 = card.querySelector('.dlfull'); if (fb1) fb1.disabled = false; const cb1 = card.querySelector('.dlcut'); if (cb1) cb1.disabled = false;
-const hint = card.querySelector('.pick .hint'); if (hint) hint.textContent = 'تم: ' + f.name + ' — دلوقتي تقدري تقصّيه وتنزّليه.';
+const hint = card.querySelector('.pick .hint'); if (hint) hint.textContent = '✓ اتاخد الملف — دلوقتي تقدري تقصّيه وتنزّليه.';
 });
 const s = card.querySelector('input.s'), e = card.querySelector('input.e');
 const sv = card.querySelector('.sv'), ev = card.querySelector('.ev'), sum = card.querySelector('.tsum'), cutline = card.querySelector('.cutline');
@@ -8734,7 +8734,7 @@ const out = encodeCut(b, dlType);
 const name = fname() + '.' + out.ext;
 offerSave(out.blob, name, msg);
 msg.className = 'msg ok';
-msg.textContent = 'تم: '+name+' · '+out.dur.toFixed(1)+' ثانية · '+out.note+' · '+Math.round(out.blob.size/1024)+' كيلوبايت · '+((Date.now()-t0)/1000).toFixed(1)+' ث';
+msg.textContent = '✓ اتجهّز الملف';
 } catch (err) { msg.className = 'msg'; msg.textContent = 'مش قادر أطلع المقصوص: ' + err.message; }
 finally { cutBtn.disabled = false; }
 });
@@ -8759,7 +8759,7 @@ name = cleanName(card.dataset.owner) + ' - ' + cleanName(card.dataset.title) + '
 }
 offerSave(blob, name, msg);
 msg.className = 'msg ok';
-msg.textContent = 'تم: '+name+' · '+note+' · '+Math.round(blob.size/1024)+' كيلوبايت · '+((Date.now()-t0)/1000).toFixed(1)+' ث';
+msg.textContent = '✓ اتجهّز الملف';
 } catch (err) { msg.className = 'msg'; msg.textContent = 'مش قادر أنزّل الصوت كامل: ' + err.message; }
 finally { fullBtn.disabled = false; }
 });
@@ -8960,7 +8960,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=47').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=48').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
