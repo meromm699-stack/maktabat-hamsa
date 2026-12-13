@@ -8424,6 +8424,108 @@
      "source": "zekr"
     }
    ]
+  },
+  {
+   "id": "rd-14",
+   "handle": "hanialazouni",
+   "name": "هاني العزوني",
+   "role": "قارئ",
+   "followers": "",
+   "profileUrl": "https://archive.org/details/20240119_20240119_0205",
+   "linkLabel": "افتح صفحته على أرشيف",
+   "platform": "أرشيف",
+   "sourcePage": "fan",
+   "lastChecked": "2026-12-13",
+   "stale": false,
+   "audios": [
+    {
+     "id": "au-hanialazouni-031",
+     "title": "سورة الكوثر",
+     "file": "hanialazouni-031.mp3",
+     "duration": 18.62,
+     "source": "archive"
+    },
+    {
+     "id": "au-hanialazouni-032",
+     "title": "سورة النصر",
+     "file": "hanialazouni-032.mp3",
+     "duration": 35.81,
+     "source": "archive"
+    },
+    {
+     "id": "au-hanialazouni-027",
+     "title": "سورة الضحى",
+     "file": "hanialazouni-027.mp3",
+     "duration": 78.27,
+     "source": "archive"
+    }
+   ]
+  },
+  {
+   "id": "rd-15",
+   "handle": "ayoubmossaab",
+   "name": "أيوب مصعب",
+   "role": "قارئ",
+   "followers": "",
+   "photo": "assets/img/ayoubmossaab.jpg",
+   "profileUrl": "https://www.youtube.com/@ayoubmossaab",
+   "linkLabel": "افتح قناته على يوتيوب",
+   "platform": "يوتيوب",
+   "sourcePage": "official",
+   "lastChecked": "2026-12-13",
+   "stale": false,
+   "audios": []
+  },
+  {
+   "id": "rd-16",
+   "handle": "faresabbad",
+   "name": "فارس عباد",
+   "role": "قارئ",
+   "followers": "",
+   "photo": "assets/img/faresabbad.jpg",
+   "profileUrl": "https://www.farisabbad.com/",
+   "linkLabel": "افتح موقعه الرسمي",
+   "platform": "mp3quran",
+   "sourcePage": "official",
+   "lastChecked": "2026-12-13",
+   "stale": false,
+   "audios": [
+    {
+     "id": "au-faresabbad-103",
+     "title": "سورة العصر",
+     "file": "faresabbad-103.mp3",
+     "duration": 19.72,
+     "source": "mp3quran"
+    },
+    {
+     "id": "au-faresabbad-108",
+     "title": "سورة الكوثر",
+     "file": "faresabbad-108.mp3",
+     "duration": 17.32,
+     "source": "mp3quran"
+    },
+    {
+     "id": "au-faresabbad-112",
+     "title": "سورة الإخلاص",
+     "file": "faresabbad-112.mp3",
+     "duration": 15.83,
+     "source": "mp3quran"
+    },
+    {
+     "id": "au-faresabbad-113",
+     "title": "سورة الفلق",
+     "file": "faresabbad-113.mp3",
+     "duration": 24.79,
+     "source": "mp3quran"
+    },
+    {
+     "id": "au-faresabbad-114",
+     "title": "سورة الناس",
+     "file": "faresabbad-114.mp3",
+     "duration": 29.57,
+     "source": "mp3quran"
+    }
+   ]
   }
  ],
  "lastRun": {

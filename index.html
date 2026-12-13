@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="61">
+<meta name="app-version" content="62">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8588,7 +8588,7 @@ const srcLbl = r.sourcePage === 'fan' ? ('صفحة محبين' + (r.platform ? '
 return '<a class="rcard" href="#/reader/' + esc(r.handle) + '">' + av(r.handle, r.name, 'big') +
 '<div class="rname">' + esc(r.name) + '</div>' +
 (r.igHandle ? '<div class="rmeta rhandle">@' + bdi(r.igHandle) + '</div>' : '') +
-'<div class="rmeta">' + esc(r.role || 'قارئ') + ' · ' + esc(r.followers || '') + '</div>' +
+'<div class="rmeta">' + esc(r.role || 'قارئ') + (r.followers ? ' · ' + esc(r.followers) : '') + '</div>' +
 (srcLbl ? '<div class="rmeta rsrc">المصدر: ' + esc(srcLbl) + '</div>' : '') +
 '<div class="rplay">▶ اسمع</div></a>';
 }
@@ -8926,7 +8926,7 @@ const r = D.readers.find(x => x.handle === cur.arg);
 if (!r){ main.innerHTML = '<p class="empty">القارئ مش موجود.</p>'; return; }
 main.innerHTML = '<a class="back" href="#/quran">→ كل القرّاء</a>' +
 '<div class="hero">' + av(r.handle, r.name, 'big') + '<h2>' + esc(r.name) + '</h2>' +
-'<div class="rmeta">' + esc(r.role || 'قارئ') + ' · ' + esc(r.followers || '') + ' متابع</div>' +
+'<div class="rmeta">' + esc(r.role || 'قارئ') + (r.followers ? ' · ' + esc(r.followers) + ' متابع' : '') + '</div>' +
 (r.igHandle ? '<div class="rmeta rhandle">@' + bdi(r.igHandle) + '</div>' : '') +
 (r.sourcePage === 'fan' ? '<div class="rmeta rsrc">المصدر: صفحة محبين' + (r.platform ? ' على ' + esc(r.platform) : '') + '</div>' : '') +
 (r.profileUrl ? '<a class="lnk" href="' + esc(r.profileUrl) + '" target="_blank" rel="noopener">' + esc(r.linkLabel || (r.igHandle ? 'افتح حسابه على إنستجرام (@' + r.igHandle + ')' : 'افتح صفحته')) + '</a>' : '') +
@@ -9047,7 +9047,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=61').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=62').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
