@@ -153,9 +153,12 @@ async function hasAudio(file) {
 }
 
 /** نفس الاختيار للحسابات والقرّاء. المرشح الجديد ميدخلش الاختيار من غير ملف صوت جاهز. */
+// مفتاح المقارنة: ريلز إنستجرام ليها code، وتلاوات الأرشيف/mp3quran ملهاش — فبنستخدم id أو اسم الملف
+const keyOf = r => r.code || r.id || r.file;
+
 async function applySelection(owner, mine, discovered, newestCode, data, kind) {
   const isReader = kind === 'reader';
-  const known = new Set(mine.map(r => r.code));
+  const known = new Set(mine.map(keyOf));
   const own = q => q.handle === owner.handle && q.kind === kind;
   const saved = (data.pendingAudio || []).filter(own);
   if (!discovered.length && !saved.length) return { added: 0, removed: 0 };
@@ -180,9 +183,9 @@ async function applySelection(owner, mine, discovered, newestCode, data, kind) {
 
   const existing = [];
   for (const r of mine) {
-    const d = fresh.get(r.code);
+    const d = fresh.get(keyOf(r));
     existing.push({
-      code: r.code, views: d?.views ?? r.views, takenAt: d?.takenAt || r.takenAt || '', inLibrary: true,
+      code: keyOf(r), views: d?.views ?? r.views, takenAt: d?.takenAt || r.takenAt || '', inLibrary: true,
       protected: await hasAudio(r.file),
     });
   }
@@ -190,8 +193,8 @@ async function applySelection(owner, mine, discovered, newestCode, data, kind) {
   const library = isReader ? owner.audios : data.reels;
   let removed = 0, added = 0;
   for (const r of mine) {
-    if (keep.has(r.code)) {
-      if (!r.takenAt && fresh.get(r.code)?.takenAt) r.takenAt = fresh.get(r.code).takenAt;
+    if (keep.has(keyOf(r))) {
+      if (!r.takenAt && fresh.get(keyOf(r))?.takenAt) r.takenAt = fresh.get(keyOf(r)).takenAt;
       continue;
     }
     library.splice(library.indexOf(r), 1);
@@ -319,9 +322,11 @@ async function main() {
     log(`${accOk ? '✓' : '✗'} ${acc.handle}: ${count} ريل، اتغير ${accChanged}` + (accOk ? '' : ` — ${lastErr}`));
   }
 
+  const readerProblems = [];
   if (!only.length && !limit) {
     for (const rd of data.readers || []) {
       const r = await refreshReader(rd, data);
+      if (r.removed > r.added) readerProblems.push(`${rd.handle}: اتشال ${r.removed} واتضاف ${r.added}`);
       addedTotal += r.added; removedTotal += r.removed; changed += r.touched;
       log(`✓ قارئ ${rd.handle}: اتغير ${r.touched}، +${r.added} / -${r.removed}`);
     }
@@ -333,6 +338,18 @@ async function main() {
   data.lastRun = report;
   log('النتيجة:', JSON.stringify(report));
   if (overCap) { console.error(`فيه ${overCap} حساب عدى السقف ${CAP} — دي حاجة غلط في الكود`); process.exitCode = 3; }
+
+  // حراسة القرّاء: لو قارئ اتشال منه تلاوات أكتر من اللي اتضاف، أو فيه تلاوة من غير ملف، نقف من غير ما نكتب.
+  for (const rd of data.readers || []) {
+    for (const a of rd.audios || []) {
+      if (!a.file || !(await hasAudio(a.file))) readerProblems.push(`${rd.handle}: تلاوة من غير ملف (${a.id || a.file || '؟'})`);
+    }
+  }
+  if (readerProblems.length) {
+    console.error('حراسة القرّاء وقفت الكتابة:\n - ' + readerProblems.join('\n - '));
+    process.exitCode = 4;
+    return;
+  }
 
   if (dry) { log('dry-run: مش هكتب الملف'); return; }
   if (!ok && !addedTotal && pendingBefore === JSON.stringify(data.pendingAudio || [])) { log('مفيش أي نجاح — مش هكتب الملف عشان البيانات القديمة تفضل زي ما هي.'); process.exitCode = 2; return; }
