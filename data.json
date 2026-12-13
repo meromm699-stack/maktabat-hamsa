@@ -8498,6 +8498,34 @@
      "file": "hanialazouni-027.mp3",
      "duration": 78.27,
      "source": "archive"
+    },
+    {
+     "id": "au-hanialazouni-016",
+     "title": "سورة التكوير",
+     "file": "hanialazouni-016.mp3",
+     "duration": 188.38,
+     "source": "archive"
+    },
+    {
+     "id": "au-hanialazouni-018",
+     "title": "سورة الانشقاق",
+     "file": "hanialazouni-018.mp3",
+     "duration": 164.47,
+     "source": "archive"
+    },
+    {
+     "id": "au-hanialazouni-023",
+     "title": "سورة الغاشية",
+     "file": "hanialazouni-023.mp3",
+     "duration": 144.96,
+     "source": "archive"
+    },
+    {
+     "id": "au-hanialazouni-026",
+     "title": "سورة الشمس",
+     "file": "hanialazouni-026.mp3",
+     "duration": 184.23,
+     "source": "archive"
     }
    ],
    "photo": "assets/img/hanialazouni.jpg"
@@ -8521,6 +8549,7 @@
   {
    "id": "rd-16",
    "handle": "faresabbad",
+   "igHandle": "fares.abbad",
    "name": "فارس عباد",
    "role": "قارئ",
    "followers": "",
