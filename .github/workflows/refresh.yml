@@ -1,11 +1,12 @@
 name: تحديث مكتبة همسة اليومي
 
-# كل يوم الساعة ٣:٠٠ صباحًا UTC = ٥:٠٠ ص القاهرة في الشتا (UTC+2) و٦:٠٠ في الصيف (UTC+3).
+# كل يوم ٣:٠٧ صباحًا UTC (= ٥:٠٧ ص القاهرة في الشتا) + جدولة احتياطية ٥:٣٧ UTC لو الأولى اتأخرت أو اتسقطت.
 # جيت هاب بيتأخر أحيانًا في الجدولة (من دقايق لنص ساعة)، فالميعاد تقريبي.
 # فيه كمان تشغيل يدوي من تبويب Actions.
 on:
   schedule:
-    - cron: '0 3 * * *'
+    - cron: '7 3 * * *'
+    - cron: '37 5 * * *'
   workflow_dispatch:
     inputs:
       audio_limit:
@@ -61,7 +62,7 @@ jobs:
           node -e '
           const fs=require("fs");
           const d=JSON.parse(fs.readFileSync("data.json","utf8"));
-          const CAP=5;
+          const CAP=7;
           const count={}, dup=[];
           const seen=new Set();
           for(const r of d.reels){
@@ -75,7 +76,7 @@ jobs:
           const rows=Object.entries(count).sort((a,b)=>b[1]-a[1]);
           console.log("أكبر عدد ريلز لحساب: "+JSON.stringify(rows.slice(0,5)));
           const sum=process.env.GITHUB_STEP_SUMMARY;
-          const line="- سقف ٥: "+rows.filter(([,c])=>c===CAP).length+" حساب على السقف، أعلى عدد "+Math.max(0,...rows.map(r=>r[1]));
+          const line="- سقف ٧: "+rows.filter(([,c])=>c===CAP).length+" حساب على السقف، أعلى عدد "+Math.max(0,...rows.map(r=>r[1]));
           if(sum){ try{ fs.appendFileSync(sum, line+"\n"); }catch(e){} }
           if(over.length || dup.length){
             console.error("::error::السقف اتعدى: "+JSON.stringify(over)+" | ريلز مكررة: "+JSON.stringify(dup));
