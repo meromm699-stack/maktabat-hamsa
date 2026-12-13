@@ -8388,7 +8388,43 @@
    "profileUrl": "https://www.instagram.com/mahiralmuaiqly/",
    "lastChecked": "2026-12-13",
    "stale": false,
-   "audios": []
+   "audios": [
+    {
+     "id": "au-mahiralmuaiqly-001",
+     "title": "سورة الفاتحة",
+     "file": "mahiralmuaiqly-001.mp3",
+     "duration": 38.08,
+     "source": "mp3quran"
+    },
+    {
+     "id": "au-mahiralmuaiqly-093",
+     "title": "سورة الضحى",
+     "file": "mahiralmuaiqly-093.mp3",
+     "duration": 49.07,
+     "source": "mp3quran"
+    },
+    {
+     "id": "au-mahiralmuaiqly-108",
+     "title": "سورة الكوثر",
+     "file": "mahiralmuaiqly-108.mp3",
+     "duration": 19.06,
+     "source": "mp3quran"
+    },
+    {
+     "id": "au-mahiralmuaiqly-112",
+     "title": "سورة الإخلاص",
+     "file": "mahiralmuaiqly-112.mp3",
+     "duration": 17.07,
+     "source": "mp3quran"
+    },
+    {
+     "id": "au-mahiralmuaiqly-114",
+     "title": "سورة الناس",
+     "file": "mahiralmuaiqly-114.mp3",
+     "duration": 30.06,
+     "source": "mp3quran"
+    }
+   ]
   },
   {
    "id": "rd-12",
