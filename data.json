@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "accounts": [
   {
    "handle": "alaa_jaber_",
@@ -280,6 +280,21 @@
    "posts": 3673
   },
   {
+   "handle": "mohelghaleez",
+   "name": "محمد الغليظ",
+   "type": "داعية مصري: مواعظ وخطاب مباشر للشباب بالعامية المصرية",
+   "followers": "1.4M",
+   "followersCount": 1399204,
+   "section": "ديني",
+   "profileUrl": "https://www.instagram.com/mohelghaleez/",
+   "photo": "assets/img/mohelghaleez.jpg",
+   "lastChecked": "2026-12-14",
+   "stale": false,
+   "discovery": "ok",
+   "kind": "شيوخ",
+   "posts": 7415
+  },
+  {
    "handle": "kamalnazzal",
    "name": "Kamal Nazzal | كمال نزال",
    "type": "الشيخ كمال نزال",
@@ -406,6 +421,21 @@
    "kind": "عادية",
    "note": "اتضاف من سكرين شوت بعتتها مروة 2026-12-07؛ الاسم والأرقام والصورة من صفحة الحساب العامة (إيمبد إنستجرام) في نفس اليوم. الصورة من صفحة الحساب العامة (إيمبد إنستجرام) 2026-12-07.",
    "posts": 1748
+  },
+  {
+   "handle": "eyad.qunaibi",
+   "name": "إياد قنيبي",
+   "type": "داعية أردني: العقيدة والفكر الإسلامي (د. إياد قنيبي)",
+   "followers": "666K",
+   "followersCount": 666037,
+   "section": "ديني",
+   "profileUrl": "https://www.instagram.com/eyad.qunaibi/",
+   "photo": "assets/img/eyad.qunaibi.jpg",
+   "lastChecked": "2026-12-14",
+   "stale": false,
+   "discovery": "ok",
+   "kind": "شيوخ",
+   "posts": 511
   },
   {
    "handle": "eslam_gamal.aziz",
@@ -1286,6 +1316,22 @@
    "kind": "عادية",
    "verified": false,
    "posts": 11
+  },
+  {
+   "handle": "abdullah.alruwaili.1",
+   "name": "عبدالله الرويلي",
+   "type": "داعية سعودي: قصص الأنبياء والسيرة وأسماء الله الحسنى (تيك توك)",
+   "followers": "549.7K",
+   "followersCount": 549732,
+   "section": "ديني",
+   "profileUrl": "https://www.tiktok.com/@abdullah.alruwaili.1",
+   "photo": "assets/img/abdullah.alruwaili.1.jpg",
+   "lastChecked": "2026-12-14",
+   "stale": false,
+   "discovery": "ok",
+   "kind": "شيوخ",
+   "platform": "tiktok",
+   "posts": null
   }
  ],
  "reels": [
@@ -6770,6 +6816,21 @@
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
+   "code": "Dg5eT1pK_FH",
+   "views": 3029,
+   "viewsLabel": "3K",
+   "takenAt": "2026-12-13",
+   "file": "mohelghaleez-Dg5eT1pK_FH.mp3",
+   "duration": 89.1,
+   "handle": "mohelghaleez",
+   "url": "https://www.instagram.com/reel/Dg5eT1pK_FH/",
+   "topic": "3 صوابع مش لاقيهم! 🤔 #سر_صلاح_الأبناء #كلمات #محمد_الغليظ",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-14",
+   "stale": false
+  },
+  {
    "handle": "albesatahmadi",
    "code": "DgcmZbPInq3",
    "url": "https://www.instagram.com/reel/DgcmZbPInq3/",
@@ -7706,6 +7767,138 @@
    "duration": 50,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)",
    "takenAt": "2024-01-01"
+  },
+  {
+   "code": "Dg25gt9NCZK",
+   "views": 0,
+   "viewsLabel": "0",
+   "takenAt": "2026-12-12",
+   "file": "mohelghaleez-Dg25gt9NCZK.mp3",
+   "duration": 45.8,
+   "handle": "mohelghaleez",
+   "url": "https://www.instagram.com/reel/Dg25gt9NCZK/",
+   "topic": "بجد شكرا ربنا يثبتكم👌 #ثم_تاب_بغير_ترتيب #قصتنا #محمد_الغليظ",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-14",
+   "stale": false
+  },
+  {
+   "code": "DgzZ1AoByXQ",
+   "views": 0,
+   "viewsLabel": "0",
+   "takenAt": "2026-12-11",
+   "file": "mohelghaleez-DgzZ1AoByXQ.mp3",
+   "duration": 16,
+   "handle": "mohelghaleez",
+   "url": "https://www.instagram.com/reel/DgzZ1AoByXQ/",
+   "topic": "تعالو نصلي على النبي صلى الله عليه وسلم",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "lastChecked": "2026-12-14",
+   "stale": false
+  },
+  {
+   "handle": "abdullah.alruwaili.1",
+   "code": "7718122310741265671",
+   "url": "https://www.tiktok.com/@abdullah.alruwaili.1/video/7718122310741265671",
+   "topic": "الحمدلله دائماً وابداً",
+   "views": 196400,
+   "viewsLabel": "196K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "platform": "tiktok",
+   "file": "abdullah.alruwaili.1-7718122310741265671.mp3",
+   "duration": 49.9,
+   "lastChecked": "2026-12-14",
+   "stale": false,
+   "audioSource": "صوت من تيك توك (mp4 → mp3 مونو 64k)",
+   "takenAt": "2026-12-11"
+  },
+  {
+   "handle": "abdullah.alruwaili.1",
+   "code": "7666243775609507080",
+   "url": "https://www.tiktok.com/@abdullah.alruwaili.1/video/7666243775609507080",
+   "topic": "السعودية · اكسبلور · ترند",
+   "views": 48200,
+   "viewsLabel": "48K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "platform": "tiktok",
+   "file": "abdullah.alruwaili.1-7666243775609507080.mp3",
+   "duration": 38.3,
+   "lastChecked": "2026-12-14",
+   "stale": false,
+   "audioSource": "صوت من تيك توك (mp4 → mp3 مونو 64k)",
+   "takenAt": "2026-07-24"
+  },
+  {
+   "handle": "abdullah.alruwaili.1",
+   "code": "7672460969506786568",
+   "url": "https://www.tiktok.com/@abdullah.alruwaili.1/video/7672460969506786568",
+   "topic": "آماد · السعودية · سوريا · اكسبلور",
+   "views": 39900,
+   "viewsLabel": "39K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "platform": "tiktok",
+   "file": "abdullah.alruwaili.1-7672460969506786568.mp3",
+   "duration": 64.3,
+   "lastChecked": "2026-12-14",
+   "stale": false,
+   "audioSource": "صوت من تيك توك (mp4 → mp3 مونو 64k)",
+   "takenAt": "2026-08-10"
+  },
+  {
+   "handle": "abdullah.alruwaili.1",
+   "code": "7671335776394792199",
+   "url": "https://www.tiktok.com/@abdullah.alruwaili.1/video/7671335776394792199",
+   "topic": "آماد · السعودية · سوريا · العراق",
+   "views": 39500,
+   "viewsLabel": "39K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "platform": "tiktok",
+   "file": "abdullah.alruwaili.1-7671335776394792199.mp3",
+   "duration": 72.1,
+   "lastChecked": "2026-12-14",
+   "stale": false,
+   "audioSource": "صوت من تيك توك (mp4 → mp3 مونو 64k)",
+   "takenAt": "2026-08-07"
+  },
+  {
+   "handle": "abdullah.alruwaili.1",
+   "code": "7718486510009322759",
+   "url": "https://www.tiktok.com/@abdullah.alruwaili.1/video/7718486510009322759",
+   "topic": "الحمدلله دائماً وابداً · الرياض · ترند",
+   "views": 24200,
+   "viewsLabel": "24K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "platform": "tiktok",
+   "file": "abdullah.alruwaili.1-7718486510009322759.mp3",
+   "duration": 40,
+   "lastChecked": "2026-12-14",
+   "stale": false,
+   "audioSource": "صوت من تيك توك (mp4 → mp3 مونو 64k)",
+   "takenAt": "2026-12-12"
+  },
+  {
+   "handle": "abdullah.alruwaili.1",
+   "code": "7674007942982667528",
+   "url": "https://www.tiktok.com/@abdullah.alruwaili.1/video/7674007942982667528",
+   "topic": "آماد · الرياض · اكسبلور · ترند",
+   "views": 23000,
+   "viewsLabel": "23K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "platform": "tiktok",
+   "file": "abdullah.alruwaili.1-7674007942982667528.mp3",
+   "duration": 96.6,
+   "lastChecked": "2026-12-14",
+   "stale": false,
+   "audioSource": "صوت من تيك توك (mp4 → mp3 مونو 64k)",
+   "takenAt": "2026-08-14"
   }
  ],
  "readers": [
@@ -8600,22 +8793,22 @@
   }
  ],
  "lastRun": {
-  "date": "2026-12-13",
-  "accounts": 82,
-  "ok": 81,
-  "failed": 1,
-  "changedReels": 438,
+  "date": "2026-12-14",
+  "accounts": 1,
+  "ok": 1,
+  "failed": 0,
+  "changedReels": 0,
   "addedReels": 0,
-  "removedReels": 5,
+  "removedReels": 0,
   "cap": 7
  },
  "lastAudio": {
-  "date": "2026-12-13",
-  "wanted": 151,
-  "tried": 40,
-  "ok": 19,
+  "date": "2026-12-14",
+  "wanted": 4,
+  "tried": 4,
+  "ok": 0,
   "existing": 0,
-  "failed": 21
+  "failed": 4
  },
  "pendingAudio": [
   {
@@ -10039,6 +10232,46 @@
    "topic": "> mahiralmuaiqly . اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّٰهِ وَبَرَكَاتُهُ Jummu&#039;ah | 6th November 2026 | 26 Jamadi al-Awwal",
    "takenAt": "2026-11-06",
    "newest": false
+  },
+  {
+   "kind": "reel",
+   "handle": "eyad.qunaibi",
+   "code": "Dgmsb92RIeT",
+   "views": 0,
+   "topic": "> eyad.qunaibi مبادرة «رجال الفجر» ليست مجرد قصة نجاح نفرح بها، بل فرصة لنراجع نظرتنا إلى أنفسنا، وإلى أمتنا، وإلى حجم الخير الذي يمكن أن نص",
+   "takenAt": "2026-12-06",
+   "newest": true,
+   "audioError": "تنزيل الفيديو: HTTP 403"
+  },
+  {
+   "kind": "reel",
+   "handle": "eyad.qunaibi",
+   "code": "DgSmrvcNXxc",
+   "views": 0,
+   "topic": "> eyad.qunaibi تسمح لنا يا رب؟ رجال الفجر",
+   "takenAt": "2026-11-28",
+   "newest": false,
+   "audioError": "تنزيل الفيديو: HTTP 403"
+  },
+  {
+   "kind": "reel",
+   "handle": "eyad.qunaibi",
+   "code": "DgKLqDgtHaw",
+   "views": 0,
+   "topic": "> eyad.qunaibi دفعة معنوية لمبادرة رجال الفجر",
+   "takenAt": "2026-11-25",
+   "newest": false,
+   "audioError": "تنزيل الفيديو: HTTP 403"
+  },
+  {
+   "kind": "reel",
+   "handle": "eyad.qunaibi",
+   "code": "DgDK9Uvtja1",
+   "views": 176280,
+   "topic": "> eyad.qunaibi طلب مني البعض ان أتكلم عن لعبة فيها فجور",
+   "takenAt": "2026-11-22",
+   "newest": false,
+   "audioError": "تنزيل الفيديو: HTTP 403"
   }
  ]
 }
