@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="81">
+<meta name="app-version" content="87">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11415,42 +11415,57 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=81').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=87').catch(function(){});});}</script>
 <script>
+/* التحديث: الشريط بيطلع بس لو فيه نسخة أحدث فعلًا من اللي شغالة.
+   «حدّث دلوقتي» بيمسح كاش النسخة القديمة ويعمل reload مرة واحدة، وميرجعش تاني في نفس الجلسة. */
 (function(){
   var reloading=false;
-  function cur(){var m=document.querySelector('meta[name="app-version"]');return m?m.content:'1';}
+  function cur(){var m=document.querySelector('meta[name="app-version"]');return parseInt((m&&m.content)||'0',10)||0;}
+  function skipped(v){try{return sessionStorage.getItem('mz-upd-skip')===String(v)}catch(e){return false}}
+  function markSkip(v){try{sessionStorage.setItem('mz-upd-skip',String(v))}catch(e){}}
   function playing(){var p=false;document.querySelectorAll('audio').forEach(function(a){if(!a.paused)p=true});return p;}
   function typing(){var a=document.activeElement;return a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT');}
-  function doUpdate(){
-    if(reloading)return;reloading=true;
-    if('serviceWorker' in navigator){
-      navigator.serviceWorker.getRegistration().then(function(reg){if(reg)return reg.update().catch(function(){});}).catch(function(){});
-      setTimeout(function(){location.reload();},2000);
-    }else{location.reload();}
+  function clearAppCaches(){
+    try{
+      if(!window.caches) return Promise.resolve();
+      return caches.keys().then(function(ks){
+        return Promise.all(ks.filter(function(k){return /^quran-v/i.test(k)||/^quran-img-v/i.test(k)}).map(function(k){return caches.delete(k)}));
+      }).catch(function(){});
+    }catch(e){ return Promise.resolve(); }
   }
-  function showToast(){
+  function doUpdate(v){
+    if(reloading)return; reloading=true; markSkip(v);
+    var toast=document.getElementById('mz-update-toast'); if(toast) toast.style.display='none';
+    var go=function(){ location.replace(location.pathname+'?_u='+v+location.hash); };
+    var regP=('serviceWorker' in navigator)?navigator.serviceWorker.getRegistration().catch(function(){}):Promise.resolve(null);
+    regP.then(function(reg){
+      if(reg&&reg.waiting){try{reg.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}}
+      return reg?reg.update().catch(function(){}):null;
+    }).then(clearAppCaches).then(function(){ setTimeout(go,150); }).catch(function(){ go(); });
+  }
+  function showToast(v){
     if(document.getElementById('mz-update-toast'))return;
     var t=document.createElement('div');t.id='mz-update-toast';t.dir='rtl';
-    t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99998;background:#0F3D3E;color:#fff;border-radius:999px;padding:12px 18px;font-weight:700;box-shadow:0 12px 32px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;font-family:inherit';
+    t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99998;background:#0F3D3E;color:#fff;border-radius:999px;padding:10px 12px 10px 18px;font-weight:700;box-shadow:0 12px 32px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;font-family:inherit';
     var s=document.createElement('span');s.textContent='✨ وصل تحديث جديد';t.appendChild(s);
     var b=document.createElement('button');b.textContent='حدّث دلوقتي';
     b.style.cssText='border:0;background:#fff;color:#0F3D3E;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font-family:inherit';
-    b.onclick=doUpdate;t.appendChild(b);document.body.appendChild(t);
+    b.onclick=function(){doUpdate(v)};t.appendChild(b);
+    var x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','إغلاق');
+    x.style.cssText='border:0;background:transparent;color:#fff;font-size:16px;opacity:.8;cursor:pointer;padding:4px 6px;font-family:inherit';
+    x.onclick=function(){markSkip(v);t.style.display='none'};t.appendChild(x);
+    document.body.appendChild(t);
   }
   function check(){
-    fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
-      if(d&&d.v&&String(d.v)!==cur()){
-        showToast();
-        if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(reg){if(reg)reg.update().catch(function(){});}).catch(function(){});}
-        setTimeout(function(){if(!typing()&&!playing())doUpdate();},10000);
-      }
+    var c=cur(); if(!c) return;
+    fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+      var v=parseInt(d&&d.v,10);
+      if(!v||v<=c||skipped(v)) return;
+      showToast(v);
+      if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(reg){if(reg)reg.update().catch(function(){})}).catch(function(){});}
+      setTimeout(function(){ if(!reloading&&!skipped(v)&&!typing()&&!playing()) doUpdate(v); },12000);
     }).catch(function(){});
-  }
-  if('serviceWorker' in navigator){
-    navigator.serviceWorker.addEventListener('controllerchange',function(){
-      if(reloading)return;if(typing()||playing())return;reloading=true;location.reload();
-    });
   }
   check();
   document.addEventListener('visibilitychange',function(){if(!document.hidden)check();});
