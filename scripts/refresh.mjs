@@ -27,6 +27,9 @@ const UA = 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext
 const DATA = path.join(process.cwd(), 'data.json');
 const AUDIO_DIR = path.join(process.cwd(), 'assets', 'audio');
 const CAP = 7; // سقف كل حساب: ٧ ريل بالكتير
+// سقف القُرّاء أعلى، عشان كل تلاوة جديدة للقارئ تلاقي مكان من غير ما تشيل تلاوة قديمة.
+// كل تلاوة ≈ ٥٠٠ كيلوبايت mp3، فالسقف ده هو اللي بيحدد حجم الموقع.
+const READER_CAP = 12;
 const retiredAudio = new Set();
 
 const args = process.argv.slice(2);
@@ -156,6 +159,61 @@ async function hasAudio(file) {
 // مفتاح المقارنة: ريلز إنستجرام ليها code، وتلاوات الأرشيف/mp3quran ملهاش — فبنستخدم id أو اسم الملف
 const keyOf = r => r.code || r.id || r.file;
 
+/**
+ * التلاوات اللي عنوانها عام («تلاوة» أو «تلاوة ٣») بيترقّموا على ترتيب العرض نفسه.
+ * الترتيب في data.json هو اللي بيتعرض في صفحة القارئ (الأعلى مشاهدات الأول)، فلو الأرقام
+ * فضلت زي ما اتكتبت أول مرة تطلع «تلاوة ٣» قبل «تلاوة ٢». الدالة دي بتخلّي الرقم دايمًا
+ * متطابق مع مكان التلاوة في الصفحة، وبتتنفذ في كل تحديث فمفيش ترقيم قديم بيرجع تاني.
+ */
+const GENERIC_TITLE = /^تلاوة(?:\s*[0-9٠-٩]+)?$/;
+function renumberRecitations(audios) {
+  let n = 0;
+  for (const a of audios || []) {
+    if (!a || typeof a.title !== 'string') continue;
+    if (!GENERIC_TITLE.test(a.title.trim())) continue;
+    n++;
+    a.title = 'تلاوة ' + n;
+  }
+  return audios;
+}
+
+/**
+ * عنوان مقروء للتلاوة من كابشن الريل. الكابشن بيرجع من إنستجرام بشكل خام فيه
+ * «> اسم الحساب» في الأول وهاشتاجات وإيموجي في الآخر، ولما كان بيتقص على ٦٠ حرف
+ * كان العنوان بيطلع نصه كلام ونصه هاشتاج. الدالة دي بتنضّفه: بتشيل اسم الحساب،
+ * وبتحوّل هاشتاج السورة لاسم سورة لو الكابشن كله هاشتاجات، وبتقصّ على آخر كلمة كاملة.
+ */
+function cleanCaptionTitle(topic, handle) {
+  let t = String(topic || '').replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  if (handle) {
+    const h = String(handle).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    t = t.replace(new RegExp('^>\\s*' + h + '\\s*', 'i'), '');
+  }
+  t = t.replace(/^>\s*/, '');
+  const surahTag = t.match(/#سورة_([^\s#]+)/);
+  let core = t
+    .replace(/#[^\s#]+/g, ' ')
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2190}-\u{2BFF}\uFE0F\u200e\u200f]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s،,.\-–—:|]+|[\s،,.\-–—:|]+$/g, '')
+    .trim();
+  // التطبيق عربي: لو فيه كلام عربي بنشيل المقاطع اللاتينية اللي جوه الكابشن
+  const arabicCore = /[\u0621-\u064A]/.test(core) ? core.replace(/[A-Za-z][A-Za-z'’,.\-\s]*/g, ' ').replace(/\s+/g, ' ').trim() : core;
+  core = arabicCore || core;
+  if (!core) return surahTag ? ('سورة ' + surahTag[1].replace(/_/g, ' ')).slice(0, 60).trim() : '';
+  // اسم السورة أقصر وأوضح عنوان لتلاوة، ولو جنبه نطاق آيات بناخده معاه
+  const sm = core.match(/سورة\s+([\u0621-\u064A][^\s،.|:؛]*)((?:\s*[٠-٩0-9]{1,3}\s*[-–]\s*[٠-٩0-9]{1,3})?)/);
+  if (sm) return ('سورة ' + sm[1] + (sm[2] || '')).trim().slice(0, 60);
+  if (core.length <= 60) return core;
+  const cut = core.slice(0, 60);
+  // لو في فاصلة قريبة من القص، نوقف عندها بدل ما نوقف في نص جملة
+  const comma = Math.max(cut.lastIndexOf('،'), cut.lastIndexOf('؛'), cut.lastIndexOf('.'));
+  if (comma >= 25) return cut.slice(0, comma).trim();
+  const sp = cut.lastIndexOf(' ');
+  return (sp > 10 ? cut.slice(0, sp) : cut).trim();
+}
+
 async function applySelection(owner, mine, discovered, newestCode, data, kind) {
   const isReader = kind === 'reader';
   const known = new Set(mine.map(keyOf));
@@ -189,7 +247,7 @@ async function applySelection(owner, mine, discovered, newestCode, data, kind) {
       protected: await hasAudio(r.file),
     });
   }
-  const keep = pickTop([...existing, ...ready.values()], newestCode, CAP, true);
+  const keep = pickTop([...existing, ...ready.values()], newestCode, isReader ? READER_CAP : CAP, true);
   const library = isReader ? owner.audios : data.reels;
   let removed = 0, added = 0;
   for (const r of mine) {
@@ -207,7 +265,7 @@ async function applySelection(owner, mine, discovered, newestCode, data, kind) {
     const url = 'https://www.instagram.com/reel/' + c.code + '/';
     const meta = { code: c.code, views: c.views ?? 0, viewsLabel: fmt(c.views), takenAt: c.takenAt, file: c.file, duration: c.duration ?? null };
     library.push(isReader ? {
-      ...meta, id: 'au-' + owner.handle + '-' + c.code, title: c.topic ? c.topic.slice(0, 60) : 'تلاوة', sourceUrl: url,
+      ...meta, id: 'au-' + owner.handle + '-' + c.code, title: cleanCaptionTitle(c.topic, owner.handle) || 'تلاوة', sourceUrl: url,
     } : {
       ...meta, handle: owner.handle, url, topic: c.topic, section: owner.section || '', kind: owner.kind || 'عادية',
       lastChecked: today, stale: false,
@@ -265,6 +323,7 @@ async function refreshReader(rd, data) {
   } catch { rd.stale = true; }
   const { added, removed } = await applySelection(rd, [...rd.audios], discovered, discovered[0]?.code, data, 'reader');
   rd.audios.sort((x, y) => (y.views || 0) - (x.views || 0));
+  renumberRecitations(rd.audios);
   return { touched, added, removed };
 }
 
@@ -338,6 +397,9 @@ async function main() {
   data.lastRun = report;
   log('النتيجة:', JSON.stringify(report));
   if (overCap) { console.error(`فيه ${overCap} حساب عدى السقف ${CAP} — دي حاجة غلط في الكود`); process.exitCode = 3; }
+
+  // الترقيم بيتظبط على ترتيب العرض قبل أي كتابة، حتى لو الترتيب اتغير من برّه الدالة.
+  for (const rd of data.readers || []) renumberRecitations(rd.audios);
 
   // حراسة القرّاء: لو قارئ اتشال منه تلاوات أكتر من اللي اتضاف، أو فيه تلاوة من غير ملف، نقف من غير ما نكتب.
   for (const rd of data.readers || []) {

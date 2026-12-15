@@ -18,10 +18,11 @@
  * RETRY_DAYS يوم، عشان الريلز الميتة أو المقفولة ما تاخدش طلبات كل يوم.
  * الريل المستني بيفضل برّه المكتبة بعد التنزيل، وrefresh.mjs بيدخله لو اتختار في التشغيل اللي بعده.
  */
-import { readFile, writeFile, rename, mkdir, stat, mkdtemp, rm } from 'node:fs/promises';
+import { readFile, writeFile, rename, mkdir, stat, mkdtemp, rm, readdir } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import path from 'node:path';
+import os from 'node:os';
 
 const run = promisify(execFile);
 const UA = 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)';
@@ -87,6 +88,48 @@ async function videoUrl(code) {
     throw new Error('الريل مش متاح (اتشال أو الحساب اتقفل)');
   }
   throw new Error('مفيش رابط فيديو في صفحة الريل');
+}
+
+/**
+ * الطريق التاني لصوت الريل: yt-dlp.
+ * صفحة الإيمبد بترجّع video_url من غير توقيع صالح (CDN بيرد 403 «Bad URL hash»)،
+ * وyt-dlp بيجيب الملف من مسار تاني وبيتحدّث باستمرار مع تغييرات إنستجرام.
+ * لو مش متنصّب، السكربت بيكمل على طريق الإيمبد زي الأول.
+ */
+let YT = null;
+/** بيدوّر على yt-dlp على الجهاز، ولو مش موجود بينزّله مرة واحدة في مجلد مؤقت (زي ما GitHub Actions محتاج). */
+async function ensureYtDlp() {
+  if (YT) return YT;
+  try { await run('yt-dlp', ['--version'], { timeout: 30000 }); YT = 'yt-dlp'; return YT; } catch {}
+  const dir = path.join(os.tmpdir(), 'hamsa-yt-dlp');
+  const bin = path.join(dir, 'yt-dlp');
+  try {
+    const s = await stat(bin);
+    if (s.isFile() && s.size > 100000) { YT = bin; return YT; }
+  } catch {}
+  await mkdir(dir, { recursive: true });
+  const r = await fetch('https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp', {
+    headers: { 'user-agent': UA, accept: '*/*' }, redirect: 'follow',
+  });
+  if (!r.ok) throw new Error('تنزيل yt-dlp: HTTP ' + r.status);
+  const buf = Buffer.from(await r.arrayBuffer());
+  if (buf.length < 100000) throw new Error('ملف yt-dlp طلع صغير أوي');
+  await writeFile(bin, buf, { mode: 0o755 });
+  YT = bin;
+  return YT;
+}
+
+async function ytDownload(code, dir) {
+  const bin = await ensureYtDlp();
+  const out = path.join(dir, 'yt-' + code + '.%(ext)s');
+  await run(bin, [
+    '--no-warnings', '--no-playlist', '-q', '--no-progress',
+    '-f', 'ba/b', '-o', out,
+    `https://www.instagram.com/reel/${code}/`,
+  ], { timeout: 240000, maxBuffer: 4 << 20 });
+  const files = (await readdir(dir)).filter(f => f.startsWith('yt-' + code + '.'));
+  if (!files.length) throw new Error('yt-dlp مارجّعش ملف');
+  return path.join(dir, files[0]);
 }
 
 async function download(url, dest) {
@@ -165,6 +208,9 @@ async function main() {
     if (!forceRetry && x.item.audioTried && x.item.audioTried > cutoff) continue;
     todo.push(x);
   }
+  // تلاوات القُرّاء الأول: دي اللي المستخدمة مستنياها في قسم القرآن، والباقي بعده.
+  const readerHandles = new Set((data.readers || []).map(r => r.handle));
+  todo.sort((a, b) => Number(readerHandles.has(b.handle)) - Number(readerHandles.has(a.handle)));
   const total = todo.length;
   const batch = todo.slice(0, limit);
   log(`ناقصه صوت: ${total} — هحاول في ${batch.length} النهاردة` + (dry ? ' (تجربة من غير تنزيل)' : ''));
@@ -203,15 +249,24 @@ async function main() {
       let lastErr = null;
       for (let attempt = 1; attempt <= 2; attempt++) {
         try {
-          const url = await videoUrl(x.code);
-          await sleep(400);
-          const bytes = await download(url, mp4);
-          const info = await toMp3(mp4, tmpMp3);
+          let source = null, bytes = 0, how = 'الإيمبد';
+          try {
+            source = await ytDownload(x.code, tmpDir);
+            how = 'yt-dlp';
+          } catch (e) { lastErr = e; }
+          if (!source) {
+            const url = await videoUrl(x.code);
+            await sleep(400);
+            bytes = await download(url, mp4);
+            source = mp4;
+            how = 'الإيمبد';
+          }
+          const info = await toMp3(source, tmpMp3);
           // ظهور اسم الملف النهائي معناه إن التحويل وفحص الصوت خلصوا بنجاح.
           await rename(tmpMp3, mp3);
           saveAudio(x, file, info.duration);
           ok++;
-          log(`✓ ${x.handle} ${x.code}: ${file}، ${info.duration}s، ${Math.round(info.bytes / 1024)}KB (فيديو ${Math.round(bytes / 1024 / 1024 * 10) / 10}MB)`);
+          log(`✓ ${x.handle} ${x.code}: ${file}، ${info.duration}s، ${Math.round(info.bytes / 1024)}KB` + (bytes ? ` (فيديو ${Math.round(bytes / 1024 / 1024 * 10) / 10}MB)` : ` (${how})`));
           lastErr = null;
           break;
         } catch (e) {
