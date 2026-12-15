@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="80">
+<meta name="app-version" content="81">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -10917,7 +10917,7 @@ const head = '<div class="card">' + av(r.handle, name) + '<div>' +
 (r.stale ? '<div class="stale">المشاهدات دي مش محدثة</div>' : '') +
 '<a class="lnk" href="' + esc(r.url) + '" target="_blank" rel="noopener">افتح الريلز</a><button type="button" class="mention" data-m="@' + esc(r.handle) + '" style="margin-inline-start:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer">نسخ المنشن <bdi dir="ltr">@' + esc(r.handle) + '</bdi></button>' + (r.file ? '' : '<button type="button" class="playhere" data-u="' + esc(r.url) + '" style="margin-inline-start:12px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّله هنا</button>') +
   '<div class="emb"></div>';
-return head + audioCard({ file: r.file || '', title: (r.topic || 'ريلز'), duration: r.duration, views: r.views, viewsLabel: r.viewsLabel, sourceUrl: r.url }, { name: name, handle: r.handle }) + '</div></div>';
+return head + audioCard({ pick: true, file: r.file || '', title: (r.topic || 'ريلز'), duration: r.duration, views: r.views, viewsLabel: r.viewsLabel, sourceUrl: r.url }, { name: name, handle: r.handle }) + '</div></div>';
 }
 function accountGridCard(a){
 return '<a class="rcard" href="#/account/' + esc(a.handle) + '">' + av(a.handle, a.name, 'big') +
@@ -10943,7 +10943,7 @@ return '<a class="rcard" href="#/reader/' + esc(r.handle) + '">' + av(r.handle, 
 }
 function audioCard(a, r){
 const arch = a.source === 'archive', ext = a.source === 'mp3quran' ? 'mp3quran' : (a.source === 'zekr' ? 'zekr.online' : (a.source === 'way2quran' ? 'way2quran' : null));
-return '<div class="audio-card' + (a.file ? '' : ' nofile') + '" data-file="' + esc(a.file || '') + '" data-owner="' + esc(r.name) + '" data-title="' + esc(a.title || 'تلاوة') + '">' +
+return '<div class="audio-card' + (a.file ? '' : ' nofile') + (a.pick && a.file ? ' haspick' : '') + '" data-file="' + esc(a.file || '') + '" data-owner="' + esc(r.name) + '" data-title="' + esc(a.title || 'تلاوة') + '">' +
 '<div class="t">' + esc(a.title || 'تلاوة') + '</div>' +
 (ext
 ? '<div class="d">المدة: ' + dur(a.duration) + ' · المصدر: ' + ext + '</div>'
@@ -10957,6 +10957,7 @@ return '<div class="audio-card' + (a.file ? '' : ' nofile') + '" data-file="' + 
 '<div class="row"><span>إلى</span><input class="e" type="range" min="0" max="1" step="0.1" value="1"><input class="ev tval" type="text" inputmode="decimal" autocomplete="off" value="0:00" aria-label="نهاية المقطع"></div>' +
 '<div class="btns playsel"><button class="pri play" type="button">▶ اسمع اللي اخترته</button></div>' +
 '<div class="dlsec">' +
+(a.pick && a.file ? '<button class="dlpick" type="button">✅ اختار الريل</button>' : '') +
 '<div class="cutline">—</div>' +
 '<div class="dltypes"><button class="tbtn on" type="button" data-t="mp3">MP3</button><button class="tbtn" type="button" data-t="wav">WAV</button></div>' +
 '<button class="dlcut pri" type="button">⬇ تحميل بعد القص</button>' +
@@ -11404,7 +11405,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=80').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=81').catch(function(){});});}</script>
 <script>
 (function(){
   var reloading=false;
@@ -11490,6 +11491,13 @@ if(!ok){e.preventDefault();window.open(a.getAttribute('href'),'_blank','noopener
 .reeldl:active{transform:scale(.98)}
 .reeldl-off{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:700}</style>
 <!-- /addons -->
+<style>.dlpick{display:none}
+body.studio .haspick .dlpick{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:12px 10px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;margin:0 0 8px;background:var(--gold);color:var(--ink);border:0}
+body.studio .haspick .dltypes,body.studio .haspick .dlcut,body.studio .haspick .dlfull,body.studio .haspick .cutline{display:none}</style>
+<script>(function(){var on=false;try{if(new URLSearchParams(location.search).get('from')==='studio')sessionStorage.setItem('studioMode','1');on=sessionStorage.getItem('studioMode')==='1'}catch(e){}
+if(on)document.body.classList.add('studio');
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.dlpick');if(!b)return;var c=b.closest('.audio-card'),f=c&&c.dataset.file;if(!f||!/^[\w.\-]+\.mp3$/.test(f))return;
+location.href='https://meromm699-stack.github.io/hamsat-vocal/?src='+'https://meromm699-stack.github.io/maktabat-hamsa/assets/audio/'+encodeURIComponent(f)+'&back=studio'})})();</script>
 <script>window.goatcounter = {no_onload: true};</script>
 <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://hamsat-tamanina.goatcounter.com/count"></script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.reeldl:not(.reeldl-off)');if(!a)return;var ok=false;try{ok=('download' in document.createElement('a'))}catch(x){}
