@@ -11504,16 +11504,15 @@ if(!ok){e.preventDefault();window.open(a.getAttribute('href'),'_blank','noopener
 <style>.dlpick{display:none}
 body.studio .haspick .dlpick{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:12px 10px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;margin:0 0 8px;background:var(--gold);color:var(--ink);border:0}
 body.studio .haspick .dltypes,body.studio .haspick .dlcut,body.studio .haspick .dlfull,body.studio .haspick .cutline{display:none}</style>
-<script>(function(){var on=false;try{if(new URLSearchParams(location.search).get('from')==='studio')sessionStorage.setItem('studioMode','1');on=sessionStorage.getItem('studioMode')==='1'}catch(e){}
+<script>(function(){var on=false;try{on=new URLSearchParams(location.search).get('from')==='studio'}catch(e){}
+/* وضع الاستوديو مربوط بالصفحة اللي جيت من الاستوديو بس — مش متخزّن، فلو فتحتي المكتبة عادي الأزرار ترجع طبيعي */
 if(on){document.body.classList.add('studio');
-/* شريط صغير بيقول إننا في وضع الاستوديو وبيرجّع التحميل العادي لو حبيتي */
+/* لافتة سطر واحد تحت الهيدر: «اختار الريل» + رجوع للاستوديو — مش بتغطي حاجة */
 var bar=document.createElement('div');bar.id='studioBar';
-bar.innerHTML='وضع الاستوديو شغّال: الزرار الدهبي بيبعت الريل للمزيل. <button type="button" id="studioExit">رجوع للتحميل العادي</button>';
-bar.style.cssText='position:fixed;left:10px;top:10px;z-index:9999;background:#fef3c7;color:#92400e;border:1px solid #f2c14e;border-radius:14px;padding:8px 12px;font:inherit;font-size:12.5px;font-weight:700;max-width:230px;line-height:1.6;box-shadow:0 4px 14px #0002';
-document.body.appendChild(bar);
-var ex=document.getElementById('studioExit');
-ex.style.cssText='display:block;width:100%;margin-top:6px;background:#0f766e;color:#fff;border:0;border-radius:999px;padding:6px 10px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer';
-ex.addEventListener('click',function(){try{sessionStorage.removeItem('studioMode')}catch(e){}location.reload()});}
+bar.style.cssText='display:flex;align-items:center;justify-content:center;gap:10px;background:#fef3c7;color:#92400e;border:1px solid #f2c14e;border-radius:10px;padding:5px 10px;margin:6px 0 0;font-size:12.5px;font-weight:700;line-height:1.6';
+bar.innerHTML='اختار الريل <a href="https://meromm699-stack.github.io/hamsa-studio/" style="color:#0f766e;font-weight:800;text-decoration:underline">رجوع للاستوديو</a>';
+var hd=document.querySelector('header.top');
+if(hd&&hd.parentNode) hd.parentNode.insertBefore(bar,hd.nextSibling); else document.body.insertBefore(bar,document.body.firstChild);}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.dlpick');if(!b)return;var c=b.closest('.audio-card'),f=c&&c.dataset.file;if(!f||!/^[^\/\\]+\.mp3$/i.test(f))return;
 location.href='https://meromm699-stack.github.io/hamsat-vocal/?src='+'https://meromm699-stack.github.io/maktabat-hamsa/assets/audio/'+encodeURIComponent(f)+'&back=studio'})})();</script>
 <script>window.goatcounter = {no_onload: true};</script>
