@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="88">
+<meta name="app-version" content="89">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11415,7 +11415,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=88').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=89').catch(function(){});});}</script>
 <script>
 /* التحديث: الشريط بيطلع بس لو فيه نسخة أحدث فعلًا من اللي شغالة.
    «حدّث دلوقتي» بيمسح كاش النسخة القديمة ويعمل reload مرة واحدة، وميرجعش تاني في نفس الجلسة. */
@@ -11469,7 +11469,7 @@ window.addEventListener('appinstalled',hide);
   }
   check();
   document.addEventListener('visibilitychange',function(){if(!document.hidden)check();});
-  setInterval(check,5*60*1000);
+  setInterval(check,60*1000);
 })();
 </script>
 <script>
