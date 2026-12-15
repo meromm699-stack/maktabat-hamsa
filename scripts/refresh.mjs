@@ -199,7 +199,7 @@ function cleanCaptionTitle(topic, handle) {
     .replace(/^[\s،,.\-–—:|]+|[\s،,.\-–—:|]+$/g, '')
     .trim();
   // التطبيق عربي: لو فيه كلام عربي بنشيل المقاطع اللاتينية اللي جوه الكابشن
-  const arabicCore = /[\u0621-\u064A]/.test(core) ? core.replace(/[A-Za-z][A-Za-z'’,.\-\s]*/g, ' ').replace(/\s+/g, ' ').trim() : core;
+  const arabicCore = /[\u0621-\u064A]/.test(core) ? core.replace(/[A-Za-z][A-Za-z'’,.\-\s]*/g, ' ').replace(/(^|\s)[_\-.,:|0-9٠-٩]+(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim() : core;
   core = arabicCore || core;
   if (!core) return surahTag ? ('سورة ' + surahTag[1].replace(/_/g, ' ')).slice(0, 60).trim() : '';
   // اسم السورة أقصر وأوضح عنوان لتلاوة، ولو جنبه نطاق آيات بناخده معاه
@@ -265,7 +265,7 @@ async function applySelection(owner, mine, discovered, newestCode, data, kind) {
     const url = 'https://www.instagram.com/reel/' + c.code + '/';
     const meta = { code: c.code, views: c.views ?? 0, viewsLabel: fmt(c.views), takenAt: c.takenAt, file: c.file, duration: c.duration ?? null };
     library.push(isReader ? {
-      ...meta, id: 'au-' + owner.handle + '-' + c.code, title: cleanCaptionTitle(c.topic, owner.handle) || 'تلاوة', sourceUrl: url,
+      ...meta, id: 'au-' + owner.handle + '-' + c.code, title: cleanCaptionTitle(c.topic, owner.igHandle || owner.handle) || 'تلاوة', sourceUrl: url,
     } : {
       ...meta, handle: owner.handle, url, topic: c.topic, section: owner.section || '', kind: owner.kind || 'عادية',
       lastChecked: today, stale: false,
@@ -316,7 +316,8 @@ async function refreshReader(rd, data) {
   }
   let discovered = [];
   try {
-    const p = await getDiscovery(rd.handle);
+    // بعض القُرّاء اسمهم في التطبيق مش نفس حساب إنستجرام بتاعهم، فبنستخدم igHandle لو موجود
+    const p = await getDiscovery(rd.igHandle || rd.handle);
     if (p.followers) rd.followers = fmt(p.followers);
     discovered = p.discovered;
     rd.lastChecked = today; rd.stale = false;
