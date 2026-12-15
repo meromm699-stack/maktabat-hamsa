@@ -11216,8 +11216,10 @@ const cur = currentView();
 document.title = APP_TITLE;
 navActive(cur.view);
 if (cur.view === 'reels' || cur.view === 'accounts'){
-const seg = '<a href="#/reels" aria-pressed="' + (cur.view === 'reels') + '">الريلز</a><a href="#/accounts" aria-pressed="' + (cur.view === 'accounts') + '">الحسابات</a>';
-const chips = ['all','شيوخ','عادية'].map(f => '<button class="chip" data-f="' + f + '" aria-pressed="' + (filter === f) + '">' + (f === 'all' ? 'الكل' : f) + '</button>').join('');
+/* عدد كل قسم من البيانات نفسها — بيتحسب كل مرة، مش مكتوب بالإيد */
+const kindCount = k => (k === 'all' ? D.accounts.length : D.accounts.filter(a => a.kind === k).length);
+const seg = '<a href="#/reels" aria-pressed="' + (cur.view === 'reels') + '">الريلز (' + D.reels.filter(hasAudio).length + ')</a><a href="#/accounts" aria-pressed="' + (cur.view === 'accounts') + '">الحسابات (' + D.accounts.length + ')</a>';
+const chips = ['all','شيوخ','عادية'].map(f => '<button class="chip" data-f="' + f + '" aria-pressed="' + (filter === f) + '">' + (f === 'all' ? 'الكل' : f) + ' (' + kindCount(f) + ')</button>').join('');
 const qws = arWords(q), term = normAr(q);
 let body = '', count = '';
 if (cur.view === 'reels'){
