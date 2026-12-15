@@ -11209,10 +11209,18 @@ const b64 = await new Promise(res => { const fr = new FileReader(); fr.onload = 
 return { srcDur:+buf.duration.toFixed(3), outDur:+t.duration.toFixed(3), sr:t.sampleRate, ch, mp3Size:mp3.size, wavSize:wav.size, b64 };
 };
 function currentView(){ const h = (location.hash || '').replace(/^#\/?/, ''); const parts = h.split('/'); return {view: parts[0] || 'reels', arg: parts[1] || ''}; }
+/* عدد كل قسم في التابات من البيانات نفسها */
+function paintTabCounts(){
+try{
+var r=document.querySelector('.tab[data-nav="reels"]'),q=document.querySelector('.tab[data-nav="quran"]');
+if(r) r.textContent='مقاطع دينية ('+D.reels.filter(hasAudio).length+')';
+if(q) q.textContent='القرآن ('+(D.readers||[]).length+')';
+}catch(e){}}
 function navActive(view){ document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.nav === (view === 'reader' ? 'quran' : view === 'account' ? 'reels' : view)))); }
 const APP_TITLE = 'مكتبة همسة — مقاطع دينية وقرآن';
 function render(){
 const cur = currentView();
+paintTabCounts();
 document.title = APP_TITLE;
 navActive(cur.view);
 if (cur.view === 'reels' || cur.view === 'accounts'){
