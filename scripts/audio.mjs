@@ -145,12 +145,20 @@ async function download(url, dest) {
 }
 
 async function toMp3(mp4, mp3) {
-  await run('ffmpeg', [
+  try {
+    await run('ffmpeg', [
     '-hide_banner', '-loglevel', 'error', '-y',
     '-i', mp4,
-    '-vn', '-c:a', 'libmp3lame', '-b:a', '48k', '-ac', '1', '-ar', '44100',
-    mp3,
-  ], { maxBuffer: 4 << 20 });
+      '-vn', '-c:a', 'libmp3lame', '-b:a', '48k', '-ac', '1', '-ar', '44100',
+      mp3,
+    ], { maxBuffer: 4 << 20 });
+  } catch (e) {
+    // الفيديو اللي مفيش فيه مسار صوت خالص (ريل صامت) مش هينفع منه mp3، ومفيش فايدة نعيد المحاولة كل يوم.
+    if (/does not contain any stream|no audio/i.test(String(e.stderr || e.message || ''))) {
+      throw new Error('الريل من غير صوت (مفيش مسار صوت في الفيديو)');
+    }
+    throw e;
+  }
   return await inspectMp3(mp3);
 }
 
@@ -280,7 +288,7 @@ async function main() {
         const msg = String(lastErr.message || lastErr);
         x.item.audioError = msg.slice(0, 120);
         // لو الريل اتشال أو مفيش رابط، نستنى أسبوع. أخطاء الشبكة تتعاد التشغيل الجاي.
-        const permanent = /مش متاح|مفيش رابط/.test(msg);
+        const permanent = /مش متاح|مفيش رابط|من غير صوت/.test(msg);
         if (permanent) x.item.audioTried = today;
         log(`✗ ${x.handle} ${x.code}: ${x.item.audioError}` + (permanent ? '' : ' (هيحاول تاني بكرة)'));
       }
