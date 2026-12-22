@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="99">
+<meta name="app-version" content="100">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11896,8 +11896,8 @@ body = (ni.length || nr.length) ? '<div class="count">نتايج قريبة</div
 }
 }
 } else {
-const topicH = new Set(term ? D.reels.filter(r => hasAudio(r) && String(r.topic || '').toLowerCase().includes(term)).map(r => r.handle) : []);
-const items = D.accounts.filter(a => (!term || topicH.has(a.handle) || (a.name + ' ' + a.type + ' ' + a.handle).toLowerCase().includes(term)) && (filter === 'all' || a.kind === filter)).sort((x, y) => fcount(y.followers) - fcount(x.followers));
+const topicH = new Set(term ? D.reels.filter(r => hasAudio(r) && hayLevel(String(r.topic || ''), qws) >= 2).map(r => r.handle) : []);
+const items = D.accounts.filter(a => (!term || topicH.has(a.handle) || hayLevel(a.name + ' ' + a.type + ' ' + a.handle, qws) >= 2) && (filter === 'all' || a.kind === filter)).sort((x, y) => fcount(y.followers) - fcount(x.followers));
 count = items.length + ' حساب من ' + D.accounts.length;
 body = items.map(accountCard).join('') || '<p class="empty">مفيش نتايج.</p>';
 }
@@ -12059,7 +12059,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=99').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=100').catch(function(){});});}</script>
 <script>
 /* التحديث: الشريط بيطلع بس لو فيه نسخة أحدث فعلًا من اللي شغالة.
    «حدّث دلوقتي» بيمسح كاش النسخة القديمة ويعمل reload مرة واحدة، وميرجعش تاني في نفس الجلسة. */
