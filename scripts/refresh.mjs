@@ -9,7 +9,7 @@
  * قاعدة الاختيار: سقف ثابت CAP = ٧ ريل لكل حساب (ونفس الحاجة لقسم القُرّاء).
  *   1) أحدث ريل في الحساب له الأولوية، لكن أي ريل جديد يستنى برّه المكتبة لحد ما ملف صوته يبقى موجود.
  *   2) باقي الأماكن بتتملي بأعلى مشاهدات من الباقيين.
- *   3) اللي يخرج هو أقلهم مشاهدة، وبيتشال معاه ملف صوته (عشان الريبو ما يكبرش).
+ *   3) الحساب المليان: الريل الجديد لما صوته يجهز يدخل، والأقدم بالتاريخ يخرج ومعاه ملف صوته (واحد قصاد واحد).
  * في قسم القُرّاء بس: التلاوة اللي ليها ملف صوت متحمّل ليه مكانه الأول، ومايتشالش غير لو مفيش مكان خالص.
  * المرشحين اللي ليهم مكان بس بيتسجلوا في pendingAudio، وaudio.mjs بيجهّز صوتهم للتحديث اللي بعده.
  *
@@ -214,6 +214,28 @@ function cleanCaptionTitle(topic, handle) {
   return (sp > 10 ? cut.slice(0, sp) : cut).trim();
 }
 
+/** وقت نشر الريل من الكود نفسه (كود إنستجرام جواه الوقت)، عشان ريلز كتير مش متسجل ليها تاريخ. */
+const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+export function codeTime(code) {
+  if (!/^[A-Za-z0-9_-]{10,12}$/.test(code || '')) return 0;
+  let n = 0n;
+  for (const ch of code) n = n * 64n + BigInt(B64.indexOf(ch));
+  const t = Number(n >> 23n) + 1314220021721;
+  return t > 1.28e12 && t < Date.now() + 2 * 86400000 ? t : 0;
+}
+
+/**
+ * التبديل في الحسابات المليانة: الريل الجديد اللي صوته جاهز يدخل، وأقدم ريل يخرج بداله.
+ * واحد قصاد واحد، ومرة واحدة في التحديث لكل حساب، ولازم الجديد يكون أحدث من كل اللي في المكتبة.
+ */
+export function swapPair(mineCodes, readyCodes) {
+  const lib = mineCodes.map(c => ({ c, t: codeTime(c) })).filter(x => x.t).sort((a, b) => a.t - b.t);
+  if (lib.length < 2 || lib.length !== mineCodes.length) return null;
+  const fresh = readyCodes.filter(c => !mineCodes.includes(c)).map(c => ({ c, t: codeTime(c) }))
+    .filter(x => x.t > lib[lib.length - 1].t).sort((a, b) => b.t - a.t)[0];
+  return fresh ? { in: fresh.c, out: lib[0].c } : null;
+}
+
 async function applySelection(owner, mine, discovered, newestCode, data, kind) {
   const isReader = kind === 'reader';
   const known = new Set(mine.map(keyOf));
@@ -248,6 +270,10 @@ async function applySelection(owner, mine, discovered, newestCode, data, kind) {
     });
   }
   const keep = pickTop([...existing, ...ready.values()], newestCode, isReader ? READER_CAP : CAP, true);
+  if (!isReader && mine.length >= CAP && mine.every(r => keep.has(keyOf(r)))) {
+    const sw = swapPair(mine.map(keyOf), [...ready.keys()]);
+    if (sw) { keep.delete(sw.out); keep.add(sw.in); log(`  ⇄ ${owner.handle}: دخل ${sw.in} وخرج الأقدم ${sw.out}`); }
+  }
   const library = isReader ? owner.audios : data.reels;
   let removed = 0, added = 0;
   for (const r of mine) {
@@ -281,6 +307,11 @@ async function applySelection(owner, mine, discovered, newestCode, data, kind) {
     ...admitted.map(c => ({ ...c, inLibrary: true })),
     ...pending.values(),
   ], newestCode, CAP, true);
+  // حساب مليان: أحدث ريل نزل (لو أحدث من كل اللي في المكتبة) بنجهّز صوته عشان ياخد مكان الأقدم
+  if (!isReader && keep.size >= CAP) {
+    const sw = swapPair([...keep], [...pending.keys()]);
+    if (sw) wouldKeep.add(sw.in);
+  }
   const next = [];
   for (const q of pending.values()) {
     if (!wouldKeep.has(q.code)) continue;
@@ -413,6 +444,13 @@ async function main() {
     process.exitCode = 4;
     return;
   }
+
+  // أمان: مفيش حساب عدد ريلزه يقل عن اللي كان عنده، ولا ريل يدخل من غير ملف صوت. لو حصل نقف من غير ما نكتب ولا نمسح.
+  const countBy = list => list.reduce((m, r) => m.set(r.handle, (m.get(r.handle) || 0) + 1), new Map());
+  const was = countBy(JSON.parse(raw).reels), nowBy = countBy(data.reels), oldCodes = new Set(JSON.parse(raw).reels.map(r => r.handle + '|' + keyOf(r)));
+  const bad = [...was].filter(([h, n]) => (nowBy.get(h) || 0) < n).map(([h, n]) => `${h}: كان ${n} وبقى ${nowBy.get(h) || 0}`);
+  for (const r of data.reels) if (!oldCodes.has(r.handle + '|' + keyOf(r)) && !(await hasAudio(r.file))) bad.push(`${r.handle}: ريل جديد من غير صوت ${r.code}`);
+  if (bad.length) { console.error('حراسة الريلز وقفت الكتابة:\n - ' + bad.join('\n - ')); process.exitCode = 5; return; }
 
   if (dry) { log('dry-run: مش هكتب الملف'); return; }
   if (!ok && !addedTotal && pendingBefore === JSON.stringify(data.pendingAudio || [])) { log('مفيش أي نجاح — مش هكتب الملف عشان البيانات القديمة تفضل زي ما هي.'); process.exitCode = 2; return; }
