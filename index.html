@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="104">
+<meta name="app-version" content="105">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11784,7 +11784,18 @@ return String(x == null ? '' : x)
 .trim()
 .toLowerCase();
 }
-function arWords(x){ const n = normAr(x); return n ? n.split(' ').filter(Boolean) : []; }
+function arWords(x){ return normAr(x).split(/[^\p{L}\p{N}]+/u).filter(Boolean); }
+/* الكلمة من غير «الـ» وأخواتها (والـ، بالـ، للـ) عشان «حرم» تلاقي «الحرمي» */
+function bareWord(w){ const m = w.match(/^(?:[\u0648\u0628\u0641\u0643]?\u0627\u0644|\u0644\u0644)(.{2,})$/); return m ? m[1] : w; }
+function startsWord(qw, w){ return w.startsWith(qw) || bareWord(w).startsWith(qw); }
+/* ترتيب النتايج: 0 الاسم بيبدأ بالمكتوب، 1 كلمة من الاسم بتبدأ بيه، 2 غير كده */
+function nameRank(text, qws){
+const ws = arWords(text).filter(w => w.length > 1 && w !== '\u0627\u0644\u0634\u064A\u062E' && w !== '\u0634\u064A\u062E');
+if (!qws.length || !ws.length) return 2;
+if (startsWord(qws[0], ws[0])) return 0;
+return ws.some(w => startsWord(qws[0], w)) ? 1 : 2;
+}
+const SHORT_Q = 3, SHORT_MAX = 30; // بحث بحرفين تلاتة بيجيب كتير: بنعرض أول 30 مقطع عشان الموبايل ما يتقلش
 function lev(a, b){
 const m = a.length, n = b.length;
 if (!m) return n; if (!n) return m;
@@ -11802,7 +11813,7 @@ return prev[n];
 }
 function wordLevel(qw, hw){
 if (!qw || !hw) return 0;
-if (qw === hw) return 2;
+if (qw === hw || startsWord(qw, hw)) return 2;
 const L = Math.min(qw.length, hw.length);
 if (L >= 4 && (hw.indexOf(qw) >= 0 || qw.indexOf(hw) >= 0)) return 2;
 const d = lev(qw, hw);
@@ -11815,6 +11826,9 @@ return 0;
 function hayLevel(hay, qws){
 if (!qws.length) return 2;
 const hw = arWords(hay);
+/* «عبد الرحمن» و«عبدالرحمن» واحد */
+const jq = qws.join('');
+if (jq.length > 3 && (hw.some(w => qws.length > 1 && startsWord(jq, w)) || hw.some((w, i) => hw[i + 1] && w.length < jq.length && (w + hw[i + 1]).startsWith(jq)))) return 2;
 let total = 0;
 for (const qw of qws){
 let best = 0;
@@ -12147,9 +12161,10 @@ const chips = ['all','شيوخ','عادية'].map(f => '<button class="chip" dat
 const qws = arWords(q), term = normAr(q);
 let body = '', count = '';
 if (cur.view === 'reels'){
-const nm = a => (a.name + ' ' + a.handle + ' ' + (a.type || '') + ' ' + (a.kind || ''));
+const shortQ = term.length <= SHORT_Q;
+const nm = a => (a.name + ' ' + a.handle + (term && shortQ ? '' : ' ' + (a.type || '') + ' ' + (a.kind || '')));
 const reelHay = r => ((r.topic || '') + ' ' + r.handle + ' ' + accountName(r.handle));
-const bySort = (x, y) => fcount(y.followers) - fcount(x.followers);
+const bySort = (x, y) => (term ? nameRank(x.name, qws) - nameRank(y.name, qws) : 0) || fcount(y.followers) - fcount(x.followers);
 const items = D.accounts.filter(a => hayLevel(nm(a), qws) >= 2 && (filter === 'all' || a.kind === filter)).sort(bySort);
 if (!term){
 count = D.accounts.length + ' حساب · ' + D.reels.filter(hasAudio).length + ' ريلز · اضغط على الحساب تشوف ريلزه';
@@ -12157,8 +12172,9 @@ body = '<div class="grid">' + items.map(accountGridCard).join('') + '</div>';
 } else {
 const fol = {}; (D.accounts || []).forEach(x => { fol[x.handle] = fcount(x.followers); });
 const shown = new Set(items.map(a => a.handle));
-const rs = D.reels.filter(r => hasAudio(r) && (filter === 'all' || r.kind === filter) && !shown.has(r.handle) && hayLevel(reelHay(r), qws) >= 2).sort((x, y) => (fol[y.handle] || 0) - (fol[x.handle] || 0));
-count = items.length + ' حساب' + (rs.length ? ' · ' + rs.length + ' ريلز' : '');
+const rsAll = D.reels.filter(r => hasAudio(r) && (filter === 'all' || r.kind === filter) && (shown.has(r.handle) ? hayLevel(r.topic || '', qws) >= 2 : hayLevel(reelHay(r), qws) >= 2)).sort((x, y) => (nameRank(x.topic, qws) - nameRank(y.topic, qws)) || (fol[y.handle] || 0) - (fol[x.handle] || 0));
+const rs = shortQ ? rsAll.slice(0, SHORT_MAX) : rsAll;
+count = items.length + ' حساب' + (rs.length ? ' · ' + (rs.length < rsAll.length ? 'أول ' + rs.length + ' ريلز من ' + rsAll.length + '، اكتب حروف أكتر' : rs.length + ' ريلز') : '');
 body = (items.length ? '<div class="grid">' + items.map(accountGridCard).join('') + '</div>' : '') + (rs.length ? '<div class="count">ريلز عن «' + esc(q.trim()) + '»</div>' + rs.map(reelCard).join('') : '');
 if (!items.length && !rs.length) {
 const ni = D.accounts.filter(a => hayLevel(nm(a), qws) >= 1 && (filter === 'all' || a.kind === filter)).sort(bySort);
@@ -12169,7 +12185,7 @@ body = (ni.length || nr.length) ? '<div class="count">نتايج قريبة</div
 }
 } else {
 const topicH = new Set(term ? D.reels.filter(r => hasAudio(r) && hayLevel(String(r.topic || ''), qws) >= 2).map(r => r.handle) : []);
-const items = D.accounts.filter(a => (!term || topicH.has(a.handle) || hayLevel(a.name + ' ' + a.type + ' ' + a.handle, qws) >= 2) && (filter === 'all' || a.kind === filter)).sort((x, y) => fcount(y.followers) - fcount(x.followers));
+const items = D.accounts.filter(a => (!term || topicH.has(a.handle) || hayLevel(a.name + ' ' + a.type + ' ' + a.handle, qws) >= 2) && (filter === 'all' || a.kind === filter)).sort((x, y) => (term ? nameRank(x.name, qws) - nameRank(y.name, qws) : 0) || fcount(y.followers) - fcount(x.followers));
 count = items.length + ' حساب من ' + D.accounts.length;
 body = items.map(accountCard).join('') || '<p class="empty">مفيش نتايج.</p>';
 }
@@ -12191,10 +12207,12 @@ main.innerHTML = '<a class="back" href="#/reels">→ كل الحسابات</a>' 
 bindTrims();
 } else if (cur.view === 'quran'){
 const qt = normAr(q), qwq = arWords(q);
-const rds = (D.readers || []).slice().sort((x, y) => fcount(y.followers) - fcount(x.followers));
-const rdHay = r => (r.name + ' ' + r.handle + ' ' + (r.role || '') + ' ' + (r.type || ''));
+const qShort = qt.length <= SHORT_Q;
+const rds = (D.readers || []).slice().sort((x, y) => (qt ? nameRank(x.name, qwq) - nameRank(y.name, qwq) : 0) || fcount(y.followers) - fcount(x.followers));
+const rdHay = r => (r.name + ' ' + r.handle + (qt && qShort ? '' : ' ' + (r.role || '') + ' ' + (r.type || '')));
 const byName = rds.filter(r => hayLevel(rdHay(r), qwq) >= 2);
 const hits = []; if (qt) rds.forEach(r => (r.audios || []).forEach(a => { if (hayLevel(String(a.title || '') + ' ' + r.name + ' ' + r.handle, qwq) >= 2 && !byName.includes(r)) hits.push([a, r]); }));
+if (qt && qShort) hits.splice(SHORT_MAX);
 main.innerHTML = listShell(qt ? (byName.length + ' قارئ · ' + hits.length + ' ريلز') : (rds.length + ' قرّاء · كل قارئ صفحته وصوته'),
 (byName.length ? '<div class="grid">' + byName.map(readerCard).join('') + '</div>' : '') + hits.map(h => audioCard(h[0], h[1])).join('') + ((!byName.length && !hits.length) ? (() => { const nb = rds.filter(r => hayLevel(rdHay(r), qwq) >= 1); const hb = []; rds.forEach(r => (r.audios || []).forEach(a => { if (hayLevel(String(a.title || '') + ' ' + r.name + ' ' + r.handle, qwq) >= 1 && !nb.includes(r)) hb.push([a, r]); })); return (nb.length || hb.length) ? '<div class="count">نتايج قريبة</div>' + (nb.length ? '<div class="grid">' + nb.map(readerCard).join('') + '</div>' : '') + hb.map(h => audioCard(h[0], h[1])).join('') : '<p class="empty">مفيش نتايج.</p>'; })() : ''), {placeholder: 'دوّر باسم القارئ أو الموضوع'});
 const qi2 = document.getElementById('q');
@@ -12331,7 +12349,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=104').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=105').catch(function(){});});}</script>
 <script>
 /* التحديث: الشريط بيطلع بس لو فيه نسخة أحدث فعلًا من اللي شغالة.
    «حدّث دلوقتي» بيمسح كاش النسخة القديمة ويعمل reload مرة واحدة، وميرجعش تاني في نفس الجلسة. */
