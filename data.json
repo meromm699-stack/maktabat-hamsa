@@ -94,6 +94,22 @@
    "posts": 512
   },
   {
+   "handle": "fhdalbshara",
+   "name": "فهد البشارة",
+   "type": "صانع أمل وناشر: مقاطع إيمانية وقصص وخواطر (الكويت)",
+   "followers": "3.3M",
+   "followersCount": 3300000,
+   "section": "ديني",
+   "profileUrl": "https://www.instagram.com/fhdalbshara/",
+   "photo": "assets/img/fhdalbshara.jpg",
+   "lastChecked": "2026-12-25",
+   "stale": false,
+   "discovery": "ok",
+   "kind": "عادية",
+   "verified": true,
+   "posts": 2100
+  },
+  {
    "handle": "ibrahiiim.13",
    "name": "إبراهيم الحلقي",
    "type": "الشيخ الطفل: مواعظ وأدعية ومحادثات مع والده (درعا، سوريا)",
@@ -575,6 +591,22 @@
    "discovery": "ok",
    "kind": "عادية",
    "posts": 1146
+  },
+  {
+   "handle": "aalharami2",
+   "name": "د. عبدالرحمن الحرمي",
+   "type": "تربوي وإعلامي: محتوى ديني واستشارات تربوية وأسرية (قطر)",
+   "followers": "546K",
+   "followersCount": 546000,
+   "section": "ديني",
+   "profileUrl": "https://www.instagram.com/aalharami2/",
+   "photo": "assets/img/aalharami2.jpg",
+   "lastChecked": "2026-12-25",
+   "stale": false,
+   "discovery": "ok",
+   "kind": "شيوخ",
+   "verified": true,
+   "posts": 1113
   },
   {
    "handle": "zahra.layq",
@@ -1531,6 +1563,21 @@
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
+   "handle": "aalharami2",
+   "code": "DNBuEyrI2D0",
+   "url": "https://www.instagram.com/reel/DNBuEyrI2D0/",
+   "topic": "ليش تسكت!!!",
+   "views": 2500000,
+   "viewsLabel": "2.5M",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "takenAt": "2025-08-06",
+   "lastChecked": "2026-12-25",
+   "stale": false,
+   "file": "aalharami2-DNBuEyrI2D0.mp3",
+   "duration": 119
+  },
+  {
    "handle": "mojahed.obed",
    "code": "DgRyCu6ox0i",
    "url": "https://www.instagram.com/reel/DgRyCu6ox0i/",
@@ -1922,6 +1969,21 @@
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
+   "handle": "fhdalbshara",
+   "code": "DekO-d3uf4x",
+   "url": "https://www.instagram.com/reel/DekO-d3uf4x/",
+   "topic": "أعظم راحة 🤲🏻❤️",
+   "views": 898300,
+   "viewsLabel": "898K",
+   "section": "ديني",
+   "kind": "عادية",
+   "takenAt": "2026-10-16",
+   "lastChecked": "2026-12-25",
+   "stale": false,
+   "file": "fhdalbshara-DekO-d3uf4x.mp3",
+   "duration": 60
+  },
+  {
    "handle": "mostafa_albaik1",
    "code": "DOy2Q19iBUx",
    "url": "https://www.instagram.com/reel/DOy2Q19iBUx/",
@@ -2229,6 +2291,21 @@
    "stale": false
   },
   {
+   "handle": "fhdalbshara",
+   "code": "De7OO0QNLvT",
+   "url": "https://www.instagram.com/reel/De7OO0QNLvT/",
+   "topic": "لولا الله ! 🤲🏻❤️",
+   "views": 559400,
+   "viewsLabel": "559K",
+   "section": "ديني",
+   "kind": "عادية",
+   "takenAt": "2026-10-25",
+   "lastChecked": "2026-12-25",
+   "stale": false,
+   "file": "fhdalbshara-De7OO0QNLvT.mp3",
+   "duration": 86.7
+  },
+  {
    "handle": "zahra.layq",
    "code": "DgQSYuDDcuV",
    "url": "https://www.instagram.com/reel/DgQSYuDDcuV/",
@@ -2243,6 +2320,21 @@
    "duration": 136.8,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)",
    "takenAt": "2026-11-27"
+  },
+  {
+   "handle": "fhdalbshara",
+   "code": "DfISJMPugVk",
+   "url": "https://www.instagram.com/reel/DfISJMPugVk/",
+   "topic": "اللهم ارحم من اشتاقت لهم القلوب 🤲🏻💔",
+   "views": 539400,
+   "viewsLabel": "539K",
+   "section": "ديني",
+   "kind": "عادية",
+   "takenAt": "2026-10-30",
+   "lastChecked": "2026-12-25",
+   "stale": false,
+   "file": "fhdalbshara-DfISJMPugVk.mp3",
+   "duration": 40.6
   },
   {
    "handle": "omar_d9",
@@ -2654,6 +2746,36 @@
    "stale": false
   },
   {
+   "handle": "fhdalbshara",
+   "code": "DfDBuM0ueT-",
+   "url": "https://www.instagram.com/reel/DfDBuM0ueT-/",
+   "topic": "قولوا آميييين 🤲🏻❤️",
+   "views": 357000,
+   "viewsLabel": "357K",
+   "section": "ديني",
+   "kind": "عادية",
+   "takenAt": "2026-10-28",
+   "lastChecked": "2026-12-25",
+   "stale": false,
+   "file": "fhdalbshara-DfDBuM0ueT-.mp3",
+   "duration": 21
+  },
+  {
+   "handle": "fhdalbshara",
+   "code": "DgX_ZnmNVzM",
+   "url": "https://www.instagram.com/reel/DgX_ZnmNVzM/",
+   "topic": "الله رفيق لمن لا رفيق له 🤲🏻❤️",
+   "views": 355100,
+   "viewsLabel": "355K",
+   "section": "ديني",
+   "kind": "عادية",
+   "takenAt": "2026-11-30",
+   "lastChecked": "2026-12-25",
+   "stale": false,
+   "file": "fhdalbshara-DgX_ZnmNVzM.mp3",
+   "duration": 70.9
+  },
+  {
    "code": "DeuO0lsi9pz",
    "views": 352845,
    "viewsLabel": "352K",
@@ -2667,6 +2789,21 @@
    "kind": "عادية",
    "lastChecked": "2026-12-25",
    "stale": false
+  },
+  {
+   "handle": "aalharami2",
+   "code": "DgNpQAGI6w9",
+   "url": "https://www.instagram.com/reel/DgNpQAGI6w9/",
+   "topic": "رجال الفجر… الموعد مع صلاة الفجر",
+   "views": 349800,
+   "viewsLabel": "349K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "takenAt": "2026-11-26",
+   "lastChecked": "2026-12-25",
+   "stale": false,
+   "file": "aalharami2-DgNpQAGI6w9.mp3",
+   "duration": 98.1
   },
   {
    "handle": "mohammedfadaaq",
@@ -2697,6 +2834,21 @@
    "audioError": "مفيش رابط فيديو في صفحة الريل",
    "audioNote": "الصوت مش متاح للتنزيل من إنستجرام — بيتشغّل من الريل نفسه",
    "audioTried": "2026-12-19"
+  },
+  {
+   "handle": "fhdalbshara",
+   "code": "DfCJ3ZmN-yt",
+   "url": "https://www.instagram.com/reel/DfCJ3ZmN-yt/",
+   "topic": "الله يلهمك تدعوه لأنه سيستجيب ❤️🤲🏻",
+   "views": 338400,
+   "viewsLabel": "338K",
+   "section": "ديني",
+   "kind": "عادية",
+   "takenAt": "2026-10-28",
+   "lastChecked": "2026-12-25",
+   "stale": false,
+   "file": "fhdalbshara-DfCJ3ZmN-yt.mp3",
+   "duration": 131.8
   },
   {
    "handle": "tahernasrofficial",
@@ -2907,6 +3059,21 @@
    "lastChecked": "2026-12-25",
    "stale": false,
    "takenAt": "2026-12-01"
+  },
+  {
+   "handle": "fhdalbshara",
+   "code": "Dgf4mTHu2FV",
+   "url": "https://www.instagram.com/reel/Dgf4mTHu2FV/",
+   "topic": "صل على النبي أرجوك 🤲🏻❤️",
+   "views": 290000,
+   "viewsLabel": "290K",
+   "section": "ديني",
+   "kind": "عادية",
+   "takenAt": "2026-12-03",
+   "lastChecked": "2026-12-25",
+   "stale": false,
+   "file": "fhdalbshara-Dgf4mTHu2FV.mp3",
+   "duration": 66.2
   },
   {
    "handle": "omarabdelkafy",
@@ -5091,6 +5258,21 @@
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
   },
   {
+   "handle": "aalharami2",
+   "code": "Dg2rymBBj3I",
+   "url": "https://www.instagram.com/reel/Dg2rymBBj3I/",
+   "topic": "كيف تحقق التوبة النصوح وتتخلص من تكرار الذنوب؟",
+   "views": 56700,
+   "viewsLabel": "56K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "takenAt": "2026-12-12",
+   "lastChecked": "2026-12-25",
+   "stale": false,
+   "file": "aalharami2-Dg2rymBBj3I.mp3",
+   "duration": 134.5
+  },
+  {
    "handle": "alghusun.188",
    "code": "Df-PHgBNR5o",
    "url": "https://www.instagram.com/reel/Df-PHgBNR5o/",
@@ -5270,6 +5452,21 @@
    "duration": 13.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)",
    "takenAt": "2026-12-03"
+  },
+  {
+   "handle": "aalharami2",
+   "code": "DhLSGlSzzYw",
+   "url": "https://www.instagram.com/reel/DhLSGlSzzYw/",
+   "topic": "شروط التوبة الخمسة.. كيف تتوب إلى الله توبة نصوحًا؟",
+   "views": 53900,
+   "viewsLabel": "53K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "takenAt": "2026-12-20",
+   "lastChecked": "2026-12-25",
+   "stale": false,
+   "file": "aalharami2-DhLSGlSzzYw.mp3",
+   "duration": 147.9
   },
   {
    "handle": "asmae.elfarissi",
@@ -5908,6 +6105,21 @@
    "stale": false
   },
   {
+   "handle": "aalharami2",
+   "code": "Dg71Vi4pc9q",
+   "url": "https://www.instagram.com/reel/Dg71Vi4pc9q/",
+   "topic": "كيف حُفظت أحاديث النبي ﷺ عبر القرون؟",
+   "views": 35900,
+   "viewsLabel": "35K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "takenAt": "2026-12-14",
+   "lastChecked": "2026-12-25",
+   "stale": false,
+   "file": "aalharami2-Dg71Vi4pc9q.mp3",
+   "duration": 136.3
+  },
+  {
    "handle": "ybh.100",
    "code": "DgPoUkPRKnm",
    "url": "https://www.instagram.com/reel/DgPoUkPRKnm/",
@@ -5952,6 +6164,21 @@
    "file": "albesatahmadi-DgaJCkxIg9z.mp3",
    "duration": 88.2,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "aalharami2",
+   "code": "DgxiNjIoltD",
+   "url": "https://www.instagram.com/reel/DgxiNjIoltD/",
+   "topic": "دار السلام.. الدنيا ليست دار البقاء",
+   "views": 33700,
+   "viewsLabel": "33K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "takenAt": "2026-12-10",
+   "lastChecked": "2026-12-25",
+   "stale": false,
+   "file": "aalharami2-DgxiNjIoltD.mp3",
+   "duration": 46
   },
   {
    "handle": "mmohamedofficial",
@@ -6122,6 +6349,21 @@
    "file": "ojalomar-DgmztlZMOF7.mp3",
    "duration": 27.6,
    "audioSource": "صوت مستخرج من الريل نفسه (mp4 → mp3 مونو 64k)"
+  },
+  {
+   "handle": "aalharami2",
+   "code": "DgurQSYBJkC",
+   "url": "https://www.instagram.com/reel/DgurQSYBJkC/",
+   "topic": "المساحة الصامتة بين الزوجين",
+   "views": 31700,
+   "viewsLabel": "31K",
+   "section": "ديني",
+   "kind": "شيوخ",
+   "takenAt": "2026-12-09",
+   "lastChecked": "2026-12-25",
+   "stale": false,
+   "file": "aalharami2-DgurQSYBJkC.mp3",
+   "duration": 30
   },
   {
    "handle": "zahra.layq",
