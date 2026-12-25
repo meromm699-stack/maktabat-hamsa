@@ -1,4 +1,4 @@
-const VER='102';
+const VER='103';
 const CACHE='quran-v'+VER;
 const MEDIA='quran-media-v1';
 const IMG='quran-img-v'+VER;
