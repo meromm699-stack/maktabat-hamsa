@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="107">
+<meta name="app-version" content="108">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12829,10 +12829,11 @@ Array.prototype.forEach.call(ct.querySelectorAll('.g button'), bt => bt.addEvent
 if (cAll) cAll.addEventListener('click', () => { if (!dur) return; s.value = 0; e.value = dur; cSave(); });
 const cTick = () => { if (!cpl || au.paused || !stopAt || !dur) { if (cpl) cpl.style.display = 'none'; return; } cpl.style.display = 'block'; cpl.style.left = Math.min(100, 100 * au.currentTime / dur) + '%'; requestAnimationFrame(cTick); };
 au.addEventListener('play', () => requestAnimationFrame(cTick));
-const wantWave = () => { if (card._waveAsked) return; card._waveAsked = true; if (card.dataset.file) loadWave('assets/audio/' + card.dataset.file); };
-if ('IntersectionObserver' in window){ const io = new IntersectionObserver(ents => { if (ents.some(x => x.isIntersecting)){ io.disconnect(); wantWave(); } }, {rootMargin:'200px'}); io.observe(ct); }
-else wantWave();
-if (pickIn) pickIn.addEventListener('change', () => { if (card._local){ card._waveAsked = true; loadWave(card._local); } });
+/* شكل الصوت بيتحمّل بس لما تلمس أداة القص، مش لوحده، عشان التشغيل ما يتقلش */
+const wantWave = () => { if (card._waveAsked) return; const u = card._local || (card.dataset.file ? 'assets/audio/' + card.dataset.file : ''); if (!u) return; card._waveAsked = true; loadWave(u); };
+ct.addEventListener('pointerdown', wantWave);
+ct.addEventListener('focusin', wantWave);
+if (pickIn) pickIn.addEventListener('change', () => { card._waveAsked = false; wP = []; drawCut(); });
 }
 au.addEventListener('pause', () => { if (!stopAt) resetPlayBtn(); });
 const srcOf = () => card._local || ('assets/audio/' + card.dataset.file);
@@ -13127,7 +13128,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=107').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=108').catch(function(){});});}</script>
 <script>
 /* التحديث: الشريط بيطلع بس لو فيه نسخة أحدث فعلًا من اللي شغالة.
    «حدّث دلوقتي» بيمسح كاش النسخة القديمة ويعمل reload مرة واحدة، وميرجعش تاني في نفس الجلسة. */
