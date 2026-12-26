@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="106">
+<meta name="app-version" content="107">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12604,10 +12604,13 @@ return '<div class="audio-card' + (a.file ? '' : ' nofile') + (a.pick && a.file 
 : '<div class="d">المدة: ' + dur(a.duration) + ' · المصدر: ريلز @' + bdi(r.handle) + ' · المشاهدات: ' + esc(vl(a)) + ' · <a class="lnk" href="' + esc(a.sourceUrl) + '" target="_blank" rel="noopener">الريلز الأصلي</a></div>') +
 (a.file ? '<audio controls preload="metadata" src="assets/audio/' + esc(a.file) + '"></audio>' : '<audio controls preload="metadata"></audio><div class="pick"><div class="hint">الصوت ده مش متاح جوه التطبيق. نزّله من إنستجرام بالتطبيق اللي بتستخدمه، واختاره من هنا، وبعدين اقصّه ونزّله زي باقي المقاطع.</div><label class="pri pickbtn">📂 اختار الملف من موبايلك<input class="pickfile" type="file" accept="audio/*,video/*" hidden></label>' + (arch ? '' : '<button type="button" class="playhere" data-u="' + esc(a.sourceUrl) + '" style="margin-inline-start:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّله هنا</button><div class="emb"></div>') + '</div>') +
 '<div class="trim">' +
-'<div class="hint">قص المقطع: اكتب الوقت أو حرّك الشريط، اسمع الأول، وبعدين نزّل.</div>' +
-'<div class="row"><span>من</span><input class="s" type="range" min="0" max="1" step="0.1" value="0"><input class="sv tval" type="text" inputmode="decimal" autocomplete="off" value="0:00" aria-label="بداية المقطع"></div>' +
-'<div class="row"><span>إلى</span><input class="e" type="range" min="0" max="1" step="0.1" value="1"><input class="ev tval" type="text" inputmode="decimal" autocomplete="off" value="0:00" aria-label="نهاية المقطع"></div>' +
-'<div class="btns playsel"><button class="pri play" type="button">▶ اسمع اللي اخترته</button></div>' +
+'<div class="ctool"><b>✂️ قص المقطع</b><p class="h">اسحب الطرفين. الجزء الغامق بس هو اللي هيطلع.</p>' +
+'<div class="w"><canvas width="680" height="152"></canvas><i class="pl"></i><span class="k ka" role="slider" tabindex="0" aria-label="بداية القص"></span><span class="k kb" role="slider" tabindex="0" aria-label="نهاية القص"></span></div>' +
+'<div class="g"><div><small>البداية</small><span><button type="button" data-e="a" data-s="-0.5" aria-label="البداية أبدر">−</button><b class="ba">٠:٠٠</b><button type="button" data-e="a" data-s="0.5" aria-label="البداية أبعد">+</button></span></div><div><small>النهاية</small><span><button type="button" data-e="b" data-s="-0.5" aria-label="النهاية أبدر">−</button><b class="bb">٠:٠٠</b><button type="button" data-e="b" data-s="0.5" aria-label="النهاية أبعد">+</button></span></div></div>' +
+'<p class="r" role="status"></p>' +
+'<div class="c"><button type="button" class="play">▶ اسمعه</button><button type="button" class="all" hidden>رجّعه كامل</button></div>' +
+'<input class="s" type="hidden" value="0"><input class="e" type="hidden" value="1">' +
+'</div>' +
 '<div class="dlsec">' +
 (a.pick && a.file ? '<button class="dlpick" type="button">✅ اختار الريل</button>' : '') +
 '<div class="cutline">—</div>' +
@@ -12732,6 +12735,40 @@ const s = card.querySelector('input.s'), e = card.querySelector('input.e');
 const sv = card.querySelector('.sv'), ev = card.querySelector('.ev'), sum = card.querySelector('.tsum'), cutline = card.querySelector('.cutline');
 const msg = card.querySelector('.msg');
 let dur = 0, stopAt = 0;
+/* أداة القص زي الاستديو: شكل الصوت بطرفين بيتسحبوا */
+const ct = card.querySelector('.ctool');
+const cv = ct && ct.querySelector('canvas'), cw = ct && ct.querySelector('.w'), cka = ct && ct.querySelector('.ka'), ckb = ct && ct.querySelector('.kb'), cpl = ct && ct.querySelector('.pl'), cr = ct && ct.querySelector('.r'), cAll = ct && ct.querySelector('.all'), cba = ct && ct.querySelector('.ba'), cbb = ct && ct.querySelector('.bb');
+let wP = [], wJob = 0;
+const cAR = x => String(x).replace(/[0-9]/g, n => '٠١٢٣٤٥٦٧٨٩'[+n]);
+const cMM = x => { x = Math.round(x * 10) / 10; const m = Math.floor(x / 60); let sx = x - m * 60; const f = Math.round((sx % 1) * 10); sx = Math.floor(sx); return cAR(m + ':' + (sx < 10 ? '0' : '') + sx + (f ? '٫' + f : '')); };
+const cSecs = x => { x = Math.round(x); return cAR(x) + (x >= 3 && x <= 10 ? ' ثواني' : ' ثانية'); };
+const cFull = () => dur > 0 && +s.value < 0.05 && +e.value > dur - 0.05;
+function drawCut(){
+if (!ct || !cv || !dur) return;
+const a = +s.value, b = +e.value, x = cv.getContext('2d'), n = wP.length || 85, W = cv.width, H = cv.height;
+x.clearRect(0, 0, W, H);
+for (let i = 0; i < n; i++){ const t = (i + 0.5) / n * dur, on = t >= a && t <= b, h = Math.max(6, (wP.length ? wP[i] : 0.35) * (H - 24)); x.fillStyle = on ? '#0F3D3E' : '#D9C9AC'; x.fillRect(i * W / n + 1.5, (H - h) / 2, W / n - 3, h); }
+cka.style.left = (100 * a / dur) + '%'; ckb.style.left = (100 * b / dur) + '%';
+cw.style.setProperty('--a', (100 * a / dur) + '%'); cw.style.setProperty('--b', (100 - 100 * b / dur) + '%');
+[[cka, a], [ckb, b]].forEach(q => { q[0].setAttribute('aria-valuemin', '0'); q[0].setAttribute('aria-valuemax', dur.toFixed(1)); q[0].setAttribute('aria-valuenow', q[1].toFixed(1)); q[0].setAttribute('aria-valuetext', cMM(q[1])); });
+if (cba) cba.textContent = cMM(a); if (cbb) cbb.textContent = cMM(b);
+const full = cFull();
+if (cr) cr.textContent = full ? ('المقطع كامل: ' + cSecs(dur)) : ('هيطلع ' + cSecs(b - a) + ' من ' + cSecs(dur));
+if (cAll) cAll.hidden = full;
+const pb = card.querySelector('.ctool .play'); if (pb && !stopAt) pb.textContent = full ? '▶ اسمعه' : '▶ اسمع القص';
+}
+async function loadWave(url){
+const me = ++wJob; wP = []; drawCut();
+try {
+const r = await fetch(url, {cache:'force-cache'}); if (!r.ok) return;
+const O = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+const ab = await new O(1, 1, 16000).decodeAudioData(await r.arrayBuffer());
+const c = ab.getChannelData(0), n = 85, z = Math.max(1, Math.floor(c.length / n)), v = [];
+for (let i = 0; i < n; i++){ let m = 0, k = 0; for (let j = i * z; j < (i + 1) * z && j < c.length; j += 5){ m += c[j] * c[j]; k++; } v.push(Math.sqrt(m / Math.max(1, k))); }
+const mx = Math.max.apply(null, v) || 1;
+if (me === wJob){ wP = v.map(q => Math.pow(q / mx, 0.7)); drawCut(); }
+} catch (err) {}
+}
 const fmtT = t => { const n = Math.max(0, Math.round(Number(t) || 0)); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); };
 const parseT = raw => {
 const t = String(raw == null ? '' : raw).trim().replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
@@ -12746,6 +12783,7 @@ let a = +s.value, b = +e.value;
 if (b <= a + 0.3) { b = Math.min(dur, a + 0.3); e.value = b; }
 if (sv && document.activeElement !== sv) sv.value = fmtT(a);
 if (ev && document.activeElement !== ev) ev.value = fmtT(b);
+drawCut();
 if (cutline) { const cs = Math.round(a), ce = Math.round(b); const say = (v, isEnd) => { const m = Math.floor(v/60), s2 = v % 60; if (v < 60) return (isEnd ? 'للتانية ' : 'من التانية ') + v; return (isEnd ? 'للدقيقة ' : 'من الدقيقة ') + m + (s2 ? ' والتانية ' + s2 : ''); }; cutline.textContent = say(cs, false) + ' ' + say(ce, true) + ' · طوله ' + (ce - cs) + ' ثانية'; }
 };
 const applyTyped = (inp, rng) => () => {
@@ -12763,7 +12801,7 @@ const setDur = () => { if (!(au.duration > 0)) return; dur = au.duration; s.max 
 au.addEventListener('loadedmetadata', setDur);
 if (au.readyState >= 1) setDur();
 const playBtn = card.querySelector('.play');
-const resetPlayBtn = () => { if (playBtn) playBtn.textContent = '▶ اسمع اللي اخترته'; };
+const resetPlayBtn = () => { if (playBtn) playBtn.textContent = cFull() ? '▶ اسمعه' : '▶ اسمع القص'; if (cpl) cpl.style.display = 'none'; };
 const stopSel = () => { stopAt = 0; try { au.pause(); } catch (e0) {} resetPlayBtn(); };
 if (playBtn) playBtn.addEventListener('click', async () => {
 if (!dur) { msg.className = 'msg'; msg.textContent = 'استنى الصوت يحمّل الأول'; return; }
@@ -12778,6 +12816,24 @@ msg.className = 'msg'; msg.textContent = 'بشغّل من ' + fmtT(a) + ' لـ '
 } catch (err) { stopAt = 0; resetPlayBtn(); msg.className = 'msg'; msg.textContent = 'المتصفح منع التشغيل، دوس تاني'; }
 });
 au.addEventListener('timeupdate', () => { if (stopAt && au.currentTime >= stopAt - 0.05) { stopSel(); msg.className = 'msg'; msg.textContent = 'خلص المقطع'; } });
+if (ct){
+const cMv = (which, v) => { const M = Math.min(1, dur); let a = +s.value, b = +e.value; if (which === 'a') a = Math.max(0, Math.min(v, b - M)); else b = Math.min(dur, Math.max(v, a + M)); s.value = Math.round(a * 100) / 100; e.value = Math.round(b * 100) / 100; };
+const cSave = () => { if (stopAt) stopSel(); refresh(); };
+[[cka, 'a'], [ckb, 'b']].forEach(q => { const el = q[0], which = q[1]; let on = false;
+el.addEventListener('pointerdown', ev0 => { if (!dur) return; on = true; try { el.setPointerCapture(ev0.pointerId); } catch (x0) {} el.classList.add('on'); ev0.preventDefault(); });
+el.addEventListener('pointermove', ev0 => { if (!on) return; const c = cw.getBoundingClientRect(); cMv(which, (ev0.clientX - c.left) / c.width * dur); drawCut(); });
+['pointerup', 'pointercancel'].forEach(z => el.addEventListener(z, () => { if (!on) return; on = false; el.classList.remove('on'); cSave(); }));
+el.addEventListener('keydown', ev0 => { const st = ev0.key === 'ArrowRight' || ev0.key === 'ArrowUp' ? 0.5 : ev0.key === 'ArrowLeft' || ev0.key === 'ArrowDown' ? -0.5 : 0; if (!st || !dur) return; ev0.preventDefault(); cMv(which, (which === 'a' ? +s.value : +e.value) + st); cSave(); });
+});
+Array.prototype.forEach.call(ct.querySelectorAll('.g button'), bt => bt.addEventListener('click', () => { if (!dur) return; const which = bt.getAttribute('data-e'); cMv(which, (which === 'a' ? +s.value : +e.value) + (+bt.getAttribute('data-s'))); cSave(); }));
+if (cAll) cAll.addEventListener('click', () => { if (!dur) return; s.value = 0; e.value = dur; cSave(); });
+const cTick = () => { if (!cpl || au.paused || !stopAt || !dur) { if (cpl) cpl.style.display = 'none'; return; } cpl.style.display = 'block'; cpl.style.left = Math.min(100, 100 * au.currentTime / dur) + '%'; requestAnimationFrame(cTick); };
+au.addEventListener('play', () => requestAnimationFrame(cTick));
+const wantWave = () => { if (card._waveAsked) return; card._waveAsked = true; if (card.dataset.file) loadWave('assets/audio/' + card.dataset.file); };
+if ('IntersectionObserver' in window){ const io = new IntersectionObserver(ents => { if (ents.some(x => x.isIntersecting)){ io.disconnect(); wantWave(); } }, {rootMargin:'200px'}); io.observe(ct); }
+else wantWave();
+if (pickIn) pickIn.addEventListener('change', () => { if (card._local){ card._waveAsked = true; loadWave(card._local); } });
+}
 au.addEventListener('pause', () => { if (!stopAt) resetPlayBtn(); });
 const srcOf = () => card._local || ('assets/audio/' + card.dataset.file);
 let dlType = 'mp3';
@@ -13071,7 +13127,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=106').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=107').catch(function(){});});}</script>
 <script>
 /* التحديث: الشريط بيطلع بس لو فيه نسخة أحدث فعلًا من اللي شغالة.
    «حدّث دلوقتي» بيمسح كاش النسخة القديمة ويعمل reload مرة واحدة، وميرجعش تاني في نفس الجلسة. */
@@ -13172,6 +13228,28 @@ if(!ok){e.preventDefault();window.open(a.getAttribute('href'),'_blank','noopener
 .reeldl:active{transform:scale(.98)}
 .reeldl-off{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:700}</style>
 <!-- /addons -->
+<style>.ctool b{display:block;font-size:15px;color:var(--ink);margin:0 2px 2px}
+.ctool .h{margin:0;font-size:13px;line-height:1.7;color:var(--muted)}
+.ctool .w{position:relative;direction:ltr;margin:12px 14px 10px;height:76px;touch-action:pan-y}
+.ctool canvas{display:block;width:100%;height:76px;background:#F1EBDD;border-radius:10px}
+.ctool .w::after{content:"";position:absolute;top:0;bottom:0;left:var(--a,0%);right:var(--b,0%);border:3px solid var(--ink);border-radius:10px;pointer-events:none}
+.ctool .k{position:absolute;top:-6px;width:48px;height:88px;margin-left:-24px;touch-action:none;cursor:ew-resize;z-index:2}
+.ctool .k::after{content:"";position:absolute;left:13px;top:6px;width:22px;height:76px;border-radius:9px;background:var(--ink);background-image:linear-gradient(#FFFDF8,#FFFDF8),linear-gradient(#FFFDF8,#FFFDF8);background-size:2px 24px,2px 24px;background-position:8px 50%,12px 50%;background-repeat:no-repeat}
+.ctool .k.on::after,.ctool .k:focus-visible::after{background-color:var(--gold)}
+.ctool .k:focus{outline:none}
+.ctool .pl{display:none;position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#D9822B;pointer-events:none}
+.ctool .g{direction:ltr;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ctool .g>div{direction:rtl;text-align:center}
+.ctool .g small{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.ctool .g span{direction:ltr;display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.ctool .g span b{display:inline;margin:0;font-size:15px;color:var(--ink)}
+.ctool .g button{font:inherit;font-size:22px;font-weight:700;line-height:1;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;padding:0;border-radius:14px}
+.ctool .r{text-align:center;font-size:14.5px;font-weight:700;color:var(--ink);margin:10px 0}
+.ctool .c{display:flex;gap:8px}
+.ctool .c button{flex:1;font:inherit;font-size:14px;font-weight:700;min-height:46px;border:0;border-radius:14px;background:var(--ink);color:#FBF7EF;cursor:pointer}
+.ctool .c .all{background:#EFE7D6;color:var(--ink)}
+.ctool .c .all[hidden]{display:none}
+</style>
 <style>.dlpick{display:none}
 body.studio .haspick .dlpick{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:12px 10px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;margin:0 0 8px;background:var(--gold);color:var(--ink);border:0}
 </style>
