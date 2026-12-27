@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="108">
+<meta name="app-version" content="109">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12719,7 +12719,11 @@ return m + 'm' + String(s).padStart(2, '0') + 's';
 }
 function dlName(r){ const h = String((r && r.handle) || '').replace(/^@+/, '').replace(/[\\/:*?"<>|#\s]+/g, ''); const c = String((r && r.code) || '').replace(/[^A-Za-z0-9_-]+/g, '') || String((r && r.file) || '').replace(/\.mp3$/i, ''); return (h || 'reel') + '-' + (c || 'reel') + '.mp3'; }
 function cleanName(s){ return String(s||'صوت').replace(/^@+/,'').replace(/[\\/:*?"<>|#]+/g,' ').replace(/\s+/g,' ').trim(); }
+/* رسم القص للمقطع الظاهر قدامك بس، وبيتفضّى لما يبعد، عشان البحث ما يتقلش */
+let cutIO = null;
 function bindTrims(){
+if (cutIO) cutIO.disconnect();
+cutIO = window.IntersectionObserver ? new IntersectionObserver(es => es.forEach(x => { if (x.target._cutShow) x.target._cutShow(x.isIntersecting); }), {rootMargin:'300px 0px'}) : null;
 document.querySelectorAll('.audio-card').forEach(card => {
 const au = card.querySelector('audio');
 const pickIn = card.querySelector('.pickfile');
@@ -12738,16 +12742,17 @@ let dur = 0, stopAt = 0;
 /* أداة القص زي الاستديو: شكل الصوت بطرفين بيتسحبوا */
 const ct = card.querySelector('.ctool');
 const cv = ct && ct.querySelector('canvas'), cw = ct && ct.querySelector('.w'), cka = ct && ct.querySelector('.ka'), ckb = ct && ct.querySelector('.kb'), cpl = ct && ct.querySelector('.pl'), cr = ct && ct.querySelector('.r'), cAll = ct && ct.querySelector('.all'), cba = ct && ct.querySelector('.ba'), cbb = ct && ct.querySelector('.bb');
-let wP = [], wJob = 0;
+let wP = [], wJob = 0, cShown = !cutIO;
+if (ct && cutIO){ ct._cutShow = on => { cShown = on; if (on) drawCut(); else if (cv.width === 680){ cv.width = 1; cv.height = 1; } }; cutIO.observe(ct); }
 const cAR = x => String(x).replace(/[0-9]/g, n => '٠١٢٣٤٥٦٧٨٩'[+n]);
 const cMM = x => { x = Math.round(x * 10) / 10; const m = Math.floor(x / 60); let sx = x - m * 60; const f = Math.round((sx % 1) * 10); sx = Math.floor(sx); return cAR(m + ':' + (sx < 10 ? '0' : '') + sx + (f ? '٫' + f : '')); };
 const cSecs = x => { x = Math.round(x); return cAR(x) + (x >= 3 && x <= 10 ? ' ثواني' : ' ثانية'); };
 const cFull = () => dur > 0 && +s.value < 0.05 && +e.value > dur - 0.05;
 function drawCut(){
 if (!ct || !cv || !dur) return;
-const a = +s.value, b = +e.value, x = cv.getContext('2d'), n = wP.length || 85, W = cv.width, H = cv.height;
-x.clearRect(0, 0, W, H);
-for (let i = 0; i < n; i++){ const t = (i + 0.5) / n * dur, on = t >= a && t <= b, h = Math.max(6, (wP.length ? wP[i] : 0.35) * (H - 24)); x.fillStyle = on ? '#0F3D3E' : '#D9C9AC'; x.fillRect(i * W / n + 1.5, (H - h) / 2, W / n - 3, h); }
+const a = +s.value, b = +e.value, n = wP.length || 85, W = 680, H = 152;
+if (cShown){ if (cv.width !== W){ cv.width = W; cv.height = H; } const x = cv.getContext('2d'); x.clearRect(0, 0, W, H);
+for (let i = 0; i < n; i++){ const t = (i + 0.5) / n * dur, on = t >= a && t <= b, h = Math.max(6, (wP.length ? wP[i] : 0.35) * (H - 24)); x.fillStyle = on ? '#0F3D3E' : '#D9C9AC'; x.fillRect(i * W / n + 1.5, (H - h) / 2, W / n - 3, h); } }
 cka.style.left = (100 * a / dur) + '%'; ckb.style.left = (100 * b / dur) + '%';
 cw.style.setProperty('--a', (100 * a / dur) + '%'); cw.style.setProperty('--b', (100 - 100 * b / dur) + '%');
 [[cka, a], [ckb, b]].forEach(q => { q[0].setAttribute('aria-valuemin', '0'); q[0].setAttribute('aria-valuemax', dur.toFixed(1)); q[0].setAttribute('aria-valuenow', q[1].toFixed(1)); q[0].setAttribute('aria-valuetext', cMM(q[1])); });
@@ -13128,15 +13133,16 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=108').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=109').catch(function(){});});}</script>
 <script>
 /* التحديث: الشريط بيطلع بس لو فيه نسخة أحدث فعلًا من اللي شغالة.
    «حدّث دلوقتي» بيمسح كاش النسخة القديمة ويعمل reload مرة واحدة، وميرجعش تاني في نفس الجلسة. */
 (function(){
   var reloading=false;
   function cur(){var m=document.querySelector('meta[name="app-version"]');return parseInt((m&&m.content)||'0',10)||0;}
-  function skipped(v){try{return sessionStorage.getItem('mz-upd-skip')===String(v)}catch(e){return false}}
-  function markSkip(v){try{sessionStorage.setItem('mz-upd-skip',String(v))}catch(e){}}
+  /* التخطّي ٥ دقايق بس، مش طول ما التطبيق مفتوح، عشان الأيقونة ما تفضلش على القديم */
+  function skipped(v){try{var q=(sessionStorage.getItem('mz-upd-skip')||'').split('|');return q[0]===String(v)&&Date.now()-(+q[1]||0)<3e5}catch(e){return false}}
+  function markSkip(v){try{sessionStorage.setItem('mz-upd-skip',v+'|'+Date.now())}catch(e){}}
   function playing(){var p=false;document.querySelectorAll('audio').forEach(function(a){if(!a.paused)p=true});return p;}
   function typing(){var a=document.activeElement;return a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT');}
   function clearAppCaches(){
@@ -13170,18 +13176,22 @@ window.addEventListener('appinstalled',hide);
     x.onclick=function(){markSkip(v);t.style.display='none'};t.appendChild(x);
     document.body.appendChild(t);
   }
+  /* لسه فاتح التطبيق أو راجع له: يتحدّث على طول من غير انتظار. لو بيسمع أو بيكتب نستنى. ولو النت ما ردّش نحاول تاني */
+  var fresh=Date.now(),miss=0,mt=0;
+  function woke(){fresh=Date.now();miss=0;check();}
   function check(){
-    var c=cur(); if(!c) return;
+    var c=cur(); if(!c||reloading) return;
     fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
-      var v=parseInt(d&&d.v,10);
+      miss=0;var v=parseInt(d&&d.v,10);
       if(!v||v<=c||skipped(v)) return;
       showToast(v);
       if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(reg){if(reg)reg.update().catch(function(){})}).catch(function(){});}
-      setTimeout(function(){ if(!reloading&&!skipped(v)&&!typing()&&!playing()) doUpdate(v); },12000);
-    }).catch(function(){});
+      setTimeout(function(){ if(!reloading&&!skipped(v)&&!typing()&&!playing()) doUpdate(v); },Date.now()-fresh<8000?600:12000);
+    }).catch(function(){ if(miss<4){miss++;clearTimeout(mt);mt=setTimeout(function(){fresh=Date.now();check()},miss*4000);} });
   }
   check();
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)check();});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)woke();});
+  window.addEventListener('online',woke);window.addEventListener('pageshow',function(e){if(e.persisted)woke();});
   setInterval(check,60*1000);
 })();
 </script>
@@ -13195,11 +13205,26 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 if(h.firstChild){h.innerHTML='';b.textContent='▶ شغّله هنا';return}
 var u=mzEmbed(b.dataset.u);if(!u){window.open(b.dataset.u,'_blank','noopener');return}
 h.innerHTML='<iframe src="'+u+'" loading="lazy" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="width:100%;max-width:400px;height:560px;border:0;border-radius:14px;margin-top:10px;background:#fff"></iframe>';b.textContent='✕ اقفلي';});
-/* لو ملف الصوت مش موجود: نخفي أدوات القص، ونسيب «الريل الأصلي» و«شغّله هنا» */
-document.addEventListener('error',function(e){var a=e.target;if(!a||a.tagName!=='AUDIO')return;var c=a.closest('.audio-card');if(!c||c.dataset.noaudio)return;c.dataset.noaudio='1';
+/* الصوت اتعطل: يحاول تاني لوحده، ولو لسه يظهر زرار «جرّب تاني» والصوت والقص يفضلوا مكانهم. بنشيلهم بس لو السيرفر نفسه قال إن الملف مش موجود (404) */
+function auGone(c,a){if(c.dataset.noaudio)return;c.dataset.noaudio='1';auNote(c,false);
 var t=c.querySelector('.trim');if(t)t.style.display='none';a.style.display='none';
 var l=c.querySelector('a[href*="instagram.com/"]');var w=document.createElement('div');w.style.marginTop='8px';
-w.innerHTML='<div class="d">الصوت بيتشغّل من الريلز نفسه على إنستجرام.</div>'+(l?'<button type="button" class="playhere" data-u="'+l.href+'" style="margin-top:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّله هنا</button><div class="emb"></div>':'');c.appendChild(w);},true);
+w.innerHTML='<div class="d">الصوت بيتشغّل من الريلز نفسه على إنستجرام.</div>'+(l?'<button type="button" class="playhere" data-u="'+l.href+'" style="margin-top:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">▶ شغّله هنا</button><div class="emb"></div>':'');c.appendChild(w);}
+function auNote(c,on){var n=c.querySelector('.aufail');if(!on){if(n)n.remove();return}if(n){n.querySelector('button').disabled=false;return}
+n=document.createElement('div');n.className='aufail';n.setAttribute('role','status');n.innerHTML='<span>الصوت ما حمّلش، غالبًا النت ضعيف.</span><button type="button">🔄 جرّب تاني</button>';
+var a=c.querySelector('audio');a.parentNode.insertBefore(n,a.nextSibling);n.querySelector('button').addEventListener('click',function(){this.disabled=true;c._auTry=2;auRetry(c)});}
+function auRetry(c){var a=c.querySelector('audio'),f=c.dataset.file;if(!a||!f||c._local||!c.isConnected)return;
+if(!c._auKeep){var s=c.querySelector('input.s'),e=c.querySelector('input.e');if(s&&e&&+e.max>1)c._auKeep=[s.value,e.value,a.currentTime]}
+a.src='assets/audio/'+encodeURIComponent(f)+'?r='+Date.now();a.load();}
+document.addEventListener('error',function(e){var a=e.target;if(!a||a.tagName!=='AUDIO')return;var c=a.closest('.audio-card');if(!c||c.dataset.noaudio||c._local||!c.dataset.file)return;
+c._auBad=true;c._auTry=(c._auTry||0)+1;var k=c._auTry;
+if(k<=2){setTimeout(function(){if(c._auBad&&c._auTry===k)auRetry(c)},k*1500);return}
+auNote(c,true);
+fetch('assets/audio/'+encodeURIComponent(c.dataset.file),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.status===404&&c._auBad)auGone(c,a)}).catch(function(){});},true);
+document.addEventListener('loadedmetadata',function(e){var a=e.target;if(!a||a.tagName!=='AUDIO')return;var c=a.closest('.audio-card');if(!c||!c._auBad)return;c._auBad=false;c._auTry=0;auNote(c,false);
+var q=c._auKeep;c._auKeep=null;if(q)setTimeout(function(){var s=c.querySelector('input.s'),x=c.querySelector('input.e');s.value=q[0];x.value=q[1];x.dispatchEvent(new Event('input'));try{a.currentTime=q[2]}catch(z){}},0);},true);
+function auAll(){document.querySelectorAll('.audio-card').forEach(function(c){if(c._auBad&&c.querySelector('.aufail')){c._auTry=2;auRetry(c)}})}
+window.addEventListener('online',auAll);document.addEventListener('visibilitychange',function(){if(!document.hidden)auAll()});
 /* زرار تحميل الريل: لو المتصفح مش بيدعم download، بنفتح الملف في تاب جديد */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.reeldl:not(.reeldl-off)');if(!a)return;var ok=false;try{ok=('download' in document.createElement('a'))}catch(x){}
 if(!ok){e.preventDefault();window.open(a.getAttribute('href'),'_blank','noopener')}});
@@ -13250,6 +13275,9 @@ if(!ok){e.preventDefault();window.open(a.getAttribute('href'),'_blank','noopener
 .ctool .c button{flex:1;font:inherit;font-size:14px;font-weight:700;min-height:46px;border:0;border-radius:14px;background:var(--ink);color:#FBF7EF;cursor:pointer}
 .ctool .c .all{background:#EFE7D6;color:var(--ink)}
 .ctool .c .all[hidden]{display:none}
+.aufail{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#FFF4DE;border:1px solid var(--gold);border-radius:14px;padding:9px 12px;margin:8px 0;font-size:14px;line-height:1.7;color:var(--ink)}
+.aufail button{font:inherit;font-size:14px;font-weight:700;min-height:44px;border:0;border-radius:999px;padding:8px 16px;background:var(--ink);color:#FBF7EF;cursor:pointer}
+.aufail button:disabled{opacity:.6}
 </style>
 <style>.dlpick{display:none}
 body.studio .haspick .dlpick{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:12px 10px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;margin:0 0 8px;background:var(--gold);color:var(--ink);border:0}
