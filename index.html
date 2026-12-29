@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="111">
+<meta name="app-version" content="112">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12837,7 +12837,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=111').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=112').catch(function(){});});}</script>
 <script>
 /* التحديث: الشريط بيطلع بس لو فيه نسخة أحدث فعلًا من اللي شغالة.
    «حدّث دلوقتي» بيمسح كاش النسخة القديمة ويعمل reload مرة واحدة، وميرجعش تاني في نفس الجلسة. */
@@ -12995,8 +12995,25 @@ bar.style.cssText='display:flex;align-items:center;justify-content:center;gap:10
 bar.innerHTML='اختار الريل <a href="https://meromm699-stack.github.io/hamsa-studio/" style="color:#0f766e;font-weight:800;text-decoration:underline">رجوع للاستوديو</a>';
 var hd=document.querySelector('header.top');
 if(hd&&hd.parentNode) hd.parentNode.insertBefore(bar,hd.nextSibling); else document.body.insertBefore(bar,document.body.firstChild);}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.dlpick');if(!b)return;var c=b.closest('.audio-card'),f=c&&c.dataset.file;if(!f||!/^[^\/\\]+\.mp3$/i.test(f))return;
-location.href='https://meromm699-stack.github.io/hamsat-vocal/?src='+'https://meromm699-stack.github.io/maktabat-hamsa/assets/audio/'+encodeURIComponent(f)+'&back=studio'})})();</script>
+/* 112: «اختار الريل» بيسأل: تشيلي الموسيقى الأول، ولا ترجعي للاستوديو بالريل زي ما هو */
+var AUD='https://meromm699-stack.github.io/maktabat-hamsa/assets/audio/', STU='https://meromm699-stack.github.io/hamsa-studio/';
+function toStudio(f,btn){ btn.disabled=true; btn.textContent='بيرجع للاستوديو بالريل…';
+  fetch(AUD+encodeURIComponent(f)).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){
+    return new Promise(function(res,rej){ var q=indexedDB.open('hamsa-handoff',1); q.onupgradeneeded=function(){ q.result.createObjectStore('f'); }; q.onerror=function(){ rej(q.error); };
+      q.onsuccess=function(){ var tx=q.result.transaction('f','readwrite'); tx.objectStore('f').put({blob:b,name:f,t:Date.now()},'reel'); tx.oncomplete=function(){ res(); }; tx.onerror=function(){ rej(tx.error); }; }; }); })
+  .then(function(){ location.href=STU+'?got=1'; })
+  .catch(function(){ btn.disabled=false; btn.textContent='ما قدرش يجيب الريل، جرّبي تاني'; }); }
+document.addEventListener('click',function(e){
+  var v=e.target.closest&&e.target.closest('.dlvocal'), a=e.target.closest&&e.target.closest('.dlasis'), b=e.target.closest&&e.target.closest('.dlpick');
+  if(!v&&!a&&!b) return; var c=(v||a||b).closest('.audio-card'),f=c&&c.dataset.file; if(!f||!/^[^\/\\]+\.mp3$/i.test(f)) return;
+  if(v){ location.href='https://meromm699-stack.github.io/hamsat-vocal/?src='+AUD+encodeURIComponent(f)+'&back=studio'; return; }
+  if(a){ toStudio(f,a); return; }
+  var ch=c.querySelector('.dlchoose'); if(ch){ ch.hidden=!ch.hidden; return; }
+  ch=document.createElement('div'); ch.className='dlchoose';
+  ch.innerHTML='<p>الريل ده فيه موسيقى؟</p><button type="button" class="dlvocal">🎵 شيلي الموسيقى الأول</button><button type="button" class="dlasis">↩ ارجعي للاستوديو بيه زي ما هو</button>';
+  b.parentNode.insertBefore(ch,b.nextSibling); });
+})();</script>
+<style>.dlchoose{margin:0 0 10px;padding:10px;border:1px solid #f2c14e;border-radius:14px;background:#fffbeb;text-align:center}.dlchoose[hidden]{display:none}.dlchoose p{margin:0 0 8px;font-weight:800;color:#92400e;font-size:14px}.dlchoose button{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:11px 10px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;margin:0 0 6px;border:1px solid #e6c98a;background:#fff;color:#0f3b3b}.dlchoose .dlvocal{background:var(--gold);border:0;color:var(--ink)}</style>
 <script>window.goatcounter = {no_onload: true};</script>
 <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://hamsat-tamanina.goatcounter.com/count"></script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.reeldl:not(.reeldl-off)');if(!a)return;var ok=false;try{ok=('download' in document.createElement('a'))}catch(x){}
