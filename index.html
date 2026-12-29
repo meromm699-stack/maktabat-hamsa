@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="113">
+<meta name="app-version" content="114">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13001,7 +13001,7 @@ function toStudio(f,btn){ btn.disabled=true; btn.textContent='بيرجع للا�
   fetch(AUD+encodeURIComponent(f)).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){
     return new Promise(function(res,rej){ var q=indexedDB.open('hamsa-handoff',1); q.onupgradeneeded=function(){ q.result.createObjectStore('f'); }; q.onerror=function(){ rej(q.error); };
       q.onsuccess=function(){ var tx=q.result.transaction('f','readwrite'); tx.objectStore('f').put({blob:b,name:f,t:Date.now()},'reel'); tx.oncomplete=function(){ res(); }; tx.onerror=function(){ rej(tx.error); }; }; }); })
-  .then(function(){ location.href=STU+'?got=1'; })
+  .then(function(){ location.href=STU+'?got=1&reel='+encodeURIComponent(f); }, function(){ location.href=STU+'?got=1&reel='+encodeURIComponent(f); })
   .catch(function(){ btn.disabled=false; btn.textContent='ما قدرش يجيب الريل، جرّبي تاني'; }); }
 document.addEventListener('click',function(e){
   var v=e.target.closest&&e.target.closest('.dlvocal'), a=e.target.closest&&e.target.closest('.dlasis'), b=e.target.closest&&e.target.closest('.dlpick');
