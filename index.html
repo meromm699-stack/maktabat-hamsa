@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="120">
+<meta name="app-version" content="121">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12865,7 +12865,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=119').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=121').catch(function(){});});}</script>
 <script>
 /* التحديث: الشريط بيطلع بس لو فيه نسخة أحدث فعلًا من اللي شغالة.
    «حدّث دلوقتي» بيمسح كاش النسخة القديمة ويعمل reload مرة واحدة، وميرجعش تاني في نفس الجلسة. */
@@ -12893,7 +12893,8 @@ window.addEventListener('appinstalled',hide);
     var regP=('serviceWorker' in navigator)?navigator.serviceWorker.getRegistration().catch(function(){}):Promise.resolve(null);
     regP.then(function(reg){
       if(reg&&reg.waiting){try{reg.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}}
-      return reg?reg.update().catch(function(){}):null;
+      /* 121: تحديث تلقائي كامل — نحدّث الـservice worker ونشيله، فالفتحة الجاية تجيب النسخة الجديدة نضيفة */
+      return reg?(reg.update?reg.update().catch(function(){}):Promise.resolve()).then(function(){return reg.unregister?reg.unregister().catch(function(){}):null;}):null;
     }).then(clearAppCaches).then(function(){ setTimeout(go,150); }).catch(function(){ go(); });
   }
   function showToast(v){
