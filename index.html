@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="112">
+<meta name="app-version" content="113">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13008,12 +13008,13 @@ document.addEventListener('click',function(e){
   if(!v&&!a&&!b) return; var c=(v||a||b).closest('.audio-card'),f=c&&c.dataset.file; if(!f||!/^[^\/\\]+\.mp3$/i.test(f)) return;
   if(v){ location.href='https://meromm699-stack.github.io/hamsat-vocal/?src='+AUD+encodeURIComponent(f)+'&back=studio'; return; }
   if(a){ toStudio(f,a); return; }
-  var ch=c.querySelector('.dlchoose'); if(ch){ ch.hidden=!ch.hidden; return; }
-  ch=document.createElement('div'); ch.className='dlchoose';
-  ch.innerHTML='<p>الريل ده فيه موسيقى؟</p><button type="button" class="dlvocal">🎵 شيلي الموسيقى الأول</button><button type="button" class="dlasis">↩ ارجعي للاستوديو بيه زي ما هو</button>';
-  b.parentNode.insertBefore(ch,b.nextSibling); });
+  /* 113: «اختار الريل» بيرجع للاستوديو بالريل على طول. شيل الموسيقى اختياري بزرار لوحده */
+  toStudio(f,b); });
+/* زرار صغير اختياري لشيل الموسيقى تحت «اختار الريل» */
+function addOpt(){ Array.prototype.forEach.call(document.querySelectorAll('body.studio .dlpick'),function(b){ if(b.nextElementSibling&&b.nextElementSibling.classList.contains('dlvocal')) return; var o=document.createElement('button'); o.type='button'; o.className='dlvocal dlopt'; o.textContent='🎵 شيل الموسيقى الأول (اختياري)'; b.parentNode.insertBefore(o,b.nextSibling); }); }
+if(on){ addOpt(); try{ new MutationObserver(addOpt).observe(document.body,{childList:true,subtree:true}); }catch(e){} }
 })();</script>
-<style>.dlchoose{margin:0 0 10px;padding:10px;border:1px solid #f2c14e;border-radius:14px;background:#fffbeb;text-align:center}.dlchoose[hidden]{display:none}.dlchoose p{margin:0 0 8px;font-weight:800;color:#92400e;font-size:14px}.dlchoose button{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:11px 10px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;margin:0 0 6px;border:1px solid #e6c98a;background:#fff;color:#0f3b3b}.dlchoose .dlvocal{background:var(--gold);border:0;color:var(--ink)}</style>
+<style>body.studio .dlopt{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:9px 10px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;margin:0 0 10px;background:transparent;color:#92400e;border:1px solid #f2c14e}.dlchoose{margin:0 0 10px;padding:10px;border:1px solid #f2c14e;border-radius:14px;background:#fffbeb;text-align:center}.dlchoose[hidden]{display:none}.dlchoose p{margin:0 0 8px;font-weight:800;color:#92400e;font-size:14px}.dlchoose button{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:11px 10px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;margin:0 0 6px;border:1px solid #e6c98a;background:#fff;color:#0f3b3b}.dlchoose .dlvocal{background:var(--gold);border:0;color:var(--ink)}</style>
 <script>window.goatcounter = {no_onload: true};</script>
 <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://hamsat-tamanina.goatcounter.com/count"></script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.reeldl:not(.reeldl-off)');if(!a)return;var ok=false;try{ok=('download' in document.createElement('a'))}catch(x){}
