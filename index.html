@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="116">
+<meta name="app-version" content="117">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12858,7 +12858,7 @@ window.addEventListener('appinstalled',hide);
     }catch(e){ return Promise.resolve(); }
   }
   function doUpdate(v){
-    if(reloading)return; reloading=true; markSkip(v);
+    if(reloading)return; reloading=true; markSkip(v); try{ localStorage.setItem('mz-upd-done',String(v)); }catch(e){}
     var toast=document.getElementById('mz-update-toast'); if(toast) toast.style.display='none';
     /* 116: التحديث كان بيمسح ?from=studio من الرابط، فالمكتبة كانت بتنسى إنها جاية من الاستوديو وزرار «اختار الريل» يختفي. دلوقتي بنسيب الرابط زي ما هو */
     var go=function(){ var q; try{ q=new URLSearchParams(location.search); q.set('_u',v); q='?'+q.toString(); }catch(e){ q='?_u='+v+(/from=studio/.test(location.search)?'&from=studio':''); } location.replace(location.pathname+q+location.hash); };
@@ -12870,6 +12870,10 @@ window.addEventListener('appinstalled',hide);
   }
   function showToast(v){
     if(document.getElementById('mz-update-toast'))return;
+    /* 117: وانتي جاية من الاستوديو ما بنطلعش شريط التحديث خالص، عشان ما يقطعش الربط */
+    try{ if(/from=studio/.test(location.search)||(Date.now()-(+sessionStorage.getItem('hmFromStudio')||0))<36e5) return; }catch(e){}
+    /* 117: الشريط بيطلع مرة واحدة بس لكل نسخة على الجهاز ده، مش كل ما تفتحي المكتبة */
+    try{ if(localStorage.getItem('mz-upd-shown')===String(v)) return; localStorage.setItem('mz-upd-shown',String(v)); }catch(e){}
     var t=document.createElement('div');t.id='mz-update-toast';t.dir='rtl';
     t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99998;background:#0F3D3E;color:#fff;border-radius:999px;padding:10px 12px 10px 18px;font-weight:700;box-shadow:0 12px 32px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;font-family:inherit';
     var s=document.createElement('span');s.textContent='✨ وصل تحديث جديد';t.appendChild(s);
@@ -12889,6 +12893,9 @@ window.addEventListener('appinstalled',hide);
     fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
       miss=0;var v=parseInt(d&&d.v,10);
       if(!v||v<=c||skipped(v)) return;
+      /* 117: من الاستوديو: لا شريط ولا تحديث لوحده، عشان الربط ما يتقطعش. وبرّه الاستوديو: تحديث لوحده مرة واحدة بس لكل نسخة، فما يلفّش */
+      try{ if(/from=studio/.test(location.search)||(Date.now()-(+sessionStorage.getItem('hmFromStudio')||0))<36e5) return; }catch(e){}
+      try{ if(localStorage.getItem('mz-upd-done')===String(v)) return; }catch(e){}
       showToast(v);
       if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(reg){if(reg)reg.update().catch(function(){})}).catch(function(){});}
       setTimeout(function(){ if(!reloading&&!skipped(v)&&!typing()&&!playing()) doUpdate(v); },Date.now()-fresh<8000?600:12000);
@@ -12988,6 +12995,8 @@ if(!ok){e.preventDefault();window.open(a.getAttribute('href'),'_blank','noopener
 body.studio .haspick .dlpick{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:12px 10px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;margin:0 0 8px;background:var(--gold);color:var(--ink);border:0}
 </style>
 <script>(function(){var on=false;try{on=new URLSearchParams(location.search).get('from')==='studio'}catch(e){}
+/* 117: الاستوديو بيسيب علامة في نفس التاب قبل ما يفتح المكتبة، فلو الرابط اتمسح لأي سبب المكتبة لسه فاكرة إنها جاية من الاستوديو */
+try{ if(on) sessionStorage.setItem('hmFromStudio',String(Date.now())); else { var fs=+sessionStorage.getItem('hmFromStudio')||0; if(fs&&Date.now()-fs<36e5){ on=true; try{ var q=new URLSearchParams(location.search); q.set('from','studio'); history.replaceState(null,'',location.pathname+'?'+q.toString()+location.hash); }catch(e){} } } }catch(e){}
 /* وضع الاستوديو مربوط بالصفحة اللي جيت من الاستوديو بس — مش متخزّن، فلو فتحتي المكتبة عادي الأزرار ترجع طبيعي */
 if(on){document.body.classList.add('studio');
 /* لافتة سطر واحد تحت الهيدر: «اختار الريل» + رجوع للاستوديو — مش بتغطي حاجة */
@@ -12998,7 +13007,7 @@ var hd=document.querySelector('header.top');
 if(hd&&hd.parentNode) hd.parentNode.insertBefore(bar,hd.nextSibling); else document.body.insertBefore(bar,document.body.firstChild);}
 /* 112: «اختار الريل» بيسأل: تشيلي الموسيقى الأول، ولا ترجعي للاستوديو بالريل زي ما هو */
 var AUD='https://meromm699-stack.github.io/maktabat-hamsa/assets/audio/', STU='https://meromm699-stack.github.io/hamsa-studio/';
-function toStudio(f,btn){ btn.disabled=true; btn.textContent='بيرجع للاستوديو بالريل…';
+function toStudio(f,btn){ try{ sessionStorage.removeItem('hmFromStudio'); }catch(e){} btn.disabled=true; btn.textContent='بيرجع للاستوديو بالريل…';
   fetch(AUD+encodeURIComponent(f)).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){
     return new Promise(function(res,rej){ var q=indexedDB.open('hamsa-handoff',1); q.onupgradeneeded=function(){ q.result.createObjectStore('f'); }; q.onerror=function(){ rej(q.error); };
       q.onsuccess=function(){ var tx=q.result.transaction('f','readwrite'); tx.objectStore('f').put({blob:b,name:f,t:Date.now(),lib:1},'reel'); tx.oncomplete=function(){ res(); }; tx.onerror=function(){ rej(tx.error); }; }; }); })
