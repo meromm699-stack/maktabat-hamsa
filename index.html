@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="118">
+<meta name="app-version" content="119">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12344,7 +12344,7 @@ return '<div class="audio-card' + (a.file ? '' : ' nofile') + (a.pick && a.file 
 '<input class="s" type="hidden" value="0"><input class="e" type="hidden" value="1">' +
 '</div>' +
 '<div class="dlsec">' +
-(a.pick && a.file ? '<button class="dlpick" type="button">✅ اختار الريل</button>' : '') +
+(a.pick && a.file ? '<button class="dlpick" type="button" data-kind="' + (a.pick === 'quran' ? 'quran' : 'reel') + '">' + (a.pick === 'quran' ? '✅ اختار التلاوة' : '✅ اختار الريل') + '</button>' : '') +
 '<div class="cutline">—</div>' +
 '<div class="dltypes"><button class="tbtn on" type="button" data-t="mp3">MP3</button><button class="tbtn" type="button" data-t="wav">WAV</button></div>' +
 '<button class="dlcut pri" type="button">⬇ تحميل بعد القص</button>' +
@@ -12730,7 +12730,7 @@ const byName = rds.filter(r => hayLevel(rdHay(r), qwq) >= 2);
 const hits = []; if (qt) rds.forEach(r => (r.audios || []).forEach(a => { if (hayLevel(String(a.title || '') + ' ' + r.name + ' ' + r.handle, qwq) >= 2 && !byName.includes(r)) hits.push([a, r]); }));
 if (qt && qShort) hits.splice(SHORT_MAX);
 main.innerHTML = listShell(qt ? (byName.length + ' قارئ · ' + hits.length + ' ريلز') : (rds.length + ' قرّاء · كل قارئ صفحته وصوته'),
-(byName.length ? '<div class="grid">' + byName.map(readerCard).join('') + '</div>' : '') + hits.map(h => audioCard(h[0], h[1])).join('') + ((!byName.length && !hits.length) ? (() => { const nb = rds.filter(r => hayLevel(rdHay(r), qwq) >= 1); const hb = []; rds.forEach(r => (r.audios || []).forEach(a => { if (hayLevel(String(a.title || '') + ' ' + r.name + ' ' + r.handle, qwq) >= 1 && !nb.includes(r)) hb.push([a, r]); })); return (nb.length || hb.length) ? '<div class="count">نتايج قريبة</div>' + (nb.length ? '<div class="grid">' + nb.map(readerCard).join('') + '</div>' : '') + hb.map(h => audioCard(h[0], h[1])).join('') : '<p class="empty">مفيش نتايج.</p>'; })() : ''), {placeholder: 'دوّر باسم القارئ أو الموضوع'});
+(byName.length ? '<div class="grid">' + byName.map(readerCard).join('') + '</div>' : '') + hits.map(h => audioCard(Object.assign({}, h[0], {pick: 'quran'}), h[1])).join('') + ((!byName.length && !hits.length) ? (() => { const nb = rds.filter(r => hayLevel(rdHay(r), qwq) >= 1); const hb = []; rds.forEach(r => (r.audios || []).forEach(a => { if (hayLevel(String(a.title || '') + ' ' + r.name + ' ' + r.handle, qwq) >= 1 && !nb.includes(r)) hb.push([a, r]); })); return (nb.length || hb.length) ? '<div class="count">نتايج قريبة</div>' + (nb.length ? '<div class="grid">' + nb.map(readerCard).join('') + '</div>' : '') + hb.map(h => audioCard(Object.assign({}, h[0], {pick: 'quran'}), h[1])).join('') : '<p class="empty">مفيش نتايج.</p>'; })() : ''), {placeholder: 'دوّر باسم القارئ أو الموضوع'});
 const qi2 = document.getElementById('q');
 qi2.addEventListener('input', () => { q = qi2.value; render(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); });
 bindTrims();
@@ -12749,7 +12749,7 @@ main.innerHTML = '<a class="back" href="#/quran">→ كل القرّاء</a>' +
 (!ig && r.profileUrl ? '<a class="lnk" href="' + esc(r.profileUrl) + '" target="_blank" rel="noopener">' + esc(r.linkLabel || 'افتح صفحته') + '</a>' : '') +
 (ig && otherUrl ? '<div style="margin-top:6px"><a class="lnk" href="' + esc(otherUrl) + '" target="_blank" rel="noopener">' + esc(r.linkLabel || 'افتح صفحته') + '</a></div>' : '') +
 (ig ? '<div style="margin-top:8px"><button type="button" class="mention" data-m="@' + esc(ig) + '" style="border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer">نسخ المنشن <bdi dir="ltr">@' + esc(ig) + '</bdi></button></div>' : '') + '</div>' +
-((r.audios || []).map(a => audioCard(a, r)).join('') || '<p class="empty">صوت تلاوات القارئ ده بيتجهز وهيظهر هنا في التحديث اليومي.</p>');
+((r.audios || []).map(a => audioCard(Object.assign({}, a, {pick: 'quran'}), r)).join('') || '<p class="empty">صوت تلاوات القارئ ده بيتجهز وهيظهر هنا في التحديث اليومي.</p>');
 bindTrims();
 } else {
 main.innerHTML = '<p class="empty">الصفحة مش موجودة.</p>';
@@ -12865,7 +12865,7 @@ btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp=null;hide()
 x.addEventListener('click',function(){hide();try{localStorage.setItem('mzInstallHide',String(Date.now()+3*864e5));}catch(e){}});
 window.addEventListener('appinstalled',hide);
 })();</script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=118').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=119').catch(function(){});});}</script>
 <script>
 /* التحديث: الشريط بيطلع بس لو فيه نسخة أحدث فعلًا من اللي شغالة.
    «حدّث دلوقتي» بيمسح كاش النسخة القديمة ويعمل reload مرة واحدة، وميرجعش تاني في نفس الجلسة. */
@@ -13030,24 +13030,31 @@ if(on){document.body.classList.add('studio');
 /* لافتة سطر واحد تحت الهيدر: «اختار الريل» + رجوع للاستوديو — مش بتغطي حاجة */
 var bar=document.createElement('div');bar.id='studioBar';
 bar.style.cssText='display:flex;align-items:center;justify-content:center;gap:10px;background:#fef3c7;color:#92400e;border:1px solid #f2c14e;border-radius:10px;padding:5px 10px;margin:6px 0 0;font-size:12.5px;font-weight:700;line-height:1.6';
-bar.innerHTML='اختار الريل <a href="https://meromm699-stack.github.io/hamsa-studio/" style="color:#0f766e;font-weight:800;text-decoration:underline">رجوع للاستوديو</a>';
+bar.innerHTML='اختار الريل أو التلاوة <a href="https://meromm699-stack.github.io/hamsa-studio/" style="color:#0f766e;font-weight:800;text-decoration:underline">رجوع للاستوديو</a>';
 var hd=document.querySelector('header.top');
 if(hd&&hd.parentNode) hd.parentNode.insertBefore(bar,hd.nextSibling); else document.body.insertBefore(bar,document.body.firstChild);}
 /* 112: «اختار الريل» بيسأل: تشيلي الموسيقى الأول، ولا ترجعي للاستوديو بالريل زي ما هو */
 var AUD='https://meromm699-stack.github.io/maktabat-hamsa/assets/audio/', STU='https://meromm699-stack.github.io/hamsa-studio/';
-function toStudio(f,btn){ try{ sessionStorage.removeItem('hmFromStudio'); }catch(e){} btn.disabled=true; btn.textContent='بيرجع للاستوديو بالريل…';
+function toStudio(f,btn,meta){ meta=meta||{}; try{ sessionStorage.removeItem('hmFromStudio'); }catch(e){} btn.disabled=true; btn.textContent=meta.quran?'بيرجع للاستوديو بالتلاوة…':'بيرجع للاستوديو بالريل…';
+  var qs='?got=1&'+(meta.quran?'quran=':'reel=')+encodeURIComponent(f)+(meta.reciter?'&reciter='+encodeURIComponent(meta.reciter):'')+(meta.title?'&title='+encodeURIComponent(meta.title):'')+(meta.cutA!=null&&meta.cutA!==''?'&cutA='+encodeURIComponent(meta.cutA):'')+(meta.cutB!=null&&meta.cutB!==''?'&cutB='+encodeURIComponent(meta.cutB):'');
   fetch(AUD+encodeURIComponent(f)).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){
     return new Promise(function(res,rej){ var q=indexedDB.open('hamsa-handoff',1); q.onupgradeneeded=function(){ q.result.createObjectStore('f'); }; q.onerror=function(){ rej(q.error); };
-      q.onsuccess=function(){ var tx=q.result.transaction('f','readwrite'); tx.objectStore('f').put({blob:b,name:f,t:Date.now(),lib:1},'reel'); tx.oncomplete=function(){ res(); }; tx.onerror=function(){ rej(tx.error); }; }; }); })
-  .then(function(){ location.href=STU+'?got=1&reel='+encodeURIComponent(f); }, function(){ location.href=STU+'?got=1&reel='+encodeURIComponent(f); })
-  .catch(function(){ btn.disabled=false; btn.textContent='ما قدرش يجيب الريل، جرّبي تاني'; }); }
+      q.onsuccess=function(){ var tx=q.result.transaction('f','readwrite'); tx.objectStore('f').put({blob:b,name:f,t:Date.now(),lib:1,reciter:meta.reciter||'',title:meta.title||'',cutA:meta.cutA,cutB:meta.cutB},'reel'); tx.oncomplete=function(){ res(); }; tx.onerror=function(){ rej(tx.error); }; }; }); })
+  .then(function(){ location.href=STU+qs; }, function(){ location.href=STU+qs; })
+  .catch(function(){ btn.disabled=false; btn.textContent=meta.quran?'ما قدرش يجيب التلاوة، جرّبي تاني':'ما قدرش يجيب الريل، جرّبي تاني'; }); }
+function cardMeta(c,b){ var q=!!(b&&b.dataset&&b.dataset.kind==='quran'); if(!q) return {};
+  var si=c.querySelector('input.s'), ei=c.querySelector('input.e');
+  return {quran:1,reciter:c.dataset.owner||'',title:c.dataset.title||'',cutA:si?si.value:'',cutB:ei?ei.value:''}; }
 document.addEventListener('click',function(e){
   var v=e.target.closest&&e.target.closest('.dlvocal'), a=e.target.closest&&e.target.closest('.dlasis'), b=e.target.closest&&e.target.closest('.dlpick');
   if(!v&&!a&&!b) return; var c=(v||a||b).closest('.audio-card'),f=c&&c.dataset.file; if(!f||!/^[^\/\\]+\.mp3$/i.test(f)) return;
-  if(v){ location.href='https://meromm699-stack.github.io/hamsat-vocal/?src='+AUD+encodeURIComponent(f)+'&back=studio'; return; }
-  if(a){ toStudio(f,a); return; }
+  var pickBtn=b||(v&&v.previousElementSibling&&v.previousElementSibling.classList.contains('dlpick')?v.previousElementSibling:null);
+  var meta=cardMeta(c,pickBtn);
+  if(v){ var vq=meta.quran?'&quran='+encodeURIComponent(f)+(meta.reciter?'&reciter='+encodeURIComponent(meta.reciter):'')+(meta.title?'&title='+encodeURIComponent(meta.title):'')+(meta.cutA!==''?'&cutA='+encodeURIComponent(meta.cutA):'')+(meta.cutB!==''?'&cutB='+encodeURIComponent(meta.cutB):''):'';
+    location.href='https://meromm699-stack.github.io/hamsat-vocal/?src='+AUD+encodeURIComponent(f)+'&back=studio'+vq; return; }
+  if(a){ toStudio(f,a,meta); return; }
   /* 113: «اختار الريل» بيرجع للاستوديو بالريل على طول. شيل الموسيقى اختياري بزرار لوحده */
-  toStudio(f,b); });
+  toStudio(f,b,meta); });
 /* زرار صغير اختياري لشيل الموسيقى تحت «اختار الريل» */
 function addOpt(){ Array.prototype.forEach.call(document.querySelectorAll('body.studio .dlpick'),function(b){ if(b.nextElementSibling&&b.nextElementSibling.classList.contains('dlvocal')) return; var o=document.createElement('button'); o.type='button'; o.className='dlvocal dlopt'; o.textContent='🎵 شيل الموسيقى الأول (اختياري)'; b.parentNode.insertBefore(o,b.nextSibling); }); }
 if(on){ addOpt(); try{ new MutationObserver(addOpt).observe(document.body,{childList:true,subtree:true}); }catch(e){} }
