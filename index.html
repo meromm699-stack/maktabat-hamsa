@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="115">
+<meta name="app-version" content="116">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12860,7 +12860,8 @@ window.addEventListener('appinstalled',hide);
   function doUpdate(v){
     if(reloading)return; reloading=true; markSkip(v);
     var toast=document.getElementById('mz-update-toast'); if(toast) toast.style.display='none';
-    var go=function(){ location.replace(location.pathname+'?_u='+v+location.hash); };
+    /* 116: التحديث كان بيمسح ?from=studio من الرابط، فالمكتبة كانت بتنسى إنها جاية من الاستوديو وزرار «اختار الريل» يختفي. دلوقتي بنسيب الرابط زي ما هو */
+    var go=function(){ var q; try{ q=new URLSearchParams(location.search); q.set('_u',v); q='?'+q.toString(); }catch(e){ q='?_u='+v+(/from=studio/.test(location.search)?'&from=studio':''); } location.replace(location.pathname+q+location.hash); };
     var regP=('serviceWorker' in navigator)?navigator.serviceWorker.getRegistration().catch(function(){}):Promise.resolve(null);
     regP.then(function(reg){
       if(reg&&reg.waiting){try{reg.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}}
