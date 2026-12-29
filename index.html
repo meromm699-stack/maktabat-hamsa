@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتبة همسة — مقاطع دينية وقرآن</title>
-<meta name="app-version" content="119">
+<meta name="app-version" content="120">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12898,8 +12898,7 @@ window.addEventListener('appinstalled',hide);
   }
   function showToast(v){
     if(document.getElementById('mz-update-toast'))return;
-    /* 117: وانتي جاية من الاستوديو ما بنطلعش شريط التحديث خالص، عشان ما يقطعش الربط */
-    try{ if(/from=studio/.test(location.search)||(Date.now()-(+sessionStorage.getItem('hmFromStudio')||0))<36e5) return; }catch(e){}
+    /* 120: التحديث يوصل حتى وانتي جاية من الاستوديو، والرابط بيحتفظ بـ from=studio فالربط ما يتقطعش */
     /* 117: الشريط بيطلع مرة واحدة بس لكل نسخة على الجهاز ده، مش كل ما تفتحي المكتبة */
     try{ if(localStorage.getItem('mz-upd-shown')===String(v)) return; localStorage.setItem('mz-upd-shown',String(v)); }catch(e){}
     var t=document.createElement('div');t.id='mz-update-toast';t.dir='rtl';
@@ -12921,8 +12920,7 @@ window.addEventListener('appinstalled',hide);
     fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
       miss=0;var v=parseInt(d&&d.v,10);
       if(!v||v<=c||skipped(v)) return;
-      /* 117: من الاستوديو: لا شريط ولا تحديث لوحده، عشان الربط ما يتقطعش. وبرّه الاستوديو: تحديث لوحده مرة واحدة بس لكل نسخة، فما يلفّش */
-      try{ if(/from=studio/.test(location.search)||(Date.now()-(+sessionStorage.getItem('hmFromStudio')||0))<36e5) return; }catch(e){}
+      /* 120: تحديث لوحده مرة واحدة بس لكل نسخة حتى من الاستوديو، فما يلفّش وما يفضلش على نسخة قديمة */
       try{ if(localStorage.getItem('mz-upd-done')===String(v)) return; }catch(e){}
       showToast(v);
       if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(reg){if(reg)reg.update().catch(function(){})}).catch(function(){});}
@@ -13020,7 +13018,7 @@ if(!ok){e.preventDefault();window.open(a.getAttribute('href'),'_blank','noopener
 .aufail button:disabled{opacity:.6}
 </style>
 <style>.dlpick{display:none}
-body.studio .haspick .dlpick{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:12px 10px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;margin:0 0 8px;background:var(--gold);color:var(--ink);border:0}
+.haspick .dlpick{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:12px 10px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;margin:0 0 8px;background:var(--gold);color:var(--ink);border:0}
 </style>
 <script>(function(){var on=false;try{on=new URLSearchParams(location.search).get('from')==='studio'}catch(e){}
 /* 117: الاستوديو بيسيب علامة في نفس التاب قبل ما يفتح المكتبة، فلو الرابط اتمسح لأي سبب المكتبة لسه فاكرة إنها جاية من الاستوديو */
@@ -13056,10 +13054,10 @@ document.addEventListener('click',function(e){
   /* 113: «اختار الريل» بيرجع للاستوديو بالريل على طول. شيل الموسيقى اختياري بزرار لوحده */
   toStudio(f,b,meta); });
 /* زرار صغير اختياري لشيل الموسيقى تحت «اختار الريل» */
-function addOpt(){ Array.prototype.forEach.call(document.querySelectorAll('body.studio .dlpick'),function(b){ if(b.nextElementSibling&&b.nextElementSibling.classList.contains('dlvocal')) return; var o=document.createElement('button'); o.type='button'; o.className='dlvocal dlopt'; o.textContent='🎵 شيل الموسيقى الأول (اختياري)'; b.parentNode.insertBefore(o,b.nextSibling); }); }
-if(on){ addOpt(); try{ new MutationObserver(addOpt).observe(document.body,{childList:true,subtree:true}); }catch(e){} }
+function addOpt(){ Array.prototype.forEach.call(document.querySelectorAll('.dlpick'),function(b){ if(b.nextElementSibling&&b.nextElementSibling.classList.contains('dlvocal')) return; var o=document.createElement('button'); o.type='button'; o.className='dlvocal dlopt'; o.textContent='🎵 شيل الموسيقى الأول (اختياري)'; b.parentNode.insertBefore(o,b.nextSibling); }); }
+{ addOpt(); try{ new MutationObserver(addOpt).observe(document.body,{childList:true,subtree:true}); }catch(e){} }
 })();</script>
-<style>body.studio .dlopt{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:9px 10px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;margin:0 0 10px;background:transparent;color:#92400e;border:1px solid #f2c14e}.dlchoose{margin:0 0 10px;padding:10px;border:1px solid #f2c14e;border-radius:14px;background:#fffbeb;text-align:center}.dlchoose[hidden]{display:none}.dlchoose p{margin:0 0 8px;font-weight:800;color:#92400e;font-size:14px}.dlchoose button{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:11px 10px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;margin:0 0 6px;border:1px solid #e6c98a;background:#fff;color:#0f3b3b}.dlchoose .dlvocal{background:var(--gold);border:0;color:var(--ink)}</style>
+<style>.dlopt{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:9px 10px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;margin:0 0 10px;background:transparent;color:#92400e;border:1px solid #f2c14e}.dlchoose{margin:0 0 10px;padding:10px;border:1px solid #f2c14e;border-radius:14px;background:#fffbeb;text-align:center}.dlchoose[hidden]{display:none}.dlchoose p{margin:0 0 8px;font-weight:800;color:#92400e;font-size:14px}.dlchoose button{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:11px 10px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;margin:0 0 6px;border:1px solid #e6c98a;background:#fff;color:#0f3b3b}.dlchoose .dlvocal{background:var(--gold);border:0;color:var(--ink)}</style>
 <script>window.goatcounter = {no_onload: true};</script>
 <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://hamsat-tamanina.goatcounter.com/count"></script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.reeldl:not(.reeldl-off)');if(!a)return;var ok=false;try{ok=('download' in document.createElement('a'))}catch(x){}
