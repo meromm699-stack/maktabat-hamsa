@@ -13142,11 +13142,12 @@ if(!ok){e.preventDefault();window.open(a.getAttribute('href'),'_blank','noopener
 .aufail button:disabled{opacity:.6}
 </style>
 <style>.dlpick{display:none}
-.haspick .dlpick{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:12px 10px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;margin:0 0 8px;background:var(--gold);color:var(--ink);border:0}
+.studio .haspick .dlpick{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:12px 10px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;margin:0 0 8px;background:var(--gold);color:var(--ink);border:0}
 </style>
 <script>(function(){var on=false;try{on=new URLSearchParams(location.search).get('from')==='studio'}catch(e){}
 /* 121: وضع الاستوديو بقى من الرابط from=studio بس — مش بيتخزّن، فلو المكتبة اتفتحت لوحدها الأزرار ترجع طبيعي على طول */
 try{ if(!on) sessionStorage.removeItem('hmFromStudio'); }catch(e){}
+window.__hmStudio=!!on;
 /* وضع الاستوديو مربوط بالصفحة اللي جيت من الاستوديو بس — مش متخزّن، فلو فتحتي المكتبة عادي الأزرار ترجع طبيعي */
 if(on){document.body.classList.add('studio');
 /* لافتة سطر واحد تحت الهيدر: «اختار الريل» + رجوع للاستوديو — مش بتغطي حاجة */
@@ -13178,7 +13179,7 @@ document.addEventListener('click',function(e){
   /* 113: «اختار الريل» بيرجع للاستوديو بالريل على طول. شيل الموسيقى اختياري بزرار لوحده */
   toStudio(f,b,meta); });
 /* زرار صغير اختياري لشيل الموسيقى تحت «اختار الريل» */
-function addOpt(){ Array.prototype.forEach.call(document.querySelectorAll('.dlpick'),function(b){ if(b.nextElementSibling&&b.nextElementSibling.classList.contains('dlvocal')) return; var o=document.createElement('button'); o.type='button'; o.className='dlvocal dlopt'; o.textContent='🎵 شيل الموسيقى الأول (اختياري)'; b.parentNode.insertBefore(o,b.nextSibling); }); }
+function addOpt(){ if(!window.__hmStudio) return; Array.prototype.forEach.call(document.querySelectorAll('.dlpick'),function(b){ if(b.nextElementSibling&&b.nextElementSibling.classList.contains('dlvocal')) return; var o=document.createElement('button'); o.type='button'; o.className='dlvocal dlopt'; o.textContent='🎵 شيل الموسيقى الأول (اختياري)'; b.parentNode.insertBefore(o,b.nextSibling); }); }
 { addOpt(); try{ new MutationObserver(addOpt).observe(document.body,{childList:true,subtree:true}); }catch(e){} }
 })();</script>
 <style>.dlopt{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:9px 10px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;margin:0 0 10px;background:transparent;color:#92400e;border:1px solid #f2c14e}.dlchoose{margin:0 0 10px;padding:10px;border:1px solid #f2c14e;border-radius:14px;background:#fffbeb;text-align:center}.dlchoose[hidden]{display:none}.dlchoose p{margin:0 0 8px;font-weight:800;color:#92400e;font-size:14px}.dlchoose button{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:11px 10px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;margin:0 0 6px;border:1px solid #e6c98a;background:#fff;color:#0f3b3b}.dlchoose .dlvocal{background:var(--gold);border:0;color:var(--ink)}</style>
